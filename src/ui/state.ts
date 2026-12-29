@@ -52,6 +52,8 @@ export interface AppState {
   compare: boolean;
   /** Download format menu in the action bar */
   menuOpen: boolean;
+  /** Confirmation modal before overwriting the source file */
+  confirmSave: boolean;
   busy: boolean;
   prefDraft: PrefDraft | null;
   prefError: string | null;

@@ -76,6 +76,7 @@ function createInitialState(): AppState {
     filter: { category: "all", kind: "all", query: "" },
     compare: false,
     menuOpen: false,
+    confirmSave: false,
     busy: false,
     prefDraft: null,
     prefError: null,
@@ -480,6 +481,27 @@ function renderCurrentTab(): string {
   return state.tab === "settings" ? renderSettingsTab(state) : renderWorkspace(state);
 }
 
+function renderSaveModal(): string {
+  if (!state.confirmSave || !state.file || !state.result) return "";
+  return `
+    <div class="modal-backdrop" data-modal="save">
+      <div class="modal" role="dialog" aria-modal="true" aria-labelledby="save-modal-title">
+        <div class="modal-head">
+          <span class="modal-icon">${icon("save", 18)}</span>
+          <h2 id="save-modal-title">ذخیره روی فایل اصلی</h2>
+        </div>
+        <p class="modal-text">
+          متن اصلاح‌شده جایگزین محتوای فایل «${escapeHtml(state.file.name)}» می‌شود.
+          بخش‌های اصلاح‌نشده، ساختار و قالب‌بندی فایل بدون تغییر می‌مانند.
+        </p>
+        <div class="modal-actions">
+          <button class="btn btn-soft" data-action="save-cancel">${icon("x", 15)} انصراف</button>
+          <button class="btn btn-primary" id="save-confirm-btn" data-action="save-confirm">${icon("save", 15)} تأیید و ذخیره</button>
+        </div>
+      </div>
+    </div>`;
+}
+
 function renderAppHtml(): string {
   return `
     <div class="app-shell">
@@ -489,7 +511,8 @@ function renderAppHtml(): string {
         <span>${icon("shieldCheck", 14)} کاملاً آفلاین · بدون سرور · بدون ارسال متن</span>
         <span>فاصله‌نگار نسخه ۱٫۰٫۰</span>
       </footer>
-    </div>`;
+    </div>
+    ${renderSaveModal()}`;
 }
 
 /**
@@ -792,6 +815,18 @@ function handleAction(action: string, el: HTMLElement): void {
       render();
       break;
     case "save-file":
+      if (!state.result || !state.file) break;
+      state.confirmSave = true;
+      render();
+      document.getElementById("save-confirm-btn")?.focus();
+      break;
+    case "save-cancel":
+      state.confirmSave = false;
+      render();
+      break;
+    case "save-confirm":
+      state.confirmSave = false;
+      render();
       saveToSourceFile();
       break;
     case "toggle-compare":
