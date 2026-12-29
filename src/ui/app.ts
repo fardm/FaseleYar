@@ -465,7 +465,7 @@ function renderHeader(): string {
   return `
     <header class="topbar">
       <div class="brand">
-        <div class="brand-mark">${icon("wand", 22)}</div>
+        <div class="brand-mark">${icon("textCursorInput", 22)}</div>
         <div class="brand-text">
           <h1>فاصله‌نگار</h1>
           <p class="brand-sub">اصلاح‌گر نیم‌فاصله و فاصله‌گذاری فارسی</p>
