@@ -1,4 +1,4 @@
-import type { Category, Preference, PreferenceMode } from "../core/types";
+import type { Category, Preference } from "../core/types";
 import { MODE_LABELS, PREFERENCE_MODES } from "../preferences/preferences";
 import type { ThemeMode } from "../preferences/settings";
 import { escapeHtml, markZwnj } from "./format";
@@ -9,7 +9,6 @@ function renderPrefForm(state: AppState): string {
   const d = state.prefDraft;
   if (!d) return "";
   const title = d.id ? "ویرایش ترجیح" : "ترجیح جدید";
-  const variants = [d.joined, d.zwnj, d.space, d.custom].filter((v) => v && v.trim()).join("\n");
   const customHidden = d.selected !== "custom";
   return `
     <form class="card form-card" data-form="pref" novalidate>
@@ -19,10 +18,9 @@ function renderPrefForm(state: AppState): string {
           <span>عنوان</span>
           <input id="pref-title" name="title" type="text" value="${escapeHtml(d.title)}" placeholder="مثلاً: آنکه" autocomplete="off" />
         </label>
-        <label class="field field-wide">
-          <span>شکل‌های نوشتاری (هر خط یک شکل)</span>
-          <textarea id="pref-variants" name="variants" rows="4" placeholder="آنکه\nآن‌که\nآن که" autocomplete="off">${escapeHtml(variants)}</textarea>
-        </label>
+        <input type="hidden" name="joined" value="${escapeHtml(d.joined)}" />
+        <input type="hidden" name="zwnj" value="${escapeHtml(d.zwnj)}" />
+        <input type="hidden" name="space" value="${escapeHtml(d.space)}" />
       </div>
       <div class="field">
         <span class="field-label">شکل دلخواه</span>
@@ -49,9 +47,6 @@ function renderPrefForm(state: AppState): string {
 }
 
 function renderPrefCard(p: Preference): string {
-  const variants = PREFERENCE_MODES.map((m) => ({ mode: m, value: p[m] })).filter(
-    (v): v is { mode: PreferenceMode; value: string } => typeof v.value === "string" && v.value.trim() !== "",
-  );
   const selectedValue = p[p.selected];
   return `
     <div class="card item-card">
@@ -59,17 +54,6 @@ function renderPrefCard(p: Preference): string {
         <div class="item-title">
           <span>${escapeHtml(p.title)}</span>
           <span class="badge cat-compound">${MODE_LABELS[p.selected]}${selectedValue ? `: <code>${markZwnj(escapeHtml(selectedValue))}</code>` : ""}</span>
-        </div>
-        <div class="variant-row">
-          ${variants
-            .map(
-              (v) => `
-            <span class="variant-chip ${v.mode === p.selected ? "selected" : ""}">
-              <span class="variant-mode">${MODE_LABELS[v.mode]}</span>
-              <code>${markZwnj(escapeHtml(v.value))}</code>
-            </span>`,
-            )
-            .join("")}
         </div>
       </div>
       <div class="item-actions">

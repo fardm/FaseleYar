@@ -62,7 +62,6 @@ export function renderWorkspace(state: AppState): string {
     : `<div class="empty-state">
         ${icon("wand", 28)}
         <p>${state.busy ? "در حال اصلاح متن…" : "متن اصلاح‌شده اینجا نمایش داده می‌شود."}</p>
-        <span class="muted">پس از زدن دکمه «اصلاح متن»، نتیجه و گزارش تغییرات را می‌بینید.</span>
       </div>`;
 
   const downloadMenu = `

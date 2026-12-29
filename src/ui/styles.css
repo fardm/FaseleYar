@@ -1367,12 +1367,14 @@ code {
 
 .radio-row {
   display: flex;
-  flex-wrap: wrap;
+  flex-wrap: nowrap;
   gap: 8px;
+  overflow-x: auto;
 }
 
 .radio-chip {
   position: relative;
+  white-space: nowrap;
   display: inline-flex;
   align-items: center;
   gap: 6px;

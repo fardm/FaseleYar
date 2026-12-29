@@ -1,5 +1,6 @@
 import { fixText } from "../core/fixer";
 import { formatReportText } from "../core/reporter";
+import { ZWNJ } from "../core/normalizer";
 import type { Category, ExceptionRule, Preference, PreferenceMode } from "../core/types";
 import {
   createPreference,
@@ -694,16 +695,23 @@ function submitPreferenceForm(form: HTMLFormElement): void {
   const selected: PreferenceMode = ["joined", "zwnj", "space", "custom"].includes(selectedRaw)
     ? (selectedRaw as PreferenceMode)
     : "joined";
-  const parts = val("variants")
-    .split(/\r?\n/)
-    .map((s) => s.trim())
-    .filter(Boolean);
+  const title = val("title");
+  let joined = val("joined") || undefined;
+  let zwnj = val("zwnj") || undefined;
+  let space = val("space") || undefined;
+  let custom = val("custom") || undefined;
+  if (!joined && !zwnj && !space && !custom) {
+    const parts = title.split(/[\s\u200C]+/).filter(Boolean);
+    joined = parts.join("") || undefined;
+    zwnj = parts.join(ZWNJ) || undefined;
+    space = parts.join(" ") || undefined;
+  }
   const data = {
-    title: val("title"),
-    joined: parts[0] || undefined,
-    zwnj: parts[1] || undefined,
-    space: parts[2] || undefined,
-    custom: selected === "custom" ? val("custom") || parts[3] || undefined : parts[3] || val("custom") || undefined,
+    title,
+    joined,
+    zwnj,
+    space,
+    custom: selected === "custom" ? custom || undefined : custom || undefined,
     selected,
     category: "compound" as Category,
   };
