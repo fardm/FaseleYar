@@ -1,5 +1,6 @@
 import {
   ArrowLeftRight,
+  ArrowRight,
   Ban,
   Check,
   ChevronDown,
@@ -39,6 +40,7 @@ import {
 
 const ICONS = {
   arrowLeftRight: ArrowLeftRight,
+  arrowRight: ArrowRight,
   ban: Ban,
   check: Check,
   chevronDown: ChevronDown,

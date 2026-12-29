@@ -1,7 +1,9 @@
 import type { Category, ExceptionType, FixResult, PreferenceMode } from "../core/types";
 import type { AppSettings } from "../preferences/settings";
 
-export type TabId = "workspace" | "preferences" | "exceptions" | "settings";
+export type TabId = "workspace" | "settings";
+
+export type SettingsTab = "general" | "preferences" | "exceptions";
 
 export type SourceFormat = "txt" | "md" | "markdown";
 
@@ -38,6 +40,7 @@ export interface ExceptionDraft {
 export interface AppState {
   settings: AppSettings;
   tab: TabId;
+  settingsTab: SettingsTab;
   input: string;
   file: SourceFileInfo | null;
   result: FixResult | null;

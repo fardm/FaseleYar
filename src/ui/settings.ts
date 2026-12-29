@@ -3,7 +3,7 @@ import { MODE_LABELS, PREFERENCE_MODES } from "../preferences/preferences";
 import type { ThemeMode } from "../preferences/settings";
 import { escapeHtml, markZwnj } from "./format";
 import { icon } from "./icons";
-import type { AppState } from "./state";
+import type { AppState, SettingsTab } from "./state";
 
 const MODE_FIELDS: Array<{ mode: Exclude<PreferenceMode, "custom">; label: string; hint: string }> = [
   { mode: "joined", label: "سرهم", hint: "مثال: آنکه" },
@@ -86,15 +86,12 @@ function renderPrefCard(p: Preference): string {
     </div>`;
 }
 
-export function renderPreferencesTab(state: AppState): string {
+function renderPreferencesTab(state: AppState): string {
   const list = state.settings.preferences;
   return `
-    <section class="tab-panel" aria-label="ترجیحات نگارشی">
+    <div class="subtab-panel" role="tabpanel" aria-label="ترجیحات نگارشی">
       <div class="section-head">
-        <div class="section-title">
-          <h2>${icon("sliders", 20)} ترجیحات نگارشی</h2>
-          <p class="muted">برای واژه‌ها یا ترکیب‌هایی که چند شکل نوشتاری دارند، شکل دلخواه خود را انتخاب کنید. ترجیحات شما بر قواعد عمومی اولویت دارد.</p>
-        </div>
+        <p class="muted subtab-desc">برای واژه‌ها یا ترکیب‌هایی که چند شکل نوشتاری دارند، شکل دلخواه خود را انتخاب کنید. ترجیحات شما بر قواعد عمومی اولویت دارد.</p>
         <button class="btn btn-primary" data-action="pref-new">${icon("plus", 16)} افزودن ترجیح</button>
       </div>
       ${renderPrefForm(state)}
@@ -105,7 +102,7 @@ export function renderPreferencesTab(state: AppState): string {
             : list.map(renderPrefCard).join("")
         }
       </div>
-    </section>`;
+    </div>`;
 }
 
 function renderExceptionForm(state: AppState): string {
@@ -145,7 +142,7 @@ function renderExceptionForm(state: AppState): string {
     </form>`;
 }
 
-export function renderExceptionsTab(state: AppState): string {
+function renderExceptionsTab(state: AppState): string {
   const list = state.settings.exceptions;
   const cards = list
     .map((ex) => {
@@ -173,12 +170,9 @@ export function renderExceptionsTab(state: AppState): string {
     .join("");
 
   return `
-    <section class="tab-panel" aria-label="استثناها">
+    <div class="subtab-panel" role="tabpanel" aria-label="استثناها">
       <div class="section-head">
-        <div class="section-title">
-          <h2>${icon("ban", 20)} استثناها</h2>
-          <p class="muted">عبارت‌هایی را که نباید تغییر کنند یا باید همیشه به شکل مشخصی نوشته شوند، اینجا تعریف کنید.</p>
-        </div>
+        <p class="muted subtab-desc">عبارت‌هایی را که نباید تغییر کنند یا باید همیشه به شکل مشخصی نوشته شوند، اینجا تعریف کنید.</p>
         <button class="btn btn-primary" data-action="ex-new">${icon("plus", 16)} افزودن استثنا</button>
       </div>
       ${renderExceptionForm(state)}
@@ -189,7 +183,7 @@ export function renderExceptionsTab(state: AppState): string {
             : cards
         }
       </div>
-    </section>`;
+    </div>`;
 }
 
 const THEME_OPTIONS: Array<{ value: ThemeMode; label: string; icon: Parameters<typeof icon>[0] }> = [
@@ -205,17 +199,16 @@ const CATEGORY_OPTIONS: Array<{ value: Category; label: string; desc: string }> 
   { value: "normalization", label: "یکسان‌سازی کاراکترها و فاصله‌ها", desc: "یکسان‌سازی ك و ي عربی، فاصله‌های اضافه و فاصله پیش از علائم" },
 ];
 
-export function renderSettingsTab(state: AppState): string {
+const SETTINGS_TABS: Array<{ id: SettingsTab; label: string; icon: Parameters<typeof icon>[0] }> = [
+  { id: "general", label: "عمومی", icon: "settings" },
+  { id: "preferences", label: "ترجیحات نگارشی", icon: "sliders" },
+  { id: "exceptions", label: "استثناها", icon: "ban" },
+];
+
+function renderGeneralTab(state: AppState): string {
   const s = state.settings;
   return `
-    <section class="tab-panel" aria-label="تنظیمات">
-      <div class="section-head">
-        <div class="section-title">
-          <h2>${icon("settings", 20)} تنظیمات</h2>
-          <p class="muted">تنظیمات به‌صورت خودکار در حافظه محلی مرورگر (LocalStorage) ذخیره می‌شود.</p>
-        </div>
-      </div>
-
+    <div class="subtab-panel" role="tabpanel" aria-label="تنظیمات عمومی">
       <div class="card settings-list">
         <section class="settings-row">
           <div class="settings-row-info">
@@ -268,6 +261,34 @@ export function renderSettingsTab(state: AppState): string {
           </div>
         </section>
       </div>
+    </div>`;
+}
+
+export function renderSettingsTab(state: AppState): string {
+  const current = state.settingsTab;
+  const content =
+    current === "preferences"
+      ? renderPreferencesTab(state)
+      : current === "exceptions"
+        ? renderExceptionsTab(state)
+        : renderGeneralTab(state);
+  return `
+    <section class="tab-panel" aria-label="تنظیمات">
+      <div class="section-head">
+        <div class="section-title">
+          <h2>${icon("settings", 20)} تنظیمات</h2>
+          <p class="muted">تنظیمات به‌صورت خودکار در حافظه محلی مرورگر (LocalStorage) ذخیره می‌شود.</p>
+        </div>
+      </div>
+      <div class="subtabs" role="tablist" aria-label="بخش‌های تنظیمات">
+        ${SETTINGS_TABS.map(
+          (t) => `
+          <button class="subtab ${current === t.id ? "active" : ""}" role="tab" aria-selected="${current === t.id}" data-action="set-settings-tab" data-stab="${t.id}">
+            ${icon(t.icon, 15)}<span>${t.label}</span>
+          </button>`,
+        ).join("")}
+      </div>
+      ${content}
     </section>`;
 }
 

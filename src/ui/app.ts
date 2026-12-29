@@ -21,8 +21,8 @@ import { getBrowserStorage } from "../preferences/storage";
 import { renderWorkspace } from "./editor";
 import { countWords, escapeHtml, faNum } from "./format";
 import { icon, type IconName } from "./icons";
-import { renderExceptionsTab, renderPreferencesTab, renderSettingsTab } from "./settings";
-import type { AppState, ExceptionDraft, PrefDraft, SourceFormat, TabId } from "./state";
+import { renderSettingsTab } from "./settings";
+import type { AppState, ExceptionDraft, PrefDraft, SettingsTab, SourceFormat, TabId } from "./state";
 
 const storage = getBrowserStorage();
 const THEME_COLORS = { light: "روشن", dark: "تاریک" } as const;
@@ -40,6 +40,7 @@ function createInitialState(): AppState {
   return {
     settings,
     tab: "workspace",
+    settingsTab: "general",
     input: saved ?? "",
     file: null,
     result: null,
@@ -320,14 +321,8 @@ async function handleSettingsImport(file: File): Promise<void> {
 // Header and page shell
 // ---------------------------------------------------------------------------
 
-const TABS: Array<{ id: TabId; label: string; icon: IconName }> = [
-  { id: "workspace", label: "ابزار", icon: "wand" },
-  { id: "preferences", label: "ترجیحات نگارشی", icon: "sliders" },
-  { id: "exceptions", label: "استثناها", icon: "ban" },
-  { id: "settings", label: "تنظیمات", icon: "settings" },
-];
-
 function renderHeader(): string {
+  const inSettings = state.tab === "settings";
   return `
     <header class="topbar">
       <div class="brand">
@@ -337,28 +332,14 @@ function renderHeader(): string {
           <p class="brand-sub">اصلاح‌گر نیم‌فاصله و فاصله‌گذاری فارسی</p>
         </div>
       </div>
-      <nav class="tabs" role="tablist" aria-label="بخش‌های برنامه">
-        ${TABS.map(
-          (t) => `
-          <button class="tab ${state.tab === t.id ? "active" : ""}" role="tab" aria-selected="${state.tab === t.id}" data-action="set-tab" data-tab="${t.id}">
-            ${icon(t.icon, 16)}<span>${t.label}</span>
-          </button>`,
-        ).join("")}
-      </nav>
+      <button class="btn btn-soft header-btn" data-action="set-tab" data-tab="${inSettings ? "workspace" : "settings"}">
+        ${inSettings ? `${icon("arrowRight", 16)} بازگشت به ابزار` : `${icon("settings", 16)} تنظیمات`}
+      </button>
     </header>`;
 }
 
 function renderCurrentTab(): string {
-  switch (state.tab) {
-    case "preferences":
-      return renderPreferencesTab(state);
-    case "exceptions":
-      return renderExceptionsTab(state);
-    case "settings":
-      return renderSettingsTab(state);
-    default:
-      return renderWorkspace(state);
-  }
+  return state.tab === "settings" ? renderSettingsTab(state) : renderWorkspace(state);
 }
 
 function renderAppHtml(): string {
@@ -416,6 +397,7 @@ function render(): void {
 
 function switchTab(tab: TabId): void {
   state.tab = tab;
+  state.settingsTab = "general";
   state.prefDraft = null;
   state.prefError = null;
   state.exDraft = null;
@@ -621,8 +603,23 @@ function handleAction(action: string, el: HTMLElement): void {
       render();
       break;
     case "set-tab":
-      if (dataset.tab) switchTab(dataset.tab as TabId);
+      if (dataset.tab === "workspace" || dataset.tab === "settings") switchTab(dataset.tab);
       break;
+    case "set-settings-tab": {
+      const stab = dataset.stab as SettingsTab | undefined;
+      if (stab === "general" || stab === "preferences" || stab === "exceptions") {
+        state.settingsTab = stab;
+        state.prefDraft = null;
+        state.prefError = null;
+        state.exDraft = null;
+        state.exError = null;
+        state.settingsError = null;
+        state.settingsNotice = null;
+        render();
+        window.scrollTo(0, 0);
+      }
+      break;
+    }
     case "cycle-theme": {
       const next = resolvedTheme() === "dark" ? "light" : "dark";
       state.settings.theme = next;
