@@ -20,7 +20,6 @@ const WINE_CONTEXT = new Set(
  * «میدان»، «میراث» and «میمون».
  *
  * Spaced (می کند، نمی رود): the next token must be a conjugated verb form. When that
- * form can also follow the noun «می» (wine) — e.g. «می نوشید» — the change becomes a
  * medium-confidence suggestion, and in a clear wine context it is not proposed at all.
  */
 export function collectPrefixEdits(working: string, tokens: Token[]): Edit[] {

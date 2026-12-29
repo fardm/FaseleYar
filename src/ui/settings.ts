@@ -1,94 +1,8 @@
-import type { Category, Preference } from "../core/types";
-import { MODE_LABELS, PREFERENCE_MODES } from "../preferences/preferences";
+import type { Category } from "../core/types";
 import type { ThemeMode } from "../preferences/settings";
 import { escapeHtml, markZwnj } from "./format";
-import { ZWNJ } from "../core/normalizer";
 import { icon } from "./icons";
 import type { AppState, SettingsTab } from "./state";
-
-function renderPrefForm(state: AppState): string {
-  const d = state.prefDraft;
-  if (!d) return "";
-  const title = d.id ? "ویرایش ترجیح" : "ترجیح جدید";
-  const customHidden = d.selected !== "custom";
-  const parts = (d.title || "").split(/[\s\u200C]+/).filter(Boolean);
-  const modeWord: Record<string, string> = {
-    joined: parts.join(""),
-    zwnj: parts.join(ZWNJ),
-    space: parts.join(" "),
-    custom: (d.custom || "").trim(),
-  };
-  return `
-    <form class="card form-card" data-form="pref" novalidate>
-      <h3>${icon("plus", 18)} ${title}</h3>
-      <div class="form-grid">
-        <label class="field">
-          <span>عنوان</span>
-          <input id="pref-title" name="title" type="text" value="${escapeHtml(d.title)}" placeholder="مثلاً: آنکه" autocomplete="off" />
-        </label>
-        <input type="hidden" name="joined" value="${escapeHtml(d.joined)}" />
-        <input type="hidden" name="zwnj" value="${escapeHtml(d.zwnj)}" />
-        <input type="hidden" name="space" value="${escapeHtml(d.space)}" />
-      </div>
-      <div class="field">
-        <span class="field-label">شکل دلخواه</span>
-        <div class="radio-row">
-          ${PREFERENCE_MODES.map(
-            (m) => `
-            <label class="radio-chip">
-              <input type="radio" name="selected" value="${m}" ${d.selected === m ? "checked" : ""} />
-              <span>${MODE_LABELS[m]}${modeWord[m] ? " (" + markZwnj(escapeHtml(modeWord[m])) + ")" : ""}</span>
-            </label>`,
-          ).join("")}
-        </div>
-      </div>
-      <label class="field" id="pref-custom-field" ${customHidden ? "hidden" : ""}>
-        <span>شکل دستی</span>
-        <input id="pref-custom" name="custom" type="text" value="${escapeHtml(d.custom)}" placeholder="هر شکل دلخواه دیگر" autocomplete="off" />
-      </label>
-      ${state.prefError ? `<p class="form-error">${icon("warning", 15)} ${escapeHtml(state.prefError)}</p>` : ""}
-      <div class="form-actions">
-        <button class="btn btn-primary" type="submit">${icon("save", 16)} ذخیره</button>
-        <button class="btn" type="button" data-action="pref-cancel">انصراف</button>
-      </div>
-    </form>`;
-}
-
-function renderPrefCard(p: Preference): string {
-  const selectedValue = p[p.selected];
-  return `
-    <div class="card item-card">
-      <div class="item-main">
-        <div class="item-title">
-          <span>${escapeHtml(p.title)}</span>
-          <span class="badge cat-compound">${MODE_LABELS[p.selected]}${selectedValue ? `: <code>${markZwnj(escapeHtml(selectedValue))}</code>` : ""}</span>
-        </div>
-      </div>
-      <div class="item-actions">
-        <button class="icon-btn" data-action="pref-edit" data-id="${escapeHtml(p.id)}" title="ویرایش" aria-label="ویرایش ترجیح">${icon("pencil", 16)}</button>
-        <button class="icon-btn danger" data-action="pref-delete" data-id="${escapeHtml(p.id)}" title="حذف" aria-label="حذف ترجیح">${icon("trash", 16)}</button>
-      </div>
-    </div>`;
-}
-
-function renderPreferencesTab(state: AppState): string {
-  const list = state.settings.preferences;
-  return `
-    <div class="subtab-panel" role="tabpanel" aria-label="ترجیحات نگارشی">
-      <div class="section-head">
-        <p class="muted subtab-desc">برای واژه‌ها یا ترکیب‌هایی که چند شکل نوشتاری دارند، شکل دلخواه خود را انتخاب کنید. ترجیحات شما بر قواعد عمومی اولویت دارد.</p>
-        <button class="btn btn-primary" data-action="pref-new">${icon("plus", 16)} افزودن ترجیح</button>
-      </div>
-      ${renderPrefForm(state)}
-      <div class="card-list">
-        ${
-          list.length === 0
-            ? `<div class="empty-state small">${icon("sliders", 22)}<p>هنوز ترجیحی تعریف نشده است. با دکمه «افزودن ترجیح» شروع کنید.</p></div>`
-            : list.map(renderPrefCard).join("")
-        }
-      </div>
-    </div>`;
-}
 
 function renderExceptionForm(state: AppState): string {
   const d = state.exDraft;
@@ -164,7 +78,7 @@ function renderExceptionsTab(state: AppState): string {
       <div class="card-list">
         ${
           list.length === 0
-            ? `<div class="empty-state small">${icon("ban", 22)}<p>هنوز استثنایی تعریف نشده است. نمونه: عبارت «می نوشید» را در حالت «تغییر نده» قرار دهید.</p></div>`
+            ? `<div class="empty-state small">${icon("ban", 22)}<p>هنوز استثنایی تعریف نشده است.</p></div>`
             : cards
         }
       </div>
@@ -186,7 +100,6 @@ const CATEGORY_OPTIONS: Array<{ value: Category; label: string; desc: string }> 
 
 const SETTINGS_TABS: Array<{ id: SettingsTab; label: string; icon: Parameters<typeof icon>[0] }> = [
   { id: "general", label: "عمومی", icon: "settings" },
-  { id: "preferences", label: "ترجیحات نگارشی", icon: "sliders" },
   { id: "exceptions", label: "استثناها", icon: "ban" },
 ];
 
@@ -232,7 +145,7 @@ function renderGeneralTab(state: AppState): string {
         <section class="settings-row">
           <div class="settings-row-info">
             <h3>${icon("fileUp", 18)} پشتیبان‌گیری از تنظیمات</h3>
-            <p class="muted">ترجیحات، استثناها، دسته‌های اصلاح و ظاهر را در یک فایل JSON نسخه‌بندی‌شده ذخیره یا وارد کنید.</p>
+            <p class="muted">استثناها، دسته‌های اصلاح و ظاهر را در یک فایل JSON نسخه‌بندی‌شده ذخیره یا وارد کنید.</p>
           </div>
           <div class="settings-row-control">
             <div class="btn-row">
@@ -252,11 +165,9 @@ function renderGeneralTab(state: AppState): string {
 export function renderSettingsTab(state: AppState): string {
   const current = state.settingsTab;
   const content =
-    current === "preferences"
-      ? renderPreferencesTab(state)
-      : current === "exceptions"
-        ? renderExceptionsTab(state)
-        : renderGeneralTab(state);
+    current === "exceptions"
+      ? renderExceptionsTab(state)
+      : renderGeneralTab(state);
   return `
     <section class="tab-panel" aria-label="تنظیمات">
       <div class="section-head">

@@ -41,7 +41,6 @@
 | اولویت | مرحله | فایل |
 | --- | --- | --- |
 | ۱۰۰ | استثناهای شخصی (`ignore` / `force`) | `src/rules/exceptions.ts` |
-| ۸۰ | ترجیحات نگارشی کاربر | `src/preferences/preferences.ts` |
 | ۶۰ | ترکیب‌های فرهنگ لغت | `src/rules/compounds.ts` |
 | ۵۰ | پیشوند می / نمی | `src/rules/prefixes.ts` |
 | ۴۰ | پسوندهای ها / های / هایی / تر / ترین | `src/rules/suffixes.ts` |
@@ -91,19 +90,17 @@
 - `src/dictionaries/verbs.json`: ۱۱۱ ستاک فعل؛ ۱۲۶۷ صورت صرفی در زمان اجرا ساخته می‌شود (۳۶ صورت مبهم).
 - `src/dictionaries/compounds.json`: ۱۴۴ مدخل و ۱۵۲ کلید با نام‌های مستعار.
 - `src/dictionaries/suffix-exceptions.json`: استثناهای پسوند و فهرست صفت‌ها.
-- `src/dictionaries/default-preferences.json`: ۵ ترجیح پیش‌فرض.
 - `npm run dict:build` فرهنگ‌ها را بررسی و مرتب می‌کند.
 
-## ترجیحات و استثناها
+## استثناها
 
-- **ترجیح نگارشی:** برای هر واژه شکل دلخواه را انتخاب کنید: سرهم، با نیم‌فاصله، با فاصله یا دستی. همه شکل‌های ثبت‌شده شناسایی می‌شوند و ترجیح بر قواعد عمومی اولویت دارد.
 - **استثنا:** `ignore` عبارت را از هر تغییری محافظت می‌کند؛ `force` آن را همیشه به شکل مشخص تبدیل می‌کند.
 - هر دو در صفحه «تنظیمات» مدیریت می‌شوند و در LocalStorage ذخیره می‌شوند.
 
 ## تنظیمات و ذخیره‌سازی
 
 - کلیدهای LocalStorage: `fasehlenegar.settings` (تنظیمات) و `fasehlenegar.input` (متن ورودی، فقط اگر ذخیره متن روشن باشد).
-- تنظیمات شامل تم، روشن/خاموش بودن دسته‌ها، ترجیحات و استثناها است.
+- تنظیمات شامل تم، روشن/خاموش بودن دسته‌ها و استثناها است.
 - ورود و خروجی JSON نسخه‌بندی‌شده (`app` و `version`) پشتیبانی می‌شود؛ نسخه بزرگ‌تر رد می‌شود.
 - تم روشن، تاریک و هماهنگ با سیستم؛ دکمه «تنظیمات» در سربرگ بین صفحه اصلی و تنظیمات جابه‌جا می‌شود.
 
@@ -114,7 +111,7 @@ src/
 ├── core/            # fixer، normalizer، tokenizer، matcher، protected، reporter، types، dictionaries
 ├── rules/           # prefixes، suffixes، compounds، exceptions
 ├── dictionaries/    # فایل‌های JSON واژه‌ها و استثناها
-├── preferences/     # منطق ترجیحات، ذخیره‌سازی LocalStorage
+├── preferences/     # ذخیره‌سازی LocalStorage
 ├── ui/              # app، editor، report، settings، icons، state، format، styles.css
 ├── index.ts         # خروجی عمومی موتور
 └── main.ts          # نقطه ورود برنامه
@@ -139,7 +136,7 @@ result.stats;   // آمار
 npm install
 npm run dev        # سرور توسعه
 npm run build      # بررسی نوع‌ها + ساخت dist
-npm test           # ۱۰۵ تست در ۷ فایل
+npm test           # ۹۵ تست در ۶ فایل
 npm run typecheck
 npm run dict:build
 ```

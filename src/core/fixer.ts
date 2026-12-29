@@ -1,9 +1,7 @@
-import { DEFAULT_PREFERENCES } from "./dictionaries";
 import { applyExceptions } from "../rules/exceptions";
 import { collectCompoundEdits } from "../rules/compounds";
 import { collectPrefixEdits } from "../rules/prefixes";
 import { collectSuffixEdits } from "../rules/suffixes";
-import { collectPreferenceEdits } from "../preferences/preferences";
 import { levelOf } from "./confidence";
 import { collectNormalizationEdits, unifyChars } from "./normalizer";
 import { computeProtected } from "./protected";
@@ -24,12 +22,11 @@ function resolveCategories(partial?: Partial<CategoryToggles>): CategoryToggles 
  *
  * Order (higher priority first when edits overlap):
  *  1. personal exceptions (force / ignore)      priority 100
- *  2. user writing preferences                  priority 80
- *  3. character normalization (ك، ي، ...)       priority 30
- *  4. compound dictionary                        priority 60
- *  5. verb prefix rules (می / نمی)               priority 50
- *  6. suffix rules (ها، تر، ترین)                priority 40
- *  7. spacing / punctuation normalization        priority 10
+ *  2. compound dictionary                        priority 60
+ *  3. verb prefix rules (می / نمی)               priority 50
+ *  4. suffix rules (ها، تر، ترین)                priority 40
+ *  5. character normalization (ك، ي، ...)       priority 30
+ *  6. spacing / punctuation normalization        priority 10
  *
  * The function is pure and idempotent for applied (high-confidence) changes.
  */
@@ -48,15 +45,9 @@ export function fixText(input: string, options: EngineOptions = {}): FixResult {
   const tokens = tokenize(workingText, protectedArr);
   const edits: Edit[] = [...exceptionEdits];
 
-  // 2. user preferences
-  const preferences =
-    options.preferences ?? (options.useDefaultPreferences === false ? [] : DEFAULT_PREFERENCES);
-  const prefResult = collectPreferenceEdits(workingText, tokens, preferences);
-  edits.push(...prefResult.edits);
-
-  // 4. compounds
+  // 3. compounds
   if (cats.compound) {
-    edits.push(...collectCompoundEdits(workingText, tokens, prefResult.keys));
+    edits.push(...collectCompoundEdits(workingText, tokens));
   }
 
   // 5. prefixes (verb forms)

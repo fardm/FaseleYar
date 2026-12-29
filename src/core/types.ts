@@ -2,7 +2,7 @@ export type Category = "prefix" | "suffix" | "compound" | "normalization";
 
 export type ConfidenceLevel = "high" | "medium" | "low";
 
-export type PreferenceMode = "joined" | "zwnj" | "space" | "custom";
+export type ExceptionType = "ignore" | "force";
 
 export interface Correction {
   /** Form of the text in the user's input */
@@ -43,19 +43,6 @@ export interface FixResult {
   stats: FixStats;
 }
 
-export interface Preference {
-  id: string;
-  title: string;
-  joined?: string;
-  zwnj?: string;
-  space?: string;
-  custom?: string;
-  selected: PreferenceMode;
-  category?: Category;
-}
-
-export type ExceptionType = "ignore" | "force";
-
 export interface ExceptionRule {
   id: string;
   type: ExceptionType;
@@ -76,15 +63,11 @@ export interface CategoryToggles {
 
 export interface EngineOptions {
   categories?: Partial<CategoryToggles>;
-  /** Complete list of user preferences. Undefined → default preferences. */
-  preferences?: Preference[];
   exceptions?: ExceptionRule[];
   /** Ids of suggestions the user accepted */
   accepted?: string[];
   /** Force Markdown protection rules */
   markdown?: boolean;
-  /** When false, the default preferences are not used */
-  useDefaultPreferences?: boolean;
 }
 
 export interface Edit {

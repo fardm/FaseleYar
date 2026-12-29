@@ -1,13 +1,6 @@
 import { fixText } from "../core/fixer";
 import { formatReportText } from "../core/reporter";
-import { ZWNJ } from "../core/normalizer";
-import type { Category, ExceptionRule, Preference, PreferenceMode } from "../core/types";
-import {
-  createPreference,
-  removePreference,
-  updatePreference,
-  validatePreference,
-} from "../preferences/preferences";
+import type { Category, ExceptionRule } from "../core/types";
 import {
   clearSavedInput,
   defaultSettings,
@@ -23,7 +16,7 @@ import { renderWorkspace } from "./editor";
 import { countWords, escapeHtml, faNum } from "./format";
 import { icon, type IconName } from "./icons";
 import { renderSettingsTab } from "./settings";
-import type { AppState, ExceptionDraft, PrefDraft, SettingsTab, SourceFormat, TabId } from "./state";
+import type { AppState, ExceptionDraft, SettingsTab, SourceFormat, TabId } from "./state";
 
 const storage = getBrowserStorage();
 const THEME_COLORS = { light: "روشن", dark: "تاریک" } as const;
@@ -82,8 +75,6 @@ function createInitialState(): AppState {
     menuOpen: false,
     confirmSave: false,
     busy: false,
-    prefDraft: null,
-    prefError: null,
     exDraft: null,
     exError: null,
     settingsError: null,
@@ -132,7 +123,6 @@ function toast(message: string, type: "success" | "error" | "info" = "info"): vo
 function engineOptions(accepted: string[] = state.accepted) {
   return {
     categories: state.settings.categories,
-    preferences: state.settings.preferences,
     exceptions: state.settings.exceptions,
     markdown: state.file ? state.file.format !== "txt" : false,
     accepted,
@@ -530,9 +520,7 @@ async function handleSettingsImport(file: File): Promise<void> {
     const text = await file.text();
     const imported = importSettingsJson(text);
     state.settings = imported;
-    state.prefDraft = null;
     state.exDraft = null;
-    state.prefError = null;
     state.exError = null;
     state.settingsError = null;
     state.settingsNotice = "تنظیمات با موفقیت وارد شد.";
@@ -713,42 +701,12 @@ function positionDownloadMenu(): void {
 function switchTab(tab: TabId): void {
   state.tab = tab;
   state.settingsTab = "general";
-  state.prefDraft = null;
-  state.prefError = null;
   state.exDraft = null;
   state.exError = null;
   state.settingsError = null;
   state.settingsNotice = null;
   render();
   window.scrollTo(0, 0);
-}
-
-function deletePreference(id: string): void {
-  state.settings.preferences = removePreference(state.settings.preferences, id);
-  if (state.prefDraft?.id === id) {
-    state.prefDraft = null;
-    state.prefError = null;
-  }
-  recompute();
-  toast("ترجیح حذف شد.", "info");
-}
-
-function editPreference(id: string): void {
-  const p: Preference | undefined = state.settings.preferences.find((x) => x.id === id);
-  if (!p) return;
-  state.prefDraft = {
-    id: p.id,
-    title: p.title,
-    joined: p.joined ?? "",
-    zwnj: p.zwnj ?? "",
-    space: p.space ?? "",
-    custom: p.custom ?? "",
-    selected: p.selected,
-  };
-  state.prefError = null;
-  render();
-  document.querySelector<HTMLFormElement>('[data-form="pref"]')?.scrollIntoView({ behavior: "smooth", block: "center" });
-  document.getElementById("pref-title")?.focus({ preventScroll: true });
 }
 
 function editException(id: string): void {
@@ -779,50 +737,6 @@ function deleteException(id: string): void {
 
 function makeId(prefix: string): string {
   return `${prefix}-${Date.now().toString(36)}-${Math.random().toString(36).slice(2, 7)}`;
-}
-
-function submitPreferenceForm(form: HTMLFormElement): void {
-  const fd = new FormData(form);
-  const val = (k: string) => String(fd.get(k) ?? "").trim();
-  const selectedRaw = val("selected");
-  const selected: PreferenceMode = ["joined", "zwnj", "space", "custom"].includes(selectedRaw)
-    ? (selectedRaw as PreferenceMode)
-    : "joined";
-  const title = val("title");
-  let joined = val("joined") || undefined;
-  let zwnj = val("zwnj") || undefined;
-  let space = val("space") || undefined;
-  let custom = val("custom") || undefined;
-  if (!joined && !zwnj && !space && !custom) {
-    const parts = title.split(/[\s\u200C]+/).filter(Boolean);
-    joined = parts.join("") || undefined;
-    zwnj = parts.join(ZWNJ) || undefined;
-    space = parts.join(" ") || undefined;
-  }
-  const data = {
-    title,
-    joined,
-    zwnj,
-    space,
-    custom: selected === "custom" ? custom || undefined : custom || undefined,
-    selected,
-    category: "compound" as Category,
-  };
-  const error = validatePreference(data);
-  if (error) {
-    state.prefError = error;
-    render();
-    return;
-  }
-  if (state.prefDraft?.id) {
-    state.settings.preferences = updatePreference(state.settings.preferences, state.prefDraft.id, data);
-  } else {
-    state.settings.preferences = [...state.settings.preferences, createPreference(data, state.settings.preferences)];
-  }
-  state.prefDraft = null;
-  state.prefError = null;
-  recompute();
-  toast("ترجیح ذخیره شد.", "success");
 }
 
 function submitExceptionForm(form: HTMLFormElement): void {
@@ -860,10 +774,6 @@ function submitExceptionForm(form: HTMLFormElement): void {
   state.exError = null;
   recompute();
   toast("استثنا ذخیره شد.", "success");
-}
-
-function newPrefDraft(): PrefDraft {
-  return { id: null, title: "", joined: "", zwnj: "", space: "", custom: "", selected: "joined" };
 }
 
 function newExDraft(): ExceptionDraft {
@@ -972,10 +882,8 @@ function handleAction(action: string, el: HTMLElement): void {
       break;
     case "set-settings-tab": {
       const stab = dataset.stab as SettingsTab | undefined;
-      if (stab === "general" || stab === "preferences" || stab === "exceptions") {
+      if (stab === "general" || stab === "exceptions") {
         state.settingsTab = stab;
-        state.prefDraft = null;
-        state.prefError = null;
         state.exDraft = null;
         state.exError = null;
         state.settingsError = null;
@@ -1004,24 +912,6 @@ function handleAction(action: string, el: HTMLElement): void {
       }
       break;
     }
-    case "pref-new":
-      state.prefDraft = newPrefDraft();
-      state.prefError = null;
-      render();
-      document.querySelector<HTMLFormElement>('[data-form="pref"]')?.scrollIntoView({ behavior: "smooth", block: "center" });
-      document.getElementById("pref-title")?.focus({ preventScroll: true });
-      break;
-    case "pref-edit":
-      if (dataset.id) editPreference(dataset.id);
-      break;
-    case "pref-delete":
-      if (dataset.id) deletePreference(dataset.id);
-      break;
-    case "pref-cancel":
-      state.prefDraft = null;
-      state.prefError = null;
-      render();
-      break;
     case "ex-new":
       state.exDraft = newExDraft();
       state.exError = null;
@@ -1051,12 +941,10 @@ function handleAction(action: string, el: HTMLElement): void {
       document.getElementById("settings-file-input")?.click();
       break;
     case "reset-settings":
-      if (!window.confirm("همه تنظیمات (ترجیحات، استثناها، دسته‌ها و ظاهر) به حالت پیش‌فرض برگردد؟")) break;
+      if (!window.confirm("همه تنظیمات (استثناها، دسته‌ها و ظاهر) به حالت پیش‌فرض برگردد؟")) break;
       state.settings = defaultSettings();
       clearSavedInput(storage);
-      state.prefDraft = null;
       state.exDraft = null;
-      state.prefError = null;
       state.exError = null;
       state.settingsNotice = "تنظیمات به حالت پیش‌فرض برگشت.";
       state.settingsError = null;
@@ -1104,10 +992,6 @@ function handleChange(target: HTMLInputElement | HTMLSelectElement): void {
     const field = document.getElementById("ex-replacement-field");
     if (field) field.hidden = target.value !== "force";
   }
-  if (target instanceof HTMLInputElement && target.name === "selected") {
-    const field = document.getElementById("pref-custom-field");
-    if (field) field.hidden = target.value !== "custom";
-  }
 }
 
 function bindEvents(): void {
@@ -1144,12 +1028,6 @@ function bindEvents(): void {
       onMainInput(target.value);
     } else if (kind === "search") {
       state.filter.query = target.value;
-      render();
-    }
-    // Live-preview the output form of the title in the preference radio labels.
-    if (state.prefDraft && (target.name === "title" || target.name === "custom")) {
-      if (target.name === "title") state.prefDraft.title = target.value;
-      if (target.name === "custom") state.prefDraft.custom = target.value;
       render();
     }
   });
@@ -1191,10 +1069,7 @@ function bindEvents(): void {
     const form = ev.target as HTMLFormElement | null;
     if (!form || !(form instanceof HTMLFormElement)) return;
     const kind = form.dataset.form;
-    if (kind === "pref") {
-      ev.preventDefault();
-      submitPreferenceForm(form);
-    } else if (kind === "ex") {
+    if (kind === "ex") {
       ev.preventDefault();
       submitExceptionForm(form);
     }

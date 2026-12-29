@@ -33,17 +33,6 @@ interface CompoundEntry {
   aliases?: string[];
 }
 
-interface PreferenceEntry {
-  id: string;
-  title: string;
-  joined?: string;
-  zwnj?: string;
-  space?: string;
-  custom?: string;
-  selected: string;
-  category?: string;
-}
-
 const ZWNJ = "\u200C";
 const PERSIAN_WORD = /^[\u0621-\u063A\u0641-\u064A\u066E-\u06D3\u200C]+$/;
 
@@ -179,30 +168,6 @@ compounds.sort((a, b) => a.form.localeCompare(b.form, "fa"));
 writeJson("compounds.json", { version: compoundsDoc.version ?? 1, description: compoundsDoc.description, entries: compounds });
 
 // ---------------------------------------------------------------------------
-// 3. Default preferences
-// ---------------------------------------------------------------------------
-
-const prefsDoc = readJson<{ version: number; description?: string; preferences: PreferenceEntry[] }>("default-preferences.json");
-const prefIds = new Set<string>();
-const prefTitles = new Set<string>();
-const MODES = ["joined", "zwnj", "space", "custom"];
-
-for (const p of prefsDoc.preferences) {
-  if (!p.id || prefIds.has(p.id)) fail(`preference: شناسه نامعتبر یا تکراری: ${p.id}`);
-  prefIds.add(p.id);
-  if (!p.title) fail(`preference: عنوان خالی برای ${p.id}`);
-  if (prefTitles.has(p.title)) fail(`preference: عنوان تکراری: ${p.title}`);
-  prefTitles.add(p.title);
-  if (!MODES.includes(p.selected)) fail(`preference: حالت نامعتبر «${p.selected}» در ${p.id}`);
-  const target = p[p.selected as "joined" | "zwnj" | "space" | "custom"];
-  if (!target) fail(`preference: شکل انتخاب‌شده «${p.selected}» برای ${p.id} خالی است`);
-  const variants = [p.joined, p.zwnj, p.space, p.custom].filter((v): v is string => !!v && v.trim() !== "");
-  if (variants.length === 0) fail(`preference: ${p.id} هیچ شکل نوشتاری ندارد`);
-  if (new Set(variants.map(stripKey)).size === 0) fail(`preference: کلید خالی برای ${p.id}`);
-}
-writeJson("default-preferences.json", prefsDoc);
-
-// ---------------------------------------------------------------------------
 // 4. Suffix exceptions
 // ---------------------------------------------------------------------------
 
@@ -244,7 +209,6 @@ writeJson("suffix-exceptions.json", suffixClean);
 console.log("فرهنگ‌های فاصله‌نگار ساخته و بررسی شدند:");
 console.log(`  افعال: ${verbs.length} مصدر → ${seenForms.size} صورت صرفی یکتا (${ambiguousCount} صورت مبهم)`);
 console.log(`  ترکیبات: ${compounds.length} مدخل → ${keyOwner.size} کلید`);
-console.log(`  ترجیحات پیش‌فرض: ${prefsDoc.preferences.length}`);
 console.log(
   `  استثناهای پسوند: ${suffixClean.noPluralSuffix.length} بدون جمع، ${suffixClean.noComparativeSuffix.length} بدون مقایسه‌ای، ${suffixClean.adjectives.length} صفت`,
 );

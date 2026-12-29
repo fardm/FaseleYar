@@ -1,5 +1,4 @@
-import { DEFAULT_PREFERENCES } from "../core/dictionaries";
-import type { CategoryToggles, ExceptionRule, Preference, PreferenceMode } from "../core/types";
+import type { CategoryToggles, ExceptionRule } from "../core/types";
 import { getBrowserStorage, MemoryStorage, readJson, removeKey, writeJson, type StorageLike } from "./storage";
 
 export const SETTINGS_VERSION = 1;
@@ -14,7 +13,6 @@ export interface AppSettings {
   version: number;
   theme: ThemeMode;
   categories: CategoryToggles;
-  preferences: Preference[];
   exceptions: ExceptionRule[];
   /** When true the input text is kept in localStorage (off by default for privacy) */
   saveInputText: boolean;
@@ -33,36 +31,12 @@ export function defaultSettings(): AppSettings {
     version: SETTINGS_VERSION,
     theme: "system",
     categories: { ...DEFAULT_CATEGORIES },
-    preferences: DEFAULT_PREFERENCES.map((p) => ({ ...p })),
     exceptions: [],
     saveInputText: false,
   };
 }
 
-const MODES: PreferenceMode[] = ["joined", "zwnj", "space", "custom"];
 const CATEGORIES = ["prefix", "suffix", "compound", "normalization"] as const;
-
-function sanitizePreference(raw: unknown, index: number): Preference | null {
-  if (!raw || typeof raw !== "object") return null;
-  const r = raw as Record<string, unknown>;
-  const str = (v: unknown) => (typeof v === "string" && v.trim() !== "" ? v.trim() : undefined);
-  const selected = MODES.includes(r.selected as PreferenceMode) ? (r.selected as PreferenceMode) : "joined";
-  const category = CATEGORIES.includes(r.category as (typeof CATEGORIES)[number])
-    ? (r.category as Preference["category"])
-    : "compound";
-  const pref: Preference = {
-    id: str(r.id) ?? `imported-pref-${index}`,
-    title: str(r.title) ?? str(r.joined) ?? str(r.zwnj) ?? "ترجیح",
-    joined: str(r.joined),
-    zwnj: str(r.zwnj),
-    space: str(r.space),
-    custom: str(r.custom),
-    selected,
-    category,
-  };
-  if (!pref.joined && !pref.zwnj && !pref.space && !pref.custom) return null;
-  return pref;
-}
 
 function sanitizeException(raw: unknown, index: number): ExceptionRule | null {
   if (!raw || typeof raw !== "object") return null;
@@ -98,21 +72,6 @@ export function normalizeSettings(raw: unknown): AppSettings {
     }
   }
 
-  let preferences = base.preferences;
-  if (Array.isArray(r.preferences)) {
-    const list = r.preferences
-      .map((p, i) => sanitizePreference(p, i))
-      .filter((p): p is Preference => p !== null);
-    // make ids unique
-    const seen = new Set<string>();
-    preferences = list.map((p, i) => {
-      let id = p.id;
-      while (seen.has(id)) id = `${p.id}-${i}`;
-      seen.add(id);
-      return { ...p, id };
-    });
-  }
-
   let exceptions: ExceptionRule[] = [];
   if (Array.isArray(r.exceptions)) {
     exceptions = r.exceptions
@@ -128,7 +87,6 @@ export function normalizeSettings(raw: unknown): AppSettings {
     version,
     theme,
     categories,
-    preferences,
     exceptions,
     saveInputText,
   };
@@ -151,7 +109,6 @@ export function exportSettingsJson(settings: AppSettings): string {
     exportedAt: new Date().toISOString(),
     theme: settings.theme,
     categories: settings.categories,
-    preferences: settings.preferences,
     exceptions: settings.exceptions,
     saveInputText: settings.saveInputText,
   };
@@ -177,7 +134,7 @@ export function importSettingsJson(json: string): AppSettings {
       throw new Error("این فایل با نسخه جدیدتری از فاصله‌نگار ساخته شده و این نسخه نمی‌تواند آن را بخواند.");
     }
   }
-  if (r.app === undefined && r.version === undefined && !Array.isArray(r.preferences) && !Array.isArray(r.exceptions)) {
+  if (r.app === undefined && r.version === undefined && !Array.isArray(r.exceptions)) {
     throw new Error("فایل تنظیمات فاصله‌نگار تشخیص داده نشد.");
   }
   return normalizeSettings(r);

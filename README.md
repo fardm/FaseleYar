@@ -15,7 +15,7 @@
 npm install
 npm run dev        # http://127.0.0.1:5173
 npm run build      # dist/
-npm test           # 105 تست
+npm test           # 95 تست
 npm run typecheck
 npm run dict:build
 ```

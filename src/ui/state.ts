@@ -1,9 +1,9 @@
-import type { Category, ExceptionType, FixResult, PreferenceMode } from "../core/types";
+import type { Category, ExceptionType, FixResult } from "../core/types";
 import type { AppSettings } from "../preferences/settings";
 
 export type TabId = "workspace" | "settings";
 
-export type SettingsTab = "general" | "preferences" | "exceptions";
+export type SettingsTab = "general" | "exceptions";
 
 export type SourceFormat = "txt" | "md" | "markdown";
 
@@ -24,16 +24,6 @@ export type ReportSortColumn = "category" | "confidence" | "status" | null;
 export interface ReportSortState {
   column: ReportSortColumn;
   dir: "asc" | "desc";
-}
-
-export interface PrefDraft {
-  id: string | null;
-  title: string;
-  joined: string;
-  zwnj: string;
-  space: string;
-  custom: string;
-  selected: PreferenceMode;
 }
 
 export interface ExceptionDraft {
@@ -65,8 +55,6 @@ export interface AppState {
   /** Confirmation modal before overwriting the source file */
   confirmSave: boolean;
   busy: boolean;
-  prefDraft: PrefDraft | null;
-  prefError: string | null;
   exDraft: ExceptionDraft | null;
   exError: string | null;
   settingsError: string | null;

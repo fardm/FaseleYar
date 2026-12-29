@@ -19,7 +19,6 @@ describe("settings storage and import/export", () => {
     const s = loadSettings(new MemoryStorage());
     expect(s.version).toBe(SETTINGS_VERSION);
     expect(s.theme).toBe("system");
-    expect(s.preferences.length).toBeGreaterThan(0);
     expect(s.exceptions).toHaveLength(0);
     expect(s.saveInputText).toBe(false);
     expect(s.categories).toEqual({ prefix: true, suffix: true, compound: true, normalization: true });
@@ -31,7 +30,6 @@ describe("settings storage and import/export", () => {
     s.theme = "dark";
     s.categories.prefix = false;
     s.exceptions = [{ id: "x1", type: "force", phrase: "می نوشید", replacement: "مینوشید", enabled: true }];
-    s.preferences[0].selected = "zwnj";
     expect(saveSettings(s, storage)).toBe(true);
     expect(storage.getItem(SETTINGS_KEY)).toContain("fasehlenegar");
 
@@ -40,7 +38,6 @@ describe("settings storage and import/export", () => {
     expect(loaded.categories.prefix).toBe(false);
     expect(loaded.categories.suffix).toBe(true);
     expect(loaded.exceptions).toEqual(s.exceptions);
-    expect(loaded.preferences[0].selected).toBe("zwnj");
   });
 
   it("recovers from corrupted storage", () => {
@@ -61,7 +58,6 @@ describe("settings storage and import/export", () => {
     const imported = importSettingsJson(json);
     expect(imported.theme).toBe("light");
     expect(imported.exceptions).toHaveLength(1);
-    expect(imported.preferences.length).toBe(s.preferences.length);
   });
 
   it("rejects invalid or newer settings files", () => {
@@ -74,11 +70,6 @@ describe("settings storage and import/export", () => {
   it("sanitizes malformed entries while importing", () => {
     const s = normalizeSettings({
       version: 1,
-      preferences: [
-        { title: "x", joined: "کتابها", zwnj: "کتاب‌ها", selected: "zwnj", category: "suffix" },
-        { title: "empty" },
-        null,
-      ],
       exceptions: [
         { type: "force", phrase: "الف" }, // missing replacement → dropped
         { type: "ignore", phrase: "ب" },
@@ -89,7 +80,6 @@ describe("settings storage and import/export", () => {
     });
     expect(s.theme).toBe("system");
     expect(s.categories.prefix).toBe(false);
-    expect(s.preferences).toHaveLength(1);
     expect(s.exceptions).toHaveLength(2);
   });
 

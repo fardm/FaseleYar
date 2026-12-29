@@ -10,13 +10,11 @@ const MAX_PHRASE_TOKENS = 4;
 /**
  * Dictionary-based compound rule (دانش آموز → دانش‌آموز، گفت و گو → گفت‌وگو، ...).
  * Phrases are matched on a key without spaces/ZWNJ, so any spelling variant of the
- * same words maps to the dictionary form. Longest phrase wins; keys that are managed
- * by a user preference are skipped so the preference stays in control.
+ * same words maps to the dictionary form. Longest phrase wins.
  */
 export function collectCompoundEdits(
   working: string,
   tokens: Token[],
-  preferenceKeys: Set<string>,
 ): Edit[] {
   const edits: Edit[] = [];
   const consumed = new Set<number>();
@@ -38,7 +36,6 @@ export function collectCompoundEdits(
         .slice(phrase.tokenStart, phrase.tokenStart + n)
         .map((t) => stripKey(t.text))
         .join("");
-      if (preferenceKeys.has(key)) continue;
       const target = COMPOUND_MAP.get(key);
       if (!target) continue;
 

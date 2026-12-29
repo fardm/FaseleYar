@@ -5,18 +5,7 @@ export { unifyChars, stripKey, ZWNJ } from "./core/normalizer";
 export { tokenize } from "./core/tokenizer";
 export { computeProtected } from "./core/protected";
 export { buildStats, filterCorrections, formatReportText, CATEGORY_LABELS } from "./core/reporter";
-export { VERB_INDEX, COMPOUND_MAP, DEFAULT_PREFERENCES } from "./core/dictionaries";
-export {
-  createPreference,
-  updatePreference,
-  removePreference,
-  validatePreference,
-  resolvePreferenceTarget,
-  preferenceVariants,
-  buildPreferenceIndex,
-  MODE_LABELS,
-  PREFERENCE_MODES,
-} from "./preferences/preferences";
+export { VERB_INDEX, COMPOUND_MAP } from "./core/dictionaries";
 export * from "./preferences/settings";
 export type {
   Category,
@@ -24,8 +13,6 @@ export type {
   Correction,
   FixResult,
   FixStats,
-  Preference,
-  PreferenceMode,
   ExceptionRule,
   ExceptionType,
   EngineOptions,

@@ -1,9 +1,7 @@
 import verbsJson from "../dictionaries/verbs.json";
 import compoundsJson from "../dictionaries/compounds.json";
-import defaultPreferencesJson from "../dictionaries/default-preferences.json";
 import suffixExceptionsJson from "../dictionaries/suffix-exceptions.json";
 import { stripKey, unifyChars } from "./normalizer";
-import type { Preference } from "./types";
 
 interface VerbEntry {
   infinitive: string;
@@ -73,12 +71,6 @@ export function buildCompoundMap(): Map<string, string> {
 }
 
 export const COMPOUND_MAP: Map<string, string> = buildCompoundMap();
-
-export const DEFAULT_PREFERENCES: Preference[] = (defaultPreferencesJson.preferences as Preference[]).map((p) => ({
-  ...p,
-  selected: p.selected ?? "joined",
-  category: p.category ?? "compound",
-}));
 
 export const NO_PLURAL_SUFFIX = new Set<string>(suffixExceptionsJson.noPluralSuffix.map(stripKey));
 export const NO_COMPARATIVE_SUFFIX = new Set<string>(suffixExceptionsJson.noComparativeSuffix.map(stripKey));
