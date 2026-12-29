@@ -1,0 +1,575 @@
+{
+  "version": 1,
+  "description": "ستاک‌های گذشته و حال افعال فارسی پرکاربرد. صورت‌های صرف‌شده در زمان اجرا از روی ستاک‌ها ساخته می‌شوند.",
+  "verbs": [
+    {
+      "infinitive": "آزمودن",
+      "past": "آزمود",
+      "present": "آزمای"
+    },
+    {
+      "infinitive": "آسودن",
+      "past": "آسود",
+      "present": "آسای"
+    },
+    {
+      "infinitive": "آشفتن",
+      "past": "آشفت",
+      "present": "آشوب"
+    },
+    {
+      "infinitive": "آفریدن",
+      "past": "آفرید",
+      "present": "آفرین"
+    },
+    {
+      "infinitive": "آمدن",
+      "past": "آمد",
+      "present": "آ",
+      "presentForms": [
+        "آیم",
+        "آیی",
+        "آید",
+        "آییم",
+        "آیید",
+        "آیند"
+      ]
+    },
+    {
+      "infinitive": "آمیختن",
+      "past": "آمیخت",
+      "present": "آمیز"
+    },
+    {
+      "infinitive": "آوردن",
+      "past": "آورد",
+      "present": "آور"
+    },
+    {
+      "infinitive": "افتادن",
+      "past": "افتاد",
+      "present": "افت"
+    },
+    {
+      "infinitive": "افزودن",
+      "past": "افزود",
+      "present": "افزای"
+    },
+    {
+      "infinitive": "افکندن",
+      "past": "افکند",
+      "present": "افکن"
+    },
+    {
+      "infinitive": "انگیختن",
+      "past": "انگیخت",
+      "present": "انگیز"
+    },
+    {
+      "infinitive": "ایستادن",
+      "past": "ایستاد",
+      "present": "ایست"
+    },
+    {
+      "infinitive": "بافتن",
+      "past": "بافت",
+      "present": "باف"
+    },
+    {
+      "infinitive": "بالیدن",
+      "past": "بالید",
+      "present": "بال"
+    },
+    {
+      "infinitive": "بخشودن",
+      "past": "بخشود",
+      "present": "بخشای"
+    },
+    {
+      "infinitive": "بخشیدن",
+      "past": "بخشید",
+      "present": "بخش"
+    },
+    {
+      "infinitive": "بردن",
+      "past": "برد",
+      "present": "بر"
+    },
+    {
+      "infinitive": "بریدن",
+      "past": "برید",
+      "present": "بر"
+    },
+    {
+      "infinitive": "بستن",
+      "past": "بست",
+      "present": "بند"
+    },
+    {
+      "infinitive": "بودن",
+      "past": "بود",
+      "present": "باش"
+    },
+    {
+      "infinitive": "بوییدن",
+      "past": "بویید",
+      "present": "بوی"
+    },
+    {
+      "infinitive": "پذیرفتن",
+      "past": "پذیرفت",
+      "present": "پذیر"
+    },
+    {
+      "infinitive": "پرداختن",
+      "past": "پرداخت",
+      "present": "پرداز"
+    },
+    {
+      "infinitive": "پرسیدن",
+      "past": "پرسید",
+      "present": "پرس"
+    },
+    {
+      "infinitive": "پروردن",
+      "past": "پرورد",
+      "present": "پرور"
+    },
+    {
+      "infinitive": "پریدن",
+      "past": "پرید",
+      "present": "پر"
+    },
+    {
+      "infinitive": "پوشاندن",
+      "past": "پوشاند",
+      "present": "پوشان"
+    },
+    {
+      "infinitive": "پوشیدن",
+      "past": "پوشید",
+      "present": "پوش"
+    },
+    {
+      "infinitive": "پیمودن",
+      "past": "پیمود",
+      "present": "پیمای"
+    },
+    {
+      "infinitive": "تابیدن",
+      "past": "تابید",
+      "present": "تاب"
+    },
+    {
+      "infinitive": "تافتن",
+      "past": "تافت",
+      "present": "تاب"
+    },
+    {
+      "infinitive": "ترساندن",
+      "past": "ترساند",
+      "present": "ترسان"
+    },
+    {
+      "infinitive": "ترسیدن",
+      "past": "ترسید",
+      "present": "ترس"
+    },
+    {
+      "infinitive": "توانستن",
+      "past": "توانست",
+      "present": "توان"
+    },
+    {
+      "infinitive": "جستن",
+      "past": "جست",
+      "present": "جو"
+    },
+    {
+      "infinitive": "جنبیدن",
+      "past": "جنبید",
+      "present": "جنب"
+    },
+    {
+      "infinitive": "جوشیدن",
+      "past": "جوشید",
+      "present": "جوش"
+    },
+    {
+      "infinitive": "چرخیدن",
+      "past": "چرخید",
+      "present": "چرخ"
+    },
+    {
+      "infinitive": "چسبیدن",
+      "past": "چسبید",
+      "present": "چسب"
+    },
+    {
+      "infinitive": "چشیدن",
+      "past": "چشید",
+      "present": "چش",
+      "ambiguous": true
+    },
+    {
+      "infinitive": "خراشیدن",
+      "past": "خراشید",
+      "present": "خراش"
+    },
+    {
+      "infinitive": "خریدن",
+      "past": "خرید",
+      "present": "خر"
+    },
+    {
+      "infinitive": "خندیدن",
+      "past": "خندید",
+      "present": "خند"
+    },
+    {
+      "infinitive": "خواباندن",
+      "past": "خواباند",
+      "present": "خوابان"
+    },
+    {
+      "infinitive": "خوابیدن",
+      "past": "خوابید",
+      "present": "خواب"
+    },
+    {
+      "infinitive": "خواستن",
+      "past": "خواست",
+      "present": "خواه"
+    },
+    {
+      "infinitive": "خواندن",
+      "past": "خواند",
+      "present": "خوان"
+    },
+    {
+      "infinitive": "خوردن",
+      "past": "خورد",
+      "present": "خور",
+      "ambiguous": true
+    },
+    {
+      "infinitive": "دادن",
+      "past": "داد",
+      "present": "ده"
+    },
+    {
+      "infinitive": "داشتن",
+      "past": "داشت",
+      "present": "دار"
+    },
+    {
+      "infinitive": "دانستن",
+      "past": "دانست",
+      "present": "دان"
+    },
+    {
+      "infinitive": "درخشیدن",
+      "past": "درخشید",
+      "present": "درخش"
+    },
+    {
+      "infinitive": "دریدن",
+      "past": "درید",
+      "present": "در"
+    },
+    {
+      "infinitive": "دزدیدن",
+      "past": "دزدید",
+      "present": "دزد"
+    },
+    {
+      "infinitive": "دمیدن",
+      "past": "دمید",
+      "present": "دم"
+    },
+    {
+      "infinitive": "دویدن",
+      "past": "دوید",
+      "present": "دو"
+    },
+    {
+      "infinitive": "دیدن",
+      "past": "دید",
+      "present": "بین"
+    },
+    {
+      "infinitive": "ربودن",
+      "past": "ربود",
+      "present": "ربای"
+    },
+    {
+      "infinitive": "رساندن",
+      "past": "رساند",
+      "present": "رسان"
+    },
+    {
+      "infinitive": "رسیدن",
+      "past": "رسید",
+      "present": "رس"
+    },
+    {
+      "infinitive": "رفتن",
+      "past": "رفت",
+      "present": "رو"
+    },
+    {
+      "infinitive": "رقصیدن",
+      "past": "رقصید",
+      "present": "رقص"
+    },
+    {
+      "infinitive": "ریختن",
+      "past": "ریخت",
+      "present": "ریز"
+    },
+    {
+      "infinitive": "زدن",
+      "past": "زد",
+      "present": "زن"
+    },
+    {
+      "infinitive": "زدودن",
+      "past": "زدود",
+      "present": "زدای"
+    },
+    {
+      "infinitive": "زیستن",
+      "past": "زیست",
+      "present": "زی"
+    },
+    {
+      "infinitive": "ساختن",
+      "past": "ساخت",
+      "present": "ساز"
+    },
+    {
+      "infinitive": "سپردن",
+      "past": "سپرد",
+      "present": "سپر"
+    },
+    {
+      "infinitive": "ستاندن",
+      "past": "ستاند",
+      "present": "ستان"
+    },
+    {
+      "infinitive": "ستودن",
+      "past": "ستود",
+      "present": "ستای"
+    },
+    {
+      "infinitive": "سوختن",
+      "past": "سوخت",
+      "present": "سوز"
+    },
+    {
+      "infinitive": "شدن",
+      "past": "شد",
+      "present": "شو"
+    },
+    {
+      "infinitive": "شکافتن",
+      "past": "شکافت",
+      "present": "شکاف"
+    },
+    {
+      "infinitive": "شکستن",
+      "past": "شکست",
+      "present": "شکن"
+    },
+    {
+      "infinitive": "شمردن",
+      "past": "شمرد",
+      "present": "شمر"
+    },
+    {
+      "infinitive": "شنیدن",
+      "past": "شنید",
+      "present": "شنو"
+    },
+    {
+      "infinitive": "طلبیدن",
+      "past": "طلبید",
+      "present": "طلب"
+    },
+    {
+      "infinitive": "غلطیدن",
+      "past": "غلتید",
+      "present": "غلت"
+    },
+    {
+      "infinitive": "فرستادن",
+      "past": "فرستاد",
+      "present": "فرست"
+    },
+    {
+      "infinitive": "فرمودن",
+      "past": "فرمود",
+      "present": "فرمای"
+    },
+    {
+      "infinitive": "فروختن",
+      "past": "فروخت",
+      "present": "فروش"
+    },
+    {
+      "infinitive": "فشاندن",
+      "past": "فشاند",
+      "present": "فشان"
+    },
+    {
+      "infinitive": "فشردن",
+      "past": "فشرد",
+      "present": "فشر"
+    },
+    {
+      "infinitive": "فهمیدن",
+      "past": "فهمید",
+      "present": "فهم"
+    },
+    {
+      "infinitive": "کاستن",
+      "past": "کاست",
+      "present": "کاه"
+    },
+    {
+      "infinitive": "کاویدن",
+      "past": "کاوید",
+      "present": "کاو"
+    },
+    {
+      "infinitive": "کردن",
+      "past": "کرد",
+      "present": "کن"
+    },
+    {
+      "infinitive": "کشیدن",
+      "past": "کشید",
+      "present": "کش"
+    },
+    {
+      "infinitive": "کوشیدن",
+      "past": "کوشید",
+      "present": "کوش"
+    },
+    {
+      "infinitive": "کوفتن",
+      "past": "کوفت",
+      "present": "کوب"
+    },
+    {
+      "infinitive": "گذاشتن",
+      "past": "گذاشت",
+      "present": "گذار"
+    },
+    {
+      "infinitive": "گذشتن",
+      "past": "گذشت",
+      "present": "گذر"
+    },
+    {
+      "infinitive": "گرداندن",
+      "past": "گرداند",
+      "present": "گردان"
+    },
+    {
+      "infinitive": "گرفتن",
+      "past": "گرفت",
+      "present": "گیر"
+    },
+    {
+      "infinitive": "گریختن",
+      "past": "گریخت",
+      "present": "گریز"
+    },
+    {
+      "infinitive": "گریستن",
+      "past": "گریست",
+      "present": "گری"
+    },
+    {
+      "infinitive": "گشتن",
+      "past": "گشت",
+      "present": "گرد"
+    },
+    {
+      "infinitive": "گفتن",
+      "past": "گفت",
+      "present": "گو"
+    },
+    {
+      "infinitive": "گماردن",
+      "past": "گمارد",
+      "present": "گمار"
+    },
+    {
+      "infinitive": "لرزیدن",
+      "past": "لرزید",
+      "present": "لرز"
+    },
+    {
+      "infinitive": "ماندن",
+      "past": "ماند",
+      "present": "مان"
+    },
+    {
+      "infinitive": "نشاندن",
+      "past": "نشاند",
+      "present": "نشان"
+    },
+    {
+      "infinitive": "نشستن",
+      "past": "نشست",
+      "present": "نشین"
+    },
+    {
+      "infinitive": "نگاشتن",
+      "past": "نگاشت",
+      "present": "نگار"
+    },
+    {
+      "infinitive": "نگریستن",
+      "past": "نگریست",
+      "present": "نگر"
+    },
+    {
+      "infinitive": "نمودن",
+      "past": "نمود",
+      "present": "نما",
+      "presentForms": [
+        "نمایم",
+        "نمایی",
+        "نماید",
+        "نماییم",
+        "نمایید",
+        "نمایند"
+      ]
+    },
+    {
+      "infinitive": "نوشتن",
+      "past": "نوشت",
+      "present": "نویس"
+    },
+    {
+      "infinitive": "نوشیدن",
+      "past": "نوشید",
+      "present": "نوش",
+      "ambiguous": true
+    },
+    {
+      "infinitive": "نهادن",
+      "past": "نهاد",
+      "present": "نه"
+    },
+    {
+      "infinitive": "یافتن",
+      "past": "یافت",
+      "present": "یاب"
+    }
+  ]
+}

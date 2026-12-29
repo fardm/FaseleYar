@@ -1,0 +1,55 @@
+import type { Category, ExceptionType, FixResult, PreferenceMode } from "../core/types";
+import type { AppSettings } from "../preferences/settings";
+
+export type TabId = "workspace" | "preferences" | "exceptions" | "settings";
+
+export type SourceFormat = "txt" | "md" | "markdown";
+
+export interface SourceFileInfo {
+  name: string;
+  size: number;
+  format: SourceFormat;
+}
+
+export interface ReportFilterState {
+  category: Category | "all";
+  kind: "all" | "applied" | "suggested";
+  query: string;
+}
+
+export interface PrefDraft {
+  id: string | null;
+  title: string;
+  joined: string;
+  zwnj: string;
+  space: string;
+  custom: string;
+  selected: PreferenceMode;
+}
+
+export interface ExceptionDraft {
+  id: string | null;
+  type: ExceptionType;
+  phrase: string;
+  replacement: string;
+  note: string;
+}
+
+export interface AppState {
+  settings: AppSettings;
+  tab: TabId;
+  input: string;
+  file: SourceFileInfo | null;
+  result: FixResult | null;
+  /** Ids of suggestions the user accepted */
+  accepted: string[];
+  filter: ReportFilterState;
+  compare: boolean;
+  busy: boolean;
+  prefDraft: PrefDraft | null;
+  prefError: string | null;
+  exDraft: ExceptionDraft | null;
+  exError: string | null;
+  settingsError: string | null;
+  settingsNotice: string | null;
+}

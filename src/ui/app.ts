@@ -1,0 +1,842 @@
+import { fixText } from "../core/fixer";
+import { formatReportText } from "../core/reporter";
+import type { Category, ExceptionRule, Preference, PreferenceMode } from "../core/types";
+import {
+  createPreference,
+  removePreference,
+  updatePreference,
+  validatePreference,
+} from "../preferences/preferences";
+import {
+  clearSavedInput,
+  defaultSettings,
+  exportSettingsJson,
+  importSettingsJson,
+  loadSavedInput,
+  loadSettings,
+  saveInput,
+  saveSettings,
+} from "../preferences/settings";
+import { getBrowserStorage } from "../preferences/storage";
+import { renderWorkspace } from "./editor";
+import { countWords, escapeHtml, faNum } from "./format";
+import { icon, type IconName } from "./icons";
+import { renderExceptionsTab, renderPreferencesTab, renderSettingsTab } from "./settings";
+import type { AppState, ExceptionDraft, PrefDraft, SourceFormat, TabId } from "./state";
+
+const storage = getBrowserStorage();
+const THEME_COLORS = { light: "روشن", dark: "تاریک" } as const;
+
+let state: AppState;
+let root: HTMLElement;
+let toastLayer: HTMLElement;
+let saveTimer: number | null = null;
+
+const DARK_MQ = typeof window !== "undefined" && window.matchMedia ? window.matchMedia("(prefers-color-scheme: dark)") : null;
+
+function createInitialState(): AppState {
+  const settings = loadSettings(storage);
+  const saved = settings.saveInputText ? loadSavedInput(storage) : null;
+  return {
+    settings,
+    tab: "workspace",
+    input: saved ?? "",
+    file: null,
+    result: null,
+    accepted: [],
+    filter: { category: "all", kind: "all", query: "" },
+    compare: false,
+    busy: false,
+    prefDraft: null,
+    prefError: null,
+    exDraft: null,
+    exError: null,
+    settingsError: null,
+    settingsNotice: null,
+  };
+}
+
+// ---------------------------------------------------------------------------
+// Theme
+// ---------------------------------------------------------------------------
+
+function resolvedTheme(): "light" | "dark" {
+  const t = state.settings.theme;
+  if (t === "system") return DARK_MQ?.matches ? "dark" : "light";
+  return t;
+}
+
+function applyTheme(): void {
+  const theme = resolvedTheme();
+  document.documentElement.dataset.theme = theme;
+  document.documentElement.lang = "fa";
+  document.documentElement.dir = "rtl";
+}
+
+function themeIcon(): IconName {
+  const t = state.settings.theme;
+  if (t === "light") return "sun";
+  if (t === "dark") return "moon";
+  return "monitor";
+}
+
+// ---------------------------------------------------------------------------
+// Toast
+// ---------------------------------------------------------------------------
+
+function toast(message: string, type: "success" | "error" | "info" = "info"): void {
+  if (!toastLayer) return;
+  const el = document.createElement("div");
+  el.className = `toast toast-${type}`;
+  const ic: IconName = type === "success" ? "circleCheck" : type === "error" ? "circleX" : "info";
+  el.innerHTML = `${icon(ic, 18)}<span>${escapeHtml(message)}</span>`;
+  toastLayer.appendChild(el);
+  window.setTimeout(() => {
+    el.classList.add("is-leaving");
+    window.setTimeout(() => el.remove(), 250);
+  }, 3200);
+}
+
+// ---------------------------------------------------------------------------
+// Engine helpers
+// ---------------------------------------------------------------------------
+
+function engineOptions(accepted: string[] = state.accepted) {
+  return {
+    categories: state.settings.categories,
+    preferences: state.settings.preferences,
+    exceptions: state.settings.exceptions,
+    markdown: state.file ? state.file.format !== "txt" : false,
+    accepted,
+  };
+}
+
+function persistSettings(): void {
+  saveSettings(state.settings, storage);
+}
+
+/** Re-runs the engine on the current input when a result is already shown. */
+function recompute(): void {
+  persistSettings();
+  if (state.result) {
+    state.result = fixText(state.input, engineOptions(state.accepted));
+  }
+  render();
+}
+
+function scheduleSavedInput(): void {
+  if (saveTimer !== null) window.clearTimeout(saveTimer);
+  saveTimer = window.setTimeout(() => {
+    saveTimer = null;
+    if (state.settings.saveInputText) saveInput(state.input, storage);
+  }, 350);
+}
+
+function runFix(): void {
+  if (state.busy || !state.input.trim()) return;
+  state.busy = true;
+  render();
+  window.setTimeout(() => {
+    try {
+      const res = fixText(state.input, engineOptions([]));
+      state.accepted = [];
+      state.result = res;
+      state.busy = false;
+      state.filter = { category: "all", kind: "all", query: "" };
+      render();
+      if (res.changes.length === 0 && res.suggestions.length === 0) {
+        toast("متن از قبل درست است؛ تغییری لازم نبود.", "info");
+      } else {
+        const parts = [`${faNum(res.changes.length)} اصلاح انجام شد`];
+        if (res.suggestions.length > 0) parts.push(`${faNum(res.suggestions.length)} پیشنهاد آماده تأیید است`);
+        toast(parts.join(" و ") + ".", "success");
+      }
+    } catch (err) {
+      state.busy = false;
+      render();
+      toast("خطا در پردازش متن: " + (err instanceof Error ? err.message : String(err)), "error");
+    }
+  }, 30);
+}
+
+function acceptSuggestion(id: string): void {
+  if (!state.result) return;
+  state.accepted = Array.from(new Set([...state.accepted, id]));
+  state.result = fixText(state.input, engineOptions(state.accepted));
+  render();
+  toast("پیشنهاد اعمال شد.", "success");
+}
+
+function acceptAllSuggestions(): void {
+  if (!state.result || state.result.suggestions.length === 0) return;
+  const count = state.result.suggestions.length;
+  state.accepted = Array.from(new Set([...state.accepted, ...state.result.suggestions.map((s) => s.id)]));
+  state.result = fixText(state.input, engineOptions(state.accepted));
+  render();
+  toast(`${faNum(count)} پیشنهاد اعمال شد.`, "success");
+}
+
+// ---------------------------------------------------------------------------
+// File, clipboard and download helpers
+// ---------------------------------------------------------------------------
+
+function formatOfFile(name: string): SourceFormat | null {
+  const ext = name.toLowerCase().split(".").pop() ?? "";
+  if (ext === "txt") return "txt";
+  if (ext === "md") return "md";
+  if (ext === "markdown") return "markdown";
+  return null;
+}
+
+async function handleDocumentFile(file: File): Promise<void> {
+  const format = formatOfFile(file.name);
+  if (!format) {
+    toast("فقط فایل‌های TXT، MD و MARKDOWN پشتیبانی می‌شوند.", "error");
+    return;
+  }
+  if (file.size > 5 * 1024 * 1024) {
+    toast("حجم فایل بیشتر از ۵ مگابایت است.", "error");
+    return;
+  }
+  try {
+    const raw = await file.text();
+    const text = raw.replace(/^\uFEFF/, "");
+    state.input = text;
+    state.file = { name: file.name, size: file.size, format };
+    state.result = null;
+    state.accepted = [];
+    state.compare = false;
+    if (state.settings.saveInputText) saveInput(state.input, storage);
+    render();
+    toast(`فایل «${file.name}» در مرورگر خوانده شد.`, "success");
+  } catch {
+    toast("خواندن فایل ممکن نشد.", "error");
+  }
+}
+
+function updateCounters(value: string): void {
+  const cc = document.getElementById("char-count");
+  if (cc) cc.textContent = `${faNum(value.length)} کاراکتر`;
+  const wc = document.getElementById("word-count");
+  if (wc) wc.textContent = `${faNum(countWords(value))} کلمه`;
+  const clearBtn = root.querySelector<HTMLButtonElement>('[data-action="clear-input"]');
+  if (clearBtn) clearBtn.disabled = !value.trim();
+  const fixBtn = root.querySelector<HTMLButtonElement>('[data-action="fix"]');
+  if (fixBtn) fixBtn.disabled = !value.trim() || state.busy;
+}
+
+function onMainInput(value: string): void {
+  state.input = value;
+  updateCounters(value);
+  if (state.result) {
+    state.result = null;
+    state.accepted = [];
+    state.compare = false;
+    render();
+  }
+  if (state.settings.saveInputText) scheduleSavedInput();
+}
+
+async function copyText(text: string, okMessage: string): Promise<void> {
+  try {
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      await navigator.clipboard.writeText(text);
+      toast(okMessage, "success");
+      return;
+    }
+  } catch {
+    // fall through to the legacy path
+  }
+  try {
+    const ta = document.createElement("textarea");
+    ta.value = text;
+    ta.setAttribute("readonly", "");
+    ta.style.position = "fixed";
+    ta.style.top = "-1000px";
+    ta.style.opacity = "0";
+    document.body.appendChild(ta);
+    ta.select();
+    const ok = document.execCommand("copy");
+    ta.remove();
+    toast(ok ? okMessage : "کپی ممکن نشد؛ متن را دستی انتخاب و کپی کنید.", ok ? "success" : "error");
+  } catch {
+    toast("کپی ممکن نشد؛ متن را دستی انتخاب و کپی کنید.", "error");
+  }
+}
+
+function downloadBlob(filename: string, content: string, mime: string): void {
+  const blob = new Blob([content], { type: mime });
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement("a");
+  a.href = url;
+  a.download = filename;
+  document.body.appendChild(a);
+  a.click();
+  a.remove();
+  window.setTimeout(() => URL.revokeObjectURL(url), 1500);
+}
+
+function downloadOutput(kind: "txt" | "md"): void {
+  if (!state.result) return;
+  const base = state.file ? state.file.name.replace(/\.[^.]+$/, "") : "fasehlenegar";
+  const filename = `${base}-اصلاح‌شده.${kind}`;
+  if (kind === "txt") {
+    downloadBlob(filename, "\uFEFF" + state.result.text, "text/plain;charset=utf-8");
+  } else {
+    downloadBlob(filename, state.result.text, "text/markdown;charset=utf-8");
+  }
+  toast(`فایل ${kind === "txt" ? "TXT" : "Markdown"} دانلود شد.`, "success");
+}
+
+function copyReport(): void {
+  if (!state.result) return;
+  const all = [...state.result.changes, ...state.result.suggestions].sort((a, b) => a.position - b.position);
+  if (all.length === 0) {
+    toast("گزارشی برای کپی وجود ندارد.", "info");
+    return;
+  }
+  void copyText(formatReportText(all), "گزارش تغییرات کپی شد.");
+}
+
+async function handleSettingsImport(file: File): Promise<void> {
+  try {
+    const text = await file.text();
+    const imported = importSettingsJson(text);
+    state.settings = imported;
+    state.prefDraft = null;
+    state.exDraft = null;
+    state.prefError = null;
+    state.exError = null;
+    state.settingsError = null;
+    state.settingsNotice = "تنظیمات با موفقیت وارد شد.";
+    if (!imported.saveInputText) clearSavedInput(storage);
+    else saveInput(state.input, storage);
+    applyTheme();
+    recompute();
+    toast("تنظیمات وارد شد.", "success");
+  } catch (err) {
+    state.settingsNotice = null;
+    state.settingsError = err instanceof Error ? err.message : "خواندن فایل تنظیمات ممکن نشد.";
+    render();
+    toast("فایل تنظیمات معتبر نیست.", "error");
+  }
+}
+
+// ---------------------------------------------------------------------------
+// Header and page shell
+// ---------------------------------------------------------------------------
+
+const TABS: Array<{ id: TabId; label: string; icon: IconName }> = [
+  { id: "workspace", label: "ابزار", icon: "wand" },
+  { id: "preferences", label: "ترجیحات نگارشی", icon: "sliders" },
+  { id: "exceptions", label: "استثناها", icon: "ban" },
+  { id: "settings", label: "تنظیمات", icon: "settings" },
+];
+
+function renderHeader(): string {
+  return `
+    <header class="topbar">
+      <div class="brand">
+        <div class="brand-mark">${icon("wand", 22)}</div>
+        <div class="brand-text">
+          <h1>فاصله‌نگار</h1>
+          <p class="brand-sub">اصلاح‌گر نیم‌فاصله و فاصله‌گذاری فارسی</p>
+        </div>
+      </div>
+      <nav class="tabs" role="tablist" aria-label="بخش‌های برنامه">
+        ${TABS.map(
+          (t) => `
+          <button class="tab ${state.tab === t.id ? "active" : ""}" role="tab" aria-selected="${state.tab === t.id}" data-action="set-tab" data-tab="${t.id}">
+            ${icon(t.icon, 16)}<span>${t.label}</span>
+          </button>`,
+        ).join("")}
+      </nav>
+      <div class="topbar-actions">
+        <button class="icon-btn theme-btn" data-action="cycle-theme" title="تغییر تم روشن / تاریک" aria-label="تغییر تم">${icon(themeIcon(), 18)}</button>
+      </div>
+    </header>`;
+}
+
+function renderCurrentTab(): string {
+  switch (state.tab) {
+    case "preferences":
+      return renderPreferencesTab(state);
+    case "exceptions":
+      return renderExceptionsTab(state);
+    case "settings":
+      return renderSettingsTab(state);
+    default:
+      return renderWorkspace(state);
+  }
+}
+
+function renderAppHtml(): string {
+  return `
+    <div class="app-shell">
+      ${renderHeader()}
+      <main class="content">${renderCurrentTab()}</main>
+      <footer class="footer">
+        <span>${icon("shieldCheck", 14)} کاملاً آفلاین · بدون سرور · بدون ارسال متن</span>
+        <span>فاصله‌نگار نسخه ۱٫۰٫۰</span>
+      </footer>
+    </div>`;
+}
+
+/**
+ * Full re-render. Focus, caret and scroll position are restored so typing in an
+ * input is not interrupted when a re-render is triggered from it.
+ */
+function render(): void {
+  const active = document.activeElement as HTMLElement | null;
+  const activeId = active && active.id ? active.id : null;
+  let selStart: number | null = null;
+  let selEnd: number | null = null;
+  if (activeId) {
+    const field = active as unknown as HTMLInputElement | HTMLTextAreaElement;
+    if (typeof field.selectionStart === "number") {
+      selStart = field.selectionStart;
+      selEnd = field.selectionEnd;
+    }
+  }
+  const scrollY = window.scrollY;
+
+  root.innerHTML = renderAppHtml();
+  root.dataset.ready = "true";
+
+  if (activeId) {
+    const el = document.getElementById(activeId) as HTMLInputElement | HTMLTextAreaElement | null;
+    if (el && !("disabled" in el && (el as HTMLButtonElement).disabled)) {
+      el.focus({ preventScroll: true });
+      if (selStart !== null && selEnd !== null) {
+        try {
+          el.setSelectionRange(selStart, selEnd);
+        } catch {
+          // some input types (checkbox, radio, file) do not support selection
+        }
+      }
+    }
+  }
+  if (Math.abs(window.scrollY - scrollY) > 1) window.scrollTo(0, scrollY);
+}
+
+// ---------------------------------------------------------------------------
+// Event handlers
+// ---------------------------------------------------------------------------
+
+function switchTab(tab: TabId): void {
+  state.tab = tab;
+  state.prefDraft = null;
+  state.prefError = null;
+  state.exDraft = null;
+  state.exError = null;
+  state.settingsError = null;
+  state.settingsNotice = null;
+  render();
+  window.scrollTo(0, 0);
+}
+
+function deletePreference(id: string): void {
+  state.settings.preferences = removePreference(state.settings.preferences, id);
+  if (state.prefDraft?.id === id) {
+    state.prefDraft = null;
+    state.prefError = null;
+  }
+  recompute();
+  toast("ترجیح حذف شد.", "info");
+}
+
+function editPreference(id: string): void {
+  const p: Preference | undefined = state.settings.preferences.find((x) => x.id === id);
+  if (!p) return;
+  state.prefDraft = {
+    id: p.id,
+    title: p.title,
+    joined: p.joined ?? "",
+    zwnj: p.zwnj ?? "",
+    space: p.space ?? "",
+    custom: p.custom ?? "",
+    selected: p.selected,
+  };
+  state.prefError = null;
+  render();
+  document.querySelector<HTMLFormElement>('[data-form="pref"]')?.scrollIntoView({ behavior: "smooth", block: "center" });
+  document.getElementById("pref-title")?.focus({ preventScroll: true });
+}
+
+function editException(id: string): void {
+  const ex: ExceptionRule | undefined = state.settings.exceptions.find((x) => x.id === id);
+  if (!ex) return;
+  state.exDraft = {
+    id: ex.id,
+    type: ex.type,
+    phrase: ex.phrase,
+    replacement: ex.replacement ?? "",
+    note: ex.note ?? "",
+  };
+  state.exError = null;
+  render();
+  document.querySelector<HTMLFormElement>('[data-form="ex"]')?.scrollIntoView({ behavior: "smooth", block: "center" });
+  document.getElementById("ex-phrase")?.focus({ preventScroll: true });
+}
+
+function deleteException(id: string): void {
+  state.settings.exceptions = state.settings.exceptions.filter((x) => x.id !== id);
+  if (state.exDraft?.id === id) {
+    state.exDraft = null;
+    state.exError = null;
+  }
+  recompute();
+  toast("استثنا حذف شد.", "info");
+}
+
+function makeId(prefix: string): string {
+  return `${prefix}-${Date.now().toString(36)}-${Math.random().toString(36).slice(2, 7)}`;
+}
+
+function submitPreferenceForm(form: HTMLFormElement): void {
+  const fd = new FormData(form);
+  const val = (k: string) => String(fd.get(k) ?? "").trim();
+  const selectedRaw = val("selected");
+  const selected: PreferenceMode = ["joined", "zwnj", "space", "custom"].includes(selectedRaw)
+    ? (selectedRaw as PreferenceMode)
+    : "joined";
+  const data = {
+    title: val("title"),
+    joined: val("joined") || undefined,
+    zwnj: val("zwnj") || undefined,
+    space: val("space") || undefined,
+    custom: val("custom") || undefined,
+    selected,
+    category: "compound" as Category,
+  };
+  const error = validatePreference(data);
+  if (error) {
+    state.prefError = error;
+    render();
+    return;
+  }
+  if (state.prefDraft?.id) {
+    state.settings.preferences = updatePreference(state.settings.preferences, state.prefDraft.id, data);
+  } else {
+    state.settings.preferences = [...state.settings.preferences, createPreference(data, state.settings.preferences)];
+  }
+  state.prefDraft = null;
+  state.prefError = null;
+  recompute();
+  toast("ترجیح ذخیره شد.", "success");
+}
+
+function submitExceptionForm(form: HTMLFormElement): void {
+  const fd = new FormData(form);
+  const val = (k: string) => String(fd.get(k) ?? "").trim();
+  const type = val("type") === "force" ? "force" : "ignore";
+  const phrase = val("phrase");
+  const replacement = val("replacement");
+  const note = val("note") || undefined;
+  if (!phrase) {
+    state.exError = "عبارت استثنا را وارد کنید.";
+    render();
+    return;
+  }
+  if (type === "force" && !replacement) {
+    state.exError = "برای حالت «تبدیل کن»، شکل جایگزین را وارد کنید.";
+    render();
+    return;
+  }
+  const existing = state.exDraft?.id ? state.settings.exceptions.find((x) => x.id === state.exDraft?.id) : undefined;
+  const next: ExceptionRule = {
+    id: existing?.id ?? makeId("ex"),
+    type,
+    phrase,
+    replacement: type === "force" ? replacement : undefined,
+    note,
+    enabled: existing ? existing.enabled : true,
+  };
+  if (existing) {
+    state.settings.exceptions = state.settings.exceptions.map((x) => (x.id === existing.id ? next : x));
+  } else {
+    state.settings.exceptions = [...state.settings.exceptions, next];
+  }
+  state.exDraft = null;
+  state.exError = null;
+  recompute();
+  toast("استثنا ذخیره شد.", "success");
+}
+
+function newPrefDraft(): PrefDraft {
+  return { id: null, title: "", joined: "", zwnj: "", space: "", custom: "", selected: "joined" };
+}
+
+function newExDraft(): ExceptionDraft {
+  return { id: null, type: "ignore", phrase: "", replacement: "", note: "" };
+}
+
+function handleAction(action: string, el: HTMLElement): void {
+  const dataset = el.dataset;
+  switch (action) {
+    case "fix":
+      runFix();
+      break;
+    case "clear-input":
+      state.input = "";
+      state.result = null;
+      state.accepted = [];
+      state.compare = false;
+      if (state.settings.saveInputText) saveInput("", storage);
+      render();
+      document.getElementById("input-text")?.focus();
+      break;
+    case "pick-file":
+      document.getElementById("file-input")?.click();
+      break;
+    case "remove-file":
+      state.file = null;
+      state.compare = false;
+      render();
+      toast("فایل از فهرست حذف شد؛ متن در کادر ورودی باقی ماند.", "info");
+      break;
+    case "copy-output":
+      if (state.result) void copyText(state.result.text, "متن اصلاح‌شده کپی شد.");
+      break;
+    case "download-txt":
+      downloadOutput("txt");
+      break;
+    case "download-md":
+      downloadOutput("md");
+      break;
+    case "swap":
+      if (state.result) {
+        state.input = state.result.text;
+        state.result = null;
+        state.accepted = [];
+        state.compare = false;
+        if (state.settings.saveInputText) saveInput(state.input, storage);
+        render();
+        toast("متن اصلاح‌شده به کادر ورودی منتقل شد.", "info");
+      }
+      break;
+    case "toggle-compare":
+      state.compare = !state.compare;
+      render();
+      break;
+    case "copy-report":
+      copyReport();
+      break;
+    case "accept-suggestion":
+      if (dataset.id) acceptSuggestion(dataset.id);
+      break;
+    case "accept-all":
+      acceptAllSuggestions();
+      break;
+    case "set-cat":
+      state.filter.category = (dataset.cat as Category | "all") ?? "all";
+      render();
+      break;
+    case "set-kind":
+      state.filter.kind = (dataset.kind as AppState["filter"]["kind"]) ?? "all";
+      render();
+      break;
+    case "set-tab":
+      if (dataset.tab) switchTab(dataset.tab as TabId);
+      break;
+    case "cycle-theme": {
+      const next = resolvedTheme() === "dark" ? "light" : "dark";
+      state.settings.theme = next;
+      applyTheme();
+      persistSettings();
+      render();
+      toast(`تم ${THEME_COLORS[next]} فعال شد.`, "info");
+      break;
+    }
+    case "set-theme": {
+      const t = dataset.theme;
+      if (t === "light" || t === "dark" || t === "system") {
+        state.settings.theme = t;
+        applyTheme();
+        persistSettings();
+        render();
+      }
+      break;
+    }
+    case "pref-new":
+      state.prefDraft = newPrefDraft();
+      state.prefError = null;
+      render();
+      document.querySelector<HTMLFormElement>('[data-form="pref"]')?.scrollIntoView({ behavior: "smooth", block: "center" });
+      document.getElementById("pref-title")?.focus({ preventScroll: true });
+      break;
+    case "pref-edit":
+      if (dataset.id) editPreference(dataset.id);
+      break;
+    case "pref-delete":
+      if (dataset.id) deletePreference(dataset.id);
+      break;
+    case "pref-cancel":
+      state.prefDraft = null;
+      state.prefError = null;
+      render();
+      break;
+    case "ex-new":
+      state.exDraft = newExDraft();
+      state.exError = null;
+      render();
+      document.querySelector<HTMLFormElement>('[data-form="ex"]')?.scrollIntoView({ behavior: "smooth", block: "center" });
+      document.getElementById("ex-phrase")?.focus({ preventScroll: true });
+      break;
+    case "ex-edit":
+      if (dataset.id) editException(dataset.id);
+      break;
+    case "ex-delete":
+      if (dataset.id) deleteException(dataset.id);
+      break;
+    case "ex-cancel":
+      state.exDraft = null;
+      state.exError = null;
+      render();
+      break;
+    case "export-settings":
+      downloadBlob("fasehlenegar-settings.json", exportSettingsJson(state.settings), "application/json;charset=utf-8");
+      state.settingsNotice = "فایل تنظیمات دانلود شد.";
+      state.settingsError = null;
+      render();
+      toast("فایل تنظیمات دانلود شد.", "success");
+      break;
+    case "pick-settings-file":
+      document.getElementById("settings-file-input")?.click();
+      break;
+    case "reset-settings":
+      if (!window.confirm("همه تنظیمات (ترجیحات، استثناها، دسته‌ها و ظاهر) به حالت پیش‌فرض برگردد؟")) break;
+      state.settings = defaultSettings();
+      clearSavedInput(storage);
+      state.prefDraft = null;
+      state.exDraft = null;
+      state.prefError = null;
+      state.exError = null;
+      state.settingsNotice = "تنظیمات به حالت پیش‌فرض برگشت.";
+      state.settingsError = null;
+      applyTheme();
+      recompute();
+      toast("تنظیمات به حالت پیش‌فرض برگشت.", "info");
+      break;
+    default:
+      break;
+  }
+}
+
+function handleChange(target: HTMLInputElement | HTMLSelectElement): void {
+  const dataInput = target.dataset.input;
+  if (dataInput === "file" && target instanceof HTMLInputElement) {
+    const file = target.files?.[0];
+    target.value = "";
+    if (file) void handleDocumentFile(file);
+    return;
+  }
+  if (dataInput === "settings-file" && target instanceof HTMLInputElement) {
+    const file = target.files?.[0];
+    target.value = "";
+    if (file) void handleSettingsImport(file);
+    return;
+  }
+  const change = target.dataset.change;
+  if (change === "ex-toggle") {
+    const id = target.dataset.id;
+    state.settings.exceptions = state.settings.exceptions.map((x) =>
+      x.id === id ? { ...x, enabled: (target as HTMLInputElement).checked } : x,
+    );
+    recompute();
+    return;
+  }
+  if (change === "toggle-category") {
+    const cat = target.dataset.cat as Category | undefined;
+    if (cat && cat in state.settings.categories) {
+      state.settings.categories[cat] = (target as HTMLInputElement).checked;
+      recompute();
+    }
+    return;
+  }
+  if (change === "toggle-save-input") {
+    const on = (target as HTMLInputElement).checked;
+    state.settings.saveInputText = on;
+    if (on) saveInput(state.input, storage);
+    else clearSavedInput(storage);
+    persistSettings();
+    toast(on ? "ذخیره متن ورودی فعال شد." : "ذخیره متن ورودی غیرفعال شد و متن ذخیره‌شده پاک شد.", "info");
+    return;
+  }
+  if (target.id === "ex-type") {
+    const field = document.getElementById("ex-replacement-field");
+    if (field) field.hidden = target.value !== "force";
+  }
+}
+
+function bindEvents(): void {
+  root.addEventListener("click", (ev) => {
+    const target = ev.target as HTMLElement | null;
+    if (!target) return;
+    const actionEl = target.closest<HTMLElement>("[data-action]");
+    if (!actionEl || !root.contains(actionEl)) return;
+    const action = actionEl.dataset.action;
+    if (!action) return;
+    if ((actionEl as HTMLButtonElement).disabled) return;
+    handleAction(action, actionEl);
+  });
+
+  root.addEventListener("input", (ev) => {
+    const target = ev.target as HTMLElement | null;
+    if (!target || !(target instanceof HTMLInputElement || target instanceof HTMLTextAreaElement)) return;
+    const kind = target.dataset.input;
+    if (kind === "main") {
+      onMainInput(target.value);
+    } else if (kind === "search") {
+      state.filter.query = target.value;
+      render();
+    }
+  });
+
+  root.addEventListener("change", (ev) => {
+    const target = ev.target as HTMLElement | null;
+    if (!target) return;
+    if (target instanceof HTMLInputElement || target instanceof HTMLSelectElement) handleChange(target);
+  });
+
+  root.addEventListener("submit", (ev) => {
+    const form = ev.target as HTMLFormElement | null;
+    if (!form || !(form instanceof HTMLFormElement)) return;
+    const kind = form.dataset.form;
+    if (kind === "pref") {
+      ev.preventDefault();
+      submitPreferenceForm(form);
+    } else if (kind === "ex") {
+      ev.preventDefault();
+      submitExceptionForm(form);
+    }
+  });
+}
+
+// ---------------------------------------------------------------------------
+// Boot
+// ---------------------------------------------------------------------------
+
+export function initApp(rootEl: HTMLElement): void {
+  root = rootEl;
+  state = createInitialState();
+
+  toastLayer = document.createElement("div");
+  toastLayer.className = "toast-layer";
+  toastLayer.setAttribute("aria-live", "polite");
+  document.body.appendChild(toastLayer);
+
+  applyTheme();
+  if (DARK_MQ) {
+    const onChange = () => {
+      if (state.settings.theme === "system") applyTheme();
+    };
+    if (typeof DARK_MQ.addEventListener === "function") DARK_MQ.addEventListener("change", onChange);
+    else if (typeof (DARK_MQ as unknown as { addListener?: (cb: () => void) => void }).addListener === "function") {
+      (DARK_MQ as unknown as { addListener: (cb: () => void) => void }).addListener(onChange);
+    }
+  }
+
+  bindEvents();
+  render();
+}

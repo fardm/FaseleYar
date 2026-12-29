@@ -1,0 +1,51 @@
+{
+  "version": 1,
+  "description": "ترجیحات نگارشی پیش‌فرض. کاربر می‌تواند شکل دلخواه را عوض کند یا ترجیح تازه‌ای اضافه کند.",
+  "preferences": [
+    {
+      "id": "default-anke",
+      "title": "آنکه",
+      "joined": "آنکه",
+      "zwnj": "آن‌که",
+      "space": "آن که",
+      "selected": "joined",
+      "category": "compound"
+    },
+    {
+      "id": "default-inke",
+      "title": "اینکه",
+      "joined": "اینکه",
+      "zwnj": "این‌که",
+      "space": "این که",
+      "selected": "joined",
+      "category": "compound"
+    },
+    {
+      "id": "default-hamanke",
+      "title": "همانکه",
+      "joined": "همانکه",
+      "zwnj": "همان‌که",
+      "space": "همان که",
+      "selected": "joined",
+      "category": "compound"
+    },
+    {
+      "id": "default-beharchal",
+      "title": "به هر حال",
+      "joined": "بهرحال",
+      "zwnj": "به‌هرحال",
+      "space": "به هر حال",
+      "selected": "zwnj",
+      "category": "compound"
+    },
+    {
+      "id": "default-hichkodam",
+      "title": "هیچ‌کدام",
+      "joined": "هیچکدام",
+      "zwnj": "هیچ‌کدام",
+      "space": "هیچ کدام",
+      "selected": "zwnj",
+      "category": "compound"
+    }
+  ]
+}

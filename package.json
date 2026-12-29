@@ -1,0 +1,24 @@
+{
+  "name": "fasehlenegar",
+  "version": "1.0.0",
+  "private": true,
+  "description": "اصلاح‌گر نیم‌فاصله و فاصله‌گذاری فارسی — کاملاً استاتیک و آفلاین",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc --noEmit && vite build",
+    "preview": "vite preview",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "dict:build": "node scripts/build-dictionaries.ts",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "lucide": "^0.468.0"
+  },
+  "devDependencies": {
+    "typescript": "^5.6.3",
+    "vite": "^5.4.11",
+    "vitest": "^2.1.8"
+  }
+}
