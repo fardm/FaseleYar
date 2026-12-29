@@ -55,7 +55,22 @@ export function renderReport(state: AppState): string {
   const res = state.result;
   if (!res) return "";
   const all: Correction[] = [...res.changes, ...res.suggestions].sort((a, b) => a.position - b.position);
-  const filtered = filterCorrections(all, state.filter);
+  const filteredBase = filterCorrections(all, state.filter);
+  const sort = state.reportSort;
+  const filtered = [...filteredBase].sort((a, b) => {
+    if (!sort.column) return a.position - b.position;
+    let cmp = 0;
+    if (sort.column === "category") {
+      cmp = CATEGORY_LABELS[a.category].localeCompare(CATEGORY_LABELS[b.category], "fa");
+    } else if (sort.column === "confidence") {
+      cmp = a.confidence - b.confidence;
+    } else {
+      const la = a.applied ? "اعمال شد" : "پیشنهاد";
+      const lb = b.applied ? "اعمال شد" : "پیشنهاد";
+      cmp = la.localeCompare(lb, "fa");
+    }
+    return sort.dir === "asc" ? cmp : -cmp;
+  });
 
   const catChips: Array<{ key: Category | "all"; label: string }> = [
     { key: "all", label: "همه" },
@@ -80,7 +95,13 @@ export function renderReport(state: AppState): string {
       <div class="table-wrap">
         <table class="changes-table">
           <thead>
-            <tr><th>قبل</th><th>بعد</th><th>نوع</th><th>اطمینان</th><th>وضعیت</th></tr>
+            <tr>
+              <th>قبل</th>
+              <th>بعد</th>
+              <th class="sortable-th" data-action="sort-report" data-sort="category" aria-sort="${sort.column === "category" ? (sort.dir === "asc" ? "ascending" : "descending") : "none"}">نوع ${sort.column === "category" ? (sort.dir === "asc" ? "▲" : "▼") : ""}</th>
+              <th class="sortable-th" data-action="sort-report" data-sort="confidence" aria-sort="${sort.column === "confidence" ? (sort.dir === "asc" ? "ascending" : "descending") : "none"}">اطمینان ${sort.column === "confidence" ? (sort.dir === "asc" ? "▲" : "▼") : ""}</th>
+              <th class="sortable-th" data-action="sort-report" data-sort="status" aria-sort="${sort.column === "status" ? (sort.dir === "asc" ? "ascending" : "descending") : "none"}">وضعیت ${sort.column === "status" ? (sort.dir === "asc" ? "▲" : "▼") : ""}</th>
+            </tr>
           </thead>
           <tbody>${filtered.map(changeRow).join("")}</tbody>
         </table>

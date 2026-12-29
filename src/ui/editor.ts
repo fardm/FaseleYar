@@ -111,7 +111,7 @@ export function renderWorkspace(state: AppState): string {
           <button class="btn btn-primary btn-lg" data-action="fix" ${state.busy || !hasInput || res ? "disabled" : ""}>
             ${state.busy ? '<span class="spinner sm"></span> در حال اصلاح…' : `${icon("wand", 18)} اصلاح متن`}
           </button>
-          <button class="btn btn-lg ${state.compare ? "is-active" : ""}" data-action="toggle-compare" aria-pressed="${state.compare}" ${res ? "" : "disabled"}>${icon("fileCode", 18)} مقایسه</button>
+
         </div>
       </div>
 

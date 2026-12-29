@@ -75,6 +75,7 @@ function createInitialState(): AppState {
     fileSaved: false,
     accepted: [],
     filter: { category: "all", kind: "all", query: "" },
+    reportSort: { column: null, dir: "asc" },
     compare: false,
     menuOpen: false,
     confirmSave: false,
@@ -169,6 +170,7 @@ function runFix(): void {
       state.result = res;
       state.busy = false;
       state.fileSaved = false;
+      state.compare = true;
       state.filter = { category: "all", kind: "all", query: "" };
       render();
       if (res.changes.length === 0 && res.suggestions.length === 0) {
@@ -858,6 +860,22 @@ function handleAction(action: string, el: HTMLElement): void {
       state.filter.category = (dataset.cat as Category | "all") ?? "all";
       render();
       break;
+    case "sort-report": {
+      const col =
+        dataset.sort === "category" || dataset.sort === "confidence" || dataset.sort === "status"
+          ? (dataset.sort as "category" | "confidence" | "status")
+          : null;
+      if (!col) break;
+      if (state.reportSort.column !== col) {
+        state.reportSort = { column: col, dir: "asc" };
+      } else if (state.reportSort.dir === "asc") {
+        state.reportSort = { column: col, dir: "desc" };
+      } else {
+        state.reportSort = { column: null, dir: "asc" };
+      }
+      render();
+      break;
+    }
     case "set-tab":
       if (dataset.tab === "workspace" || dataset.tab === "settings") switchTab(dataset.tab);
       break;

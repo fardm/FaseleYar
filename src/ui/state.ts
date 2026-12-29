@@ -19,6 +19,13 @@ export interface ReportFilterState {
   query: string;
 }
 
+export type ReportSortColumn = "category" | "confidence" | "status" | null;
+
+export interface ReportSortState {
+  column: ReportSortColumn;
+  dir: "asc" | "desc";
+}
+
 export interface PrefDraft {
   id: string | null;
   title: string;
@@ -49,6 +56,7 @@ export interface AppState {
   /** Ids of suggestions the user accepted */
   accepted: string[];
   filter: ReportFilterState;
+  reportSort: ReportSortState;
   compare: boolean;
   /** Download format menu in the action bar */
   menuOpen: boolean;

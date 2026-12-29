@@ -1132,6 +1132,13 @@ code {
   font-size: 13.5px;
 }
 
+.changes-table th.sortable-th {
+  cursor: pointer;
+  user-select: none;
+}
+.changes-table th.sortable-th:hover {
+  color: var(--text);
+}
 .changes-table th {
   text-align: right;
   padding: 9px 12px;
