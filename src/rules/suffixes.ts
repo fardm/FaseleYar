@@ -19,12 +19,28 @@ const STOP_BASE = new Set([
 const PLURAL_SUFFIXES = ["هایی", "های", "ها"];
 const COMPARATIVE_SUFFIXES = ["ترین", "تر"];
 
+/** Persian letters that do not connect to the following letter. */
+const NON_CONNECTING_ENDINGS = new Set([
+  "ا", "آ", "د", "ذ", "ر", "ز", "ژ", "و", "ک",
+]);
+
+function baseEndsNonConnecting(base: string): boolean {
+  if (!base) return false;
+  return NON_CONNECTING_ENDINGS.has(base[base.length - 1]);
+}
+
+function suffixSeparator(base: string): string {
+  return baseEndsNonConnecting(base) ? "" : ZWNJ;
+}
+
 /**
  * Suffix rule for ها / های / هایی / تر / ترین.
  *
- * Spaced suffixes (کتاب ها، بزرگ تر) are attached with ZWNJ.
- * Attached suffixes (کتابها، بزرگترین) get a ZWNJ only when the base is
- * plausible: not in an exception list, Persian letters, long enough.
+ * Spaced suffixes (کتاب ها، بزرگ تر) are attached with ZWNJ, except when the
+ * base ends in a non-connecting letter, where they are joined without ZWNJ.
+ * Attached suffixes get a ZWNJ only when the base is plausible and ends in a
+ * connecting letter; bases ending in a non-connecting letter stay joined and
+ * an existing ZWNJ is removed.
  * For تر/ترین the base must be in the adjective lexicon (high confidence);
  * unknown bases give a medium-confidence suggestion only.
  */
@@ -50,7 +66,7 @@ export function collectSuffixEdits(working: string, tokens: Token[]): Edit[] {
         edits.push({
           start: prev.start,
           end: tok.end,
-          replacement: base + ZWNJ + text,
+          replacement: base + suffixSeparator(base) + text,
           category: "suffix",
           confidence: CONF_HIGH,
           rule: "suffix-spaced",
@@ -75,11 +91,12 @@ export function collectSuffixEdits(working: string, tokens: Token[]): Edit[] {
         continue;
       }
       if (STOP_BASE.has(stripKey(base))) continue;
+      const sep = suffixSeparator(base);
       if (ADJECTIVES.has(stripKey(base))) {
         edits.push({
           start: prev.start,
           end: tok.end,
-          replacement: base + ZWNJ + text,
+          replacement: base + sep + text,
           category: "suffix",
           confidence: CONF_HIGH,
           rule: "suffix-spaced",
@@ -89,7 +106,7 @@ export function collectSuffixEdits(working: string, tokens: Token[]): Edit[] {
         edits.push({
           start: prev.start,
           end: tok.end,
-          replacement: base + ZWNJ + text,
+          replacement: base + sep + text,
           category: "suffix",
           confidence: CONF_MEDIUM,
           rule: "suffix-spaced-suggestion",
@@ -99,9 +116,55 @@ export function collectSuffixEdits(working: string, tokens: Token[]): Edit[] {
       continue;
     }
 
-    // ---------- Attached suffixes ----------
-    if (text.includes(ZWNJ)) continue;
+    // ---------- Attached suffixes with an existing ZWNJ ----------
+    if (text.includes(ZWNJ)) {
+      // Remove a ZWNJ that sits immediately before ها/های/هایی/تر/ترین when the
+      // base ends in a non-connecting letter.
+      for (const suf of PLURAL_SUFFIXES) {
+        if (!text.endsWith(suf)) continue;
+        const rawBase = text.slice(0, -suf.length);
+        if (!rawBase.endsWith(ZWNJ)) continue;
+        const base = rawBase.slice(0, -1);
+        if (base.includes(ZWNJ) || base.length < 2 || !isPersianWord(base)) continue;
+        if (STOP_BASE.has(stripKey(base))) continue;
+        if (NO_PLURAL_BASE.has(stripKey(base)) && suf === "های") continue;
+        if (baseEndsNonConnecting(base)) {
+          edits.push({
+            start: tok.start,
+            end: tok.end,
+            replacement: base + suf,
+            category: "suffix",
+            confidence: CONF_HIGH,
+            rule: "suffix-attached-remove-zwnj",
+            priority: 40,
+          });
+        }
+        break;
+      }
+      for (const suf of COMPARATIVE_SUFFIXES) {
+        if (!text.endsWith(suf)) continue;
+        const rawBase = text.slice(0, -suf.length);
+        if (!rawBase.endsWith(ZWNJ)) continue;
+        const base = rawBase.slice(0, -1);
+        if (base.includes(ZWNJ) || base.length < 2 || !isPersianWord(base)) continue;
+        if (STOP_BASE.has(stripKey(base))) continue;
+        if (baseEndsNonConnecting(base)) {
+          edits.push({
+            start: tok.start,
+            end: tok.end,
+            replacement: base + suf,
+            category: "suffix",
+            confidence: CONF_HIGH,
+            rule: "suffix-attached-remove-zwnj",
+            priority: 40,
+          });
+        }
+        break;
+      }
+      continue;
+    }
 
+    // ---------- Attached suffixes without ZWNJ ----------
     // Plural
     if (!NO_PLURAL_SUFFIX.has(stripKey(text))) {
       for (const suf of PLURAL_SUFFIXES) {
@@ -111,6 +174,10 @@ export function collectSuffixEdits(working: string, tokens: Token[]): Edit[] {
         if (STOP_BASE.has(stripKey(base))) break;
         if (NO_PLURAL_BASE.has(stripKey(base)) && suf === "های") break;
         if (NO_PLURAL_SUFFIX.has(stripKey(base + "ها"))) break;
+        if (baseEndsNonConnecting(base)) {
+          // already joined correctly; do not add ZWNJ
+          break;
+        }
         edits.push({
           start: tok.start,
           end: tok.end,
@@ -131,6 +198,10 @@ export function collectSuffixEdits(working: string, tokens: Token[]): Edit[] {
         const base = text.slice(0, -suf.length);
         if (base.length < 2 || !isPersianWord(base)) break;
         if (STOP_BASE.has(stripKey(base))) break;
+        if (baseEndsNonConnecting(base)) {
+          // already joined correctly; do not add ZWNJ
+          break;
+        }
         if (ADJECTIVES.has(stripKey(base))) {
           edits.push({
             start: tok.start,
