@@ -21,7 +21,7 @@ const COMPARATIVE_SUFFIXES = ["ترین", "تر"];
 
 /** Persian letters that do not connect to the following letter. */
 const NON_CONNECTING_ENDINGS = new Set([
-  "ا", "آ", "د", "ذ", "ر", "ز", "ژ", "و", "ک",
+  "ا", "آ", "د", "ذ", "ر", "ز", "ژ", "و",
 ]);
 
 function baseEndsNonConnecting(base: string): boolean {
