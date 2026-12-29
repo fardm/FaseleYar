@@ -16,15 +16,30 @@ function renderFileInfo(state: AppState): string {
     </div>`;
 }
 
+function renderDropzone(): string {
+  return `
+    <div class="dropzone" data-dropzone>
+      <div class="dropzone-main">
+        <span class="dropzone-icon">${icon("upload", 18)}</span>
+        <div class="dropzone-text">
+          <span class="dropzone-title">فایل را اینجا رها کنید</span>
+          <span class="dropzone-hint">فرمت‌های پشتیبانی‌شده: TXT، MD، MARKDOWN</span>
+        </div>
+      </div>
+      <div class="dropzone-actions">
+        <button class="btn btn-soft" data-action="pick-file">${icon("folderOpen", 16)} انتخاب از حافظه</button>
+        <input type="file" id="file-input" data-input="file" accept=".txt,.md,.markdown,text/plain,text/markdown" hidden />
+      </div>
+    </div>`;
+}
+
 export function renderWorkspace(state: AppState): string {
   const res = state.result;
   const hasInput = state.input.trim().length > 0;
   const words = countWords(state.input);
   const outputBadge = state.busy
     ? `<span class="badge badge-busy"><span class="spinner sm"></span> در حال پردازش</span>`
-    : res
-      ? `<span class="badge badge-ok">${icon("check", 12)} آماده</span>`
-      : `<span class="badge">خروجی</span>`;
+    : "";
 
   const outputBody = res
     ? `<pre class="output-area" id="output-text" tabindex="0" aria-label="متن اصلاح‌شده">${escapeHtml(res.text) || '<span class="muted">(متن خالی)</span>'}</pre>`
@@ -49,16 +64,8 @@ export function renderWorkspace(state: AppState): string {
 
   return `
     <section class="workspace" aria-label="فضای اصلاح متن">
-      <div class="toolbar">
-        <div class="toolbar-right">
-          <button class="btn" data-action="pick-file">${icon("upload", 16)} وارد کردن فایل</button>
-          <input type="file" id="file-input" data-input="file" accept=".txt,.md,.markdown,text/plain,text/markdown" hidden />
-          ${renderFileInfo(state)}
-        </div>
-        <div class="toolbar-left">
-          <span class="hint">${icon("info", 14)} قالب‌های پشتیبانی‌شده: TXT، MD، MARKDOWN</span>
-        </div>
-      </div>
+      ${renderDropzone()}
+      ${renderFileInfo(state)}
 
       <div class="editor-grid">
         <div class="panel">
@@ -99,7 +106,6 @@ export function renderWorkspace(state: AppState): string {
           ${state.busy ? '<span class="spinner sm"></span> در حال اصلاح…' : `${icon("wand", 18)} اصلاح متن`}
         </button>
         <div class="action-secondary">
-          <button class="btn" data-action="swap" title="جابه‌جایی متن ورودی و خروجی" ${res ? "" : "disabled"}>${icon("arrowLeftRight", 16)} جابه‌جایی ورودی و خروجی</button>
           <button class="btn ${state.compare ? "is-active" : ""}" data-action="toggle-compare" aria-pressed="${state.compare}" ${res ? "" : "disabled"}>${icon("fileCode", 16)} مقایسه</button>
           ${downloadMenu}
         </div>

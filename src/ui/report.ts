@@ -13,7 +13,7 @@ export function renderStats(state: AppState): string {
   if (!res) return "";
   const s = res.stats;
   const cards: Array<{ label: string; value: number; icon: Parameters<typeof icon>[0]; cls: string; sub?: string }> = [
-    { label: "کل اصلاحات", value: s.total, icon: "clipboardList", cls: "stat-total", sub: `${faNum(s.uniqueChanges)} تغییر یکتا` },
+    { label: "کل اصلاحات", value: s.total, icon: "clipboardList", cls: "stat-total" },
     { label: "پیشوند فعلی", value: s.prefixes, icon: "type", cls: "stat-prefix" },
     { label: "پسوند", value: s.suffixes, icon: "sliders", cls: "stat-suffix" },
     { label: "ترکیب", value: s.compounds, icon: "sparkles", cls: "stat-compound" },

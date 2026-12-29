@@ -603,17 +603,6 @@ function handleAction(action: string, el: HTMLElement): void {
       downloadOutput("md");
       render();
       break;
-    case "swap":
-      if (state.result) {
-        state.input = state.result.text;
-        state.result = null;
-        state.accepted = [];
-        state.compare = false;
-        if (state.settings.saveInputText) saveInput(state.input, storage);
-        render();
-        toast("متن اصلاح‌شده به کادر ورودی منتقل شد.", "info");
-      }
-      break;
     case "toggle-compare":
       state.compare = !state.compare;
       render();
@@ -788,6 +777,32 @@ function bindEvents(): void {
     }
   });
 
+  root.addEventListener("dragover", (ev) => {
+    const dz = (ev.target as HTMLElement | null)?.closest?.(".dropzone");
+    if (!dz || !ev.dataTransfer) return;
+    ev.preventDefault();
+    ev.dataTransfer.dropEffect = "copy";
+    dz.classList.add("is-dragging");
+  });
+
+  root.addEventListener("dragleave", (ev) => {
+    const dz = (ev.target as HTMLElement | null)?.closest?.(".dropzone");
+    if (!dz) return;
+    const next = ev.relatedTarget as Node | null;
+    if (next && dz.contains(next)) return;
+    dz.classList.remove("is-dragging");
+  });
+
+  root.addEventListener("drop", (ev) => {
+    const dz = (ev.target as HTMLElement | null)?.closest?.(".dropzone");
+    if (!dz) return;
+    ev.preventDefault();
+    dz.classList.remove("is-dragging");
+    const file = ev.dataTransfer?.files?.[0];
+    if (file) void handleDocumentFile(file);
+    else toast("فایلی برای خواندن پیدا نشد.", "error");
+  });
+
   root.addEventListener("change", (ev) => {
     const target = ev.target as HTMLElement | null;
     if (!target) return;
@@ -831,6 +846,14 @@ export function initApp(rootEl: HTMLElement): void {
       (DARK_MQ as unknown as { addListener: (cb: () => void) => void }).addListener(onChange);
     }
   }
+
+  // Stop the browser from opening a dropped file when it lands outside the dropzone.
+  window.addEventListener("dragover", (ev) => {
+    if (ev.dataTransfer && Array.from(ev.dataTransfer.types).includes("Files")) ev.preventDefault();
+  });
+  window.addEventListener("drop", (ev) => {
+    if (ev.dataTransfer && Array.from(ev.dataTransfer.types).includes("Files")) ev.preventDefault();
+  });
 
   bindEvents();
   render();
