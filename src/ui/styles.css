@@ -456,11 +456,16 @@ code {
 
 .dropzone-top {
   display: flex;
+  flex-direction: column;
   align-items: center;
   justify-content: center;
-  gap: 8px;
-  flex-wrap: wrap;
+  gap: 4px;
   min-width: 0;
+  max-width: 100%;
+}
+
+.dropzone-top > * {
+  white-space: nowrap;
 }
 
 .dropzone-icon {
@@ -630,6 +635,22 @@ code {
 .editor-area:focus-visible {
   outline: none;
   box-shadow: inset 0 0 0 2px var(--accent-soft);
+}
+
+.compare-view {
+  margin: 0;
+  overflow: auto;
+  max-height: 70vh;
+  white-space: pre-wrap;
+  word-break: break-word;
+  font-family: var(--font);
+  direction: rtl;
+  text-align: right;
+  resize: none;
+}
+
+.compare-view::selection {
+  background: var(--accent-soft);
 }
 
 .output-wrap {
@@ -1694,24 +1715,43 @@ code {
     padding-bottom: 12px;
   }
 
+  .topbar {
+    flex-wrap: nowrap;
+    gap: 10px;
+  }
+
   .brand {
-    width: 100%;
-    margin-inline-end: 0;
+    flex: 1 1 auto;
+    min-width: 0;
   }
 
-  .tabs {
-    order: 3;
-    width: 100%;
-    justify-content: flex-start;
+  .brand-text {
+    min-width: 0;
   }
 
-  .topbar-actions {
-    margin-inline-start: auto;
+  .brand-sub {
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
   }
 
-  .tab {
-    flex: 1 0 auto;
-    justify-content: center;
+  .header-btn {
+    flex-shrink: 0;
+    white-space: nowrap;
+    padding: 8px 11px;
+    font-size: 12.5px;
+  }
+
+  .dropzone {
+    padding: 12px 10px;
+  }
+
+  .dropzone-title {
+    font-size: 13px;
+  }
+
+  .dropzone-hint {
+    font-size: 11.5px;
   }
 
   .stats {

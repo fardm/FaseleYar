@@ -1,6 +1,6 @@
 import { countWords, escapeHtml, faNum, formatBytes } from "./format";
 import { icon } from "./icons";
-import { renderCompare, renderReport } from "./report";
+import { buildCompareHtml, renderReport } from "./report";
 import type { AppState } from "./state";
 
 function renderFileInfo(state: AppState): string {
@@ -39,8 +39,26 @@ export function renderWorkspace(state: AppState): string {
     ? `<span class="badge badge-busy"><span class="spinner sm"></span> در حال پردازش</span>`
     : "";
 
+  const compareHtml = res && state.compare ? buildCompareHtml(state.input, res.changes) : null;
+
+  const inputBody = compareHtml
+    ? `<pre class="editor-area compare-view" id="input-view" tabindex="0" aria-label="متن اصلی با علامت‌گذاری">${compareHtml.oldHtml || '<span class="muted">(متن خالی)</span>'}</pre>`
+    : `<textarea
+            id="input-text"
+            data-input="main"
+            class="editor-area"
+            dir="rtl"
+            lang="fa"
+            spellcheck="false"
+            autocomplete="off"
+            placeholder="متن فارسی خود را اینجا بنویسید یا بچسبانید…"
+            aria-label="متن ورودی"
+          >${escapeHtml(state.input)}</textarea>`;
+
   const outputBody = res
-    ? `<pre class="output-area" id="output-text" tabindex="0" aria-label="متن اصلاح‌شده">${escapeHtml(res.text) || '<span class="muted">(متن خالی)</span>'}</pre>`
+    ? `<pre class="output-area" id="output-text" tabindex="0" aria-label="متن اصلاح‌شده">${
+        compareHtml ? compareHtml.newHtml || '<span class="muted">(متن خالی)</span>' : escapeHtml(res.text) || '<span class="muted">(متن خالی)</span>'
+      }</pre>`
     : `<div class="empty-state">
         ${icon("wand", 28)}
         <p>${state.busy ? "در حال اصلاح متن…" : "متن اصلاح‌شده اینجا نمایش داده می‌شود."}</p>
@@ -75,17 +93,7 @@ export function renderWorkspace(state: AppState): string {
               <button class="icon-btn" data-action="clear-input" title="پاک کردن متن" aria-label="پاک کردن متن" ${hasInput ? "" : "disabled"}>${icon("trash", 16)}</button>
             </div>
           </div>
-          <textarea
-            id="input-text"
-            data-input="main"
-            class="editor-area"
-            dir="rtl"
-            lang="fa"
-            spellcheck="false"
-            autocomplete="off"
-            placeholder="متن فارسی خود را اینجا بنویسید یا بچسبانید…"
-            aria-label="متن ورودی"
-          >${escapeHtml(state.input)}</textarea>
+          ${inputBody}
         </div>
 
         <div class="panel">
@@ -107,7 +115,6 @@ export function renderWorkspace(state: AppState): string {
         <button class="btn btn-lg ${state.compare ? "is-active" : ""}" data-action="toggle-compare" aria-pressed="${state.compare}" ${res ? "" : "disabled"}>${icon("fileCode", 18)} مقایسه</button>
       </div>
 
-      ${renderCompare(state)}
       ${renderReport(state)}
     </section>`;
 }

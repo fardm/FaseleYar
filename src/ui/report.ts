@@ -112,41 +112,19 @@ export function renderReport(state: AppState): string {
     </section>`;
 }
 
-export function renderCompare(state: AppState): string {
-  const res = state.result;
-  if (!res || !state.compare) return "";
-  const changes = res.changes;
+/** Builds highlighted "before" and "after" text for the input and output boxes. */
+export function buildCompareHtml(input: string, changes: Correction[]): { oldHtml: string; newHtml: string } {
   let oldHtml = "";
   let newHtml = "";
   let cursor = 0;
   for (const c of changes) {
-    oldHtml += escapeHtml(state.input.slice(cursor, c.position));
+    oldHtml += escapeHtml(input.slice(cursor, c.position));
     oldHtml += `<mark class="diff-old">${markZwnj(escapeHtml(c.original))}</mark>`;
-    newHtml += escapeHtml(state.input.slice(cursor, c.position));
+    newHtml += escapeHtml(input.slice(cursor, c.position));
     newHtml += `<mark class="diff-new">${markZwnj(escapeHtml(c.corrected))}</mark>`;
     cursor = c.position + c.original.length;
   }
-  oldHtml += escapeHtml(state.input.slice(cursor));
-  newHtml += escapeHtml(state.input.slice(cursor));
-
-  return `
-    <section class="compare" aria-label="مقایسه متن اصلی و اصلاح‌شده">
-      <div class="compare-head">
-        <h2>${icon("fileCode", 20)} مقایسه متن اصلی و اصلاح‌شده</h2>
-        <div class="compare-legend">
-          <span><mark class="diff-old">قبل</mark></span>
-          <span><mark class="diff-new">بعد</mark></span>
-        </div>
-      </div>
-      <div class="compare-grid">
-        <div class="compare-panel">
-          <div class="compare-label">متن اصلی</div>
-          <pre class="compare-text">${oldHtml || " "}</pre>
-        </div>
-        <div class="compare-panel">
-          <div class="compare-label">متن اصلاح‌شده</div>
-          <pre class="compare-text">${newHtml || " "}</pre>
-        </div>
-      </div>
-    </section>`;
+  oldHtml += escapeHtml(input.slice(cursor));
+  newHtml += escapeHtml(input.slice(cursor));
+  return { oldHtml, newHtml };
 }

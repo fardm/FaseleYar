@@ -277,7 +277,6 @@ export function renderSettingsTab(state: AppState): string {
       <div class="section-head">
         <div class="section-title">
           <h2>${icon("settings", 20)} تنظیمات</h2>
-          <p class="muted">تنظیمات به‌صورت خودکار در حافظه محلی مرورگر (LocalStorage) ذخیره می‌شود.</p>
         </div>
       </div>
       <div class="subtabs" role="tablist" aria-label="بخش‌های تنظیمات">

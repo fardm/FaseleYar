@@ -333,7 +333,7 @@ function renderHeader(): string {
         </div>
       </div>
       <button class="btn btn-soft header-btn" data-action="set-tab" data-tab="${inSettings ? "workspace" : "settings"}">
-        ${inSettings ? `${icon("arrowRight", 16)} بازگشت به ابزار` : `${icon("settings", 16)} تنظیمات`}
+        ${inSettings ? `${icon("arrowRight", 16)} بازگشت به صفحه اصلی` : `${icon("settings", 16)} تنظیمات`}
       </button>
     </header>`;
 }
@@ -388,6 +388,22 @@ function render(): void {
       }
     }
   }
+  // Keeps the input and output boxes at the same scroll position in compare mode.
+  const inputView = document.getElementById("input-view");
+  const outputView = document.getElementById("output-text");
+  if (inputView && outputView) {
+    let lock = false;
+    const sync = (from: HTMLElement, to: HTMLElement) => () => {
+      if (lock) return;
+      lock = true;
+      if (to.scrollTop !== from.scrollTop) to.scrollTop = from.scrollTop;
+      if (to.scrollLeft !== from.scrollLeft) to.scrollLeft = from.scrollLeft;
+      lock = false;
+    };
+    inputView.addEventListener("scroll", sync(inputView, outputView), { passive: true });
+    outputView.addEventListener("scroll", sync(outputView, inputView), { passive: true });
+  }
+
   if (Math.abs(window.scrollY - scrollY) > 1) window.scrollTo(0, scrollY);
 }
 
