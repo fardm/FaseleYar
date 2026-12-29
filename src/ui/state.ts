@@ -44,6 +44,8 @@ export interface AppState {
   input: string;
   file: SourceFileInfo | null;
   result: FixResult | null;
+  /** True when the corrected text was written back to the opened file */
+  fileSaved: boolean;
   /** Ids of suggestions the user accepted */
   accepted: string[];
   filter: ReportFilterState;

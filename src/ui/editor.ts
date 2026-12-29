@@ -12,6 +12,7 @@ function renderFileInfo(state: AppState): string {
       ${icon("fileText", 16)}
       <span class="file-name" title="${escapeHtml(f.name)}">${escapeHtml(f.name)}</span>
       <span class="file-meta">${fmtLabel} · ${formatBytes(f.size)}</span>
+      ${state.fileSaved ? `<span class="badge badge-ok">${icon("check", 12)} ذخیره شد</span>` : ""}
       <button class="icon-btn danger sm" data-action="remove-file" title="حذف فایل" aria-label="حذف فایل">${icon("x", 14)}</button>
     </div>`;
 }
@@ -102,6 +103,7 @@ export function renderWorkspace(state: AppState): string {
             <div class="panel-meta">
               <button class="btn btn-sm btn-soft" data-action="copy-output" title="کپی متن اصلاح‌شده" aria-label="کپی متن اصلاح‌شده" ${res ? "" : "disabled"}>${icon("copy", 14)} کپی</button>
               ${downloadMenu}
+              <button class="btn btn-sm btn-soft" data-action="save-file" title="ذخیره تغییرات روی فایل اصلی" ${res && state.file ? "" : "disabled"}>${icon("save", 14)} ذخیره</button>
             </div>
           </div>
           <div class="output-wrap">${outputBody}</div>

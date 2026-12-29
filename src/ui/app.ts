@@ -34,6 +34,33 @@ let saveTimer: number | null = null;
 
 const DARK_MQ = typeof window !== "undefined" && window.matchMedia ? window.matchMedia("(prefers-color-scheme: dark)") : null;
 
+/** Minimal shape of the File System Access API handles we use. */
+type WritableLike = { write(data: string | Blob): Promise<void>; close(): Promise<void> };
+type SaveableFileHandle = {
+  name: string;
+  getFile(): Promise<File>;
+  createWritable(options?: { keepExistingData?: boolean }): Promise<WritableLike>;
+  queryPermission?(desc: { mode: "readwrite" }): Promise<PermissionState>;
+  requestPermission?(desc: { mode: "readwrite" }): Promise<PermissionState>;
+};
+type FilePickerWindow = Window & {
+  showOpenFilePicker?: (options?: {
+    multiple?: boolean;
+    excludeAcceptAllOption?: boolean;
+    types?: Array<{ description?: string; accept: Record<string, string[]> }>;
+  }) => Promise<SaveableFileHandle[]>;
+};
+type HandleDropItem = DataTransferItem & { getAsFileSystemHandle?: () => Promise<{ kind: string } | null> };
+
+const SOURCE_FILE_TYPES = [
+  { description: "متن یا Markdown", accept: { "text/plain": [".txt"], "text/markdown": [".md", ".markdown"] } },
+];
+
+/** Write handle of the opened file, when the browser gave us one. */
+let sourceHandle: SaveableFileHandle | null = null;
+/** Original file started with a UTF-8 BOM; keep it when saving. */
+let sourceHadBom = false;
+
 function createInitialState(): AppState {
   const settings = loadSettings(storage);
   const saved = settings.saveInputText ? loadSavedInput(storage) : null;
@@ -44,6 +71,7 @@ function createInitialState(): AppState {
     input: saved ?? "",
     file: null,
     result: null,
+    fileSaved: false,
     accepted: [],
     filter: { category: "all", kind: "all", query: "" },
     compare: false,
@@ -115,6 +143,7 @@ function recompute(): void {
   persistSettings();
   if (state.result) {
     state.result = fixText(state.input, engineOptions(state.accepted));
+    state.fileSaved = false;
   }
   render();
 }
@@ -137,6 +166,7 @@ function runFix(): void {
       state.accepted = [];
       state.result = res;
       state.busy = false;
+      state.fileSaved = false;
       state.filter = { category: "all", kind: "all", query: "" };
       render();
       if (res.changes.length === 0 && res.suggestions.length === 0) {
@@ -158,6 +188,7 @@ function acceptSuggestion(id: string): void {
   if (!state.result) return;
   state.accepted = Array.from(new Set([...state.accepted, id]));
   state.result = fixText(state.input, engineOptions(state.accepted));
+  state.fileSaved = false;
   render();
   toast("پیشنهاد اعمال شد.", "success");
 }
@@ -167,6 +198,7 @@ function acceptAllSuggestions(): void {
   const count = state.result.suggestions.length;
   state.accepted = Array.from(new Set([...state.accepted, ...state.result.suggestions.map((s) => s.id)]));
   state.result = fixText(state.input, engineOptions(state.accepted));
+  state.fileSaved = false;
   render();
   toast(`${faNum(count)} پیشنهاد اعمال شد.`, "success");
 }
@@ -183,7 +215,7 @@ function formatOfFile(name: string): SourceFormat | null {
   return null;
 }
 
-async function handleDocumentFile(file: File): Promise<void> {
+async function handleDocumentFile(file: File, handle: SaveableFileHandle | null = null): Promise<void> {
   const format = formatOfFile(file.name);
   if (!format) {
     toast("فقط فایل‌های TXT، MD و MARKDOWN پشتیبانی می‌شوند.", "error");
@@ -195,10 +227,13 @@ async function handleDocumentFile(file: File): Promise<void> {
   }
   try {
     const raw = await file.text();
+    sourceHandle = handle;
+    sourceHadBom = raw.startsWith("\uFEFF");
     const text = raw.replace(/^\uFEFF/, "");
     state.input = text;
     state.file = { name: file.name, size: file.size, format };
     state.result = null;
+    state.fileSaved = false;
     state.accepted = [];
     state.compare = false;
     if (state.settings.saveInputText) saveInput(state.input, storage);
@@ -207,6 +242,20 @@ async function handleDocumentFile(file: File): Promise<void> {
   } catch {
     toast("خواندن فایل ممکن نشد.", "error");
   }
+}
+
+/** Keeps the write handle that a drag-and-drop file may provide. */
+async function handleDroppedFile(file: File, item?: HandleDropItem): Promise<void> {
+  let handle: SaveableFileHandle | null = null;
+  if (item && typeof item.getAsFileSystemHandle === "function") {
+    try {
+      const dropped = await item.getAsFileSystemHandle();
+      if (dropped && dropped.kind === "file") handle = dropped as unknown as SaveableFileHandle;
+    } catch {
+      // The browser did not give a write handle; saving will ask for the file again.
+    }
+  }
+  await handleDocumentFile(file, handle);
 }
 
 function updateCounters(value: string): void {
@@ -222,6 +271,7 @@ function updateCounters(value: string): void {
 
 function onMainInput(value: string): void {
   state.input = value;
+  state.fileSaved = false;
   updateCounters(value);
   if (state.result) {
     state.result = null;
@@ -281,6 +331,94 @@ function downloadOutput(kind: "txt" | "md"): void {
     downloadBlob(filename, state.result.text, "text/markdown;charset=utf-8");
   }
   toast(`فایل ${kind === "txt" ? "TXT" : "Markdown"} دانلود شد.`, "success");
+}
+
+/** Asks the browser for read/write access to a handle. Returns true when granted. */
+async function ensureWritePermission(handle: SaveableFileHandle): Promise<boolean> {
+  try {
+    if (handle.queryPermission && (await handle.queryPermission({ mode: "readwrite" })) === "granted") return true;
+    if (handle.requestPermission) return (await handle.requestPermission({ mode: "readwrite" })) === "granted";
+    // Older implementations have no permission helpers; createWritable reports the result.
+    return true;
+  } catch {
+    return false;
+  }
+}
+
+/** Opens a file with the File System Access API so a write handle is kept for saving. */
+async function pickSourceFile(): Promise<void> {
+  const pickerWindow = window as FilePickerWindow;
+  if (!pickerWindow.showOpenFilePicker) {
+    // Browsers without the File System Access API can read but not save in place.
+    document.getElementById("file-input")?.click();
+    return;
+  }
+  try {
+    const picked = await pickerWindow.showOpenFilePicker({
+      multiple: false,
+      excludeAcceptAllOption: false,
+      types: SOURCE_FILE_TYPES,
+    });
+    const handle = picked[0];
+    if (!handle) return;
+    const granted = await ensureWritePermission(handle);
+    const file = await handle.getFile();
+    await handleDocumentFile(file, handle);
+    if (!granted) {
+      toast("اجازه نوشتن داده نشد؛ هنگام ذخیره می‌توانید دوباره اجازه بدهید.", "info");
+    }
+  } catch (err) {
+    if (err instanceof DOMException && err.name === "AbortError") return;
+    const message = err instanceof Error ? err.message : String(err);
+    toast("باز کردن فایل ممکن نشد: " + message, "error");
+  }
+}
+
+/** Saves the corrected text back to the opened file, after asking for write permission. */
+function saveToSourceFile(): void {
+  if (!state.result || !state.file) return;
+  void writeCorrectedFile();
+}
+
+async function writeCorrectedFile(): Promise<void> {
+  const res = state.result;
+  const info = state.file;
+  if (!res || !info) return;
+  const content = (sourceHadBom ? "\uFEFF" : "") + res.text;
+  const handle = sourceHandle;
+  if (!handle) {
+    const reason = (window as FilePickerWindow).showOpenFilePicker
+      ? "برای این فایل دسترسی نوشتن در دسترس نیست. فایل را با دکمه «انتخاب از حافظه» باز کنید تا مجوز نوشتن بگیرید."
+      : "این مرورگر امکان نوشتن روی فایل اصلی را ندارد. از Chrome یا Edge استفاده کنید یا نسخه اصلاح‌شده را با «دانلود» بگیرید.";
+    toast(reason, "error");
+    return;
+  }
+
+  try {
+    const granted = await ensureWritePermission(handle);
+    if (!granted) {
+      toast("اجازه نوشتن روی فایل داده نشد؛ فایل اصلی ذخیره نشد.", "error");
+      return;
+    }
+
+    const writable = await handle.createWritable();
+    await writable.write(content);
+    await writable.close();
+
+    sourceHandle = handle;
+    state.fileSaved = true;
+    state.file = { ...info, size: new Blob([content]).size };
+    render();
+    toast(`تغییرات روی فایل «${handle.name}» ذخیره شد.`, "success");
+  } catch (err) {
+    const name = err instanceof DOMException ? err.name : "";
+    if (name === "AbortError") {
+      toast("ذخیره روی فایل لغو شد.", "info");
+      return;
+    }
+    const message = err instanceof Error ? err.message : String(err);
+    toast(`ذخیره روی فایل اصلی ممکن نشد: ${message}`, "error");
+  }
 }
 
 function copyReport(): void {
@@ -613,6 +751,7 @@ function handleAction(action: string, el: HTMLElement): void {
     case "clear-input":
       state.input = "";
       state.result = null;
+      state.fileSaved = false;
       state.accepted = [];
       state.compare = false;
       if (state.settings.saveInputText) saveInput("", storage);
@@ -620,11 +759,14 @@ function handleAction(action: string, el: HTMLElement): void {
       document.getElementById("input-text")?.focus();
       break;
     case "pick-file":
-      document.getElementById("file-input")?.click();
+      void pickSourceFile();
       break;
     case "remove-file":
       state.file = null;
+      state.fileSaved = false;
       state.compare = false;
+      sourceHandle = null;
+      sourceHadBom = false;
       render();
       toast("فایل از فهرست حذف شد؛ متن در کادر ورودی باقی ماند.", "info");
       break;
@@ -644,6 +786,9 @@ function handleAction(action: string, el: HTMLElement): void {
       state.menuOpen = false;
       downloadOutput("md");
       render();
+      break;
+    case "save-file":
+      saveToSourceFile();
       break;
     case "toggle-compare":
       state.compare = !state.compare;
@@ -856,7 +1001,8 @@ function bindEvents(): void {
     ev.preventDefault();
     dz.classList.remove("is-dragging");
     const file = ev.dataTransfer?.files?.[0];
-    if (file) void handleDocumentFile(file);
+    const item = ev.dataTransfer?.items?.[0] as HandleDropItem | undefined;
+    if (file) void handleDroppedFile(file, item);
     else toast("فایلی برای خواندن پیدا نشد.", "error");
   });
 
