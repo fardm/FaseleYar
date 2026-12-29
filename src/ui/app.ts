@@ -217,7 +217,7 @@ function updateCounters(value: string): void {
   const clearBtn = root.querySelector<HTMLButtonElement>('[data-action="clear-input"]');
   if (clearBtn) clearBtn.disabled = !value.trim();
   const fixBtn = root.querySelector<HTMLButtonElement>('[data-action="fix"]');
-  if (fixBtn) fixBtn.disabled = !value.trim() || state.busy;
+  if (fixBtn) fixBtn.disabled = !value.trim() || state.busy || !!state.result;
 }
 
 function onMainInput(value: string): void {

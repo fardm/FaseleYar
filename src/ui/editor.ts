@@ -19,15 +19,13 @@ function renderFileInfo(state: AppState): string {
 function renderDropzone(): string {
   return `
     <div class="dropzone" data-dropzone>
-      <div class="dropzone-main">
-        <span class="dropzone-icon">${icon("upload", 18)}</span>
-        <div class="dropzone-text">
-          <span class="dropzone-title">فایل را اینجا رها کنید</span>
-          <span class="dropzone-hint">فرمت‌های پشتیبانی‌شده: TXT، MD، MARKDOWN</span>
-        </div>
+      <div class="dropzone-top">
+        <span class="dropzone-icon">${icon("upload", 17)}</span>
+        <span class="dropzone-title">فایل را اینجا رها کنید</span>
+        <span class="dropzone-hint">فرمت‌های پشتیبانی‌شده: TXT، MD، MARKDOWN</span>
       </div>
       <div class="dropzone-actions">
-        <button class="btn btn-soft" data-action="pick-file">${icon("folderOpen", 16)} انتخاب از حافظه</button>
+        <button class="btn btn-soft btn-sm" data-action="pick-file">${icon("folderOpen", 15)} انتخاب از حافظه</button>
         <input type="file" id="file-input" data-input="file" accept=".txt,.md,.markdown,text/plain,text/markdown" hidden />
       </div>
     </div>`;
@@ -51,7 +49,7 @@ export function renderWorkspace(state: AppState): string {
 
   const downloadMenu = `
     <div class="download-menu" data-menu="download">
-      <button class="btn btn-soft" data-action="toggle-download-menu" aria-haspopup="menu" aria-expanded="${state.menuOpen}" ${res ? "" : "disabled"}>${icon("download", 16)} دانلود ${icon("chevronDown", 14)}</button>
+      <button class="btn btn-sm btn-soft" data-action="toggle-download-menu" aria-haspopup="menu" aria-expanded="${state.menuOpen}" ${res ? "" : "disabled"}>${icon("download", 14)} دانلود ${icon("chevronDown", 13)}</button>
       ${
         state.menuOpen && res
           ? `<div class="menu" role="menu" aria-label="قالب دانلود">
@@ -94,7 +92,8 @@ export function renderWorkspace(state: AppState): string {
           <div class="panel-head">
             <div class="panel-title">${icon("sparkles", 18)}<span>متن اصلاح‌شده</span>${outputBadge}</div>
             <div class="panel-meta">
-              <button class="icon-btn" data-action="copy-output" title="کپی متن اصلاح‌شده" aria-label="کپی متن اصلاح‌شده" ${res ? "" : "disabled"}>${icon("copy", 16)}</button>
+              <button class="btn btn-sm btn-soft" data-action="copy-output" title="کپی متن اصلاح‌شده" aria-label="کپی متن اصلاح‌شده" ${res ? "" : "disabled"}>${icon("copy", 14)} کپی</button>
+              ${downloadMenu}
             </div>
           </div>
           <div class="output-wrap">${outputBody}</div>
@@ -102,13 +101,10 @@ export function renderWorkspace(state: AppState): string {
       </div>
 
       <div class="action-bar">
-        <button class="btn btn-primary btn-lg" data-action="fix" ${state.busy || !hasInput ? "disabled" : ""}>
+        <button class="btn btn-primary btn-lg" data-action="fix" ${state.busy || !hasInput || res ? "disabled" : ""}>
           ${state.busy ? '<span class="spinner sm"></span> در حال اصلاح…' : `${icon("wand", 18)} اصلاح متن`}
         </button>
-        <div class="action-secondary">
-          <button class="btn ${state.compare ? "is-active" : ""}" data-action="toggle-compare" aria-pressed="${state.compare}" ${res ? "" : "disabled"}>${icon("fileCode", 16)} مقایسه</button>
-          ${downloadMenu}
-        </div>
+        <button class="btn btn-lg ${state.compare ? "is-active" : ""}" data-action="toggle-compare" aria-pressed="${state.compare}" ${res ? "" : "disabled"}>${icon("fileCode", 18)} مقایسه</button>
       </div>
 
       ${renderCompare(state)}
