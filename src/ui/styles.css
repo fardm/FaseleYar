@@ -913,6 +913,38 @@ code {
   color: var(--mark-new-text);
   border-radius: 3px;
   padding: 0 1px;
+  cursor: pointer;
+}
+
+.inline-edit {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  padding: 2px 4px;
+  box-shadow: var(--shadow-soft);
+  z-index: 1000;
+}
+
+.inline-edit-input {
+  border: none;
+  outline: none;
+  background: transparent;
+  font-size: 13px;
+  min-width: 60px;
+  max-width: 180px;
+  color: var(--text);
+}
+
+.inline-edit-confirm {
+  border: none;
+  background: transparent;
+  cursor: pointer;
+  color: var(--primary);
+  padding: 0;
+  display: inline-flex;
 }
 
 /* ------------------------------------------------------------------ stats */

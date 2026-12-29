@@ -58,6 +58,8 @@ export interface AppState {
   filter: ReportFilterState;
   reportSort: ReportSortState;
   compare: boolean;
+  /** Manual text overrides keyed by correction id; applied on top of engine output. */
+  manualOverrides: Record<string, string>;
   /** Download format menu in the action bar */
   menuOpen: boolean;
   /** Confirmation modal before overwriting the source file */

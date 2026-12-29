@@ -32,6 +32,7 @@ let state: AppState;
 let root: HTMLElement;
 let toastLayer: HTMLElement;
 let saveTimer: number | null = null;
+let inlineEditor: HTMLElement | null = null;
 
 const DARK_MQ = typeof window !== "undefined" && window.matchMedia ? window.matchMedia("(prefers-color-scheme: dark)") : null;
 
@@ -77,6 +78,7 @@ function createInitialState(): AppState {
     filter: { category: "all", kind: "all", query: "" },
     reportSort: { column: null, dir: "asc" },
     compare: false,
+    manualOverrides: {},
     menuOpen: false,
     confirmSave: false,
     busy: false,
@@ -145,10 +147,29 @@ function persistSettings(): void {
 function recompute(): void {
   persistSettings();
   if (state.result) {
-    state.result = fixText(state.input, engineOptions(state.accepted));
+    state.result = applyManualOverrides(fixText(state.input, engineOptions(state.accepted)));
     state.fileSaved = false;
   }
   render();
+}
+
+function applyManualOverrides(res: ReturnType<typeof fixText>): ReturnType<typeof fixText> {
+  const applied = res.changes.filter((c) => c.applied).sort((a, b) => a.position - b.position);
+  for (const c of applied) {
+    if (Object.prototype.hasOwnProperty.call(state.manualOverrides, c.id)) {
+      c.corrected = state.manualOverrides[c.id];
+    }
+  }
+  let output = "";
+  let cursor = 0;
+  for (const c of applied) {
+    output += state.input.slice(cursor, c.position);
+    output += c.corrected;
+    cursor = c.position + c.original.length;
+  }
+  output += state.input.slice(cursor);
+  res.text = output;
+  return res;
 }
 
 function scheduleSavedInput(): void {
@@ -165,7 +186,7 @@ function runFix(): void {
   render();
   window.setTimeout(() => {
     try {
-      const res = fixText(state.input, engineOptions([]));
+      const res = applyManualOverrides(fixText(state.input, engineOptions([])));
       state.accepted = [];
       state.result = res;
       state.busy = false;
@@ -191,17 +212,86 @@ function runFix(): void {
 function acceptSuggestion(id: string): void {
   if (!state.result) return;
   state.accepted = Array.from(new Set([...state.accepted, id]));
-  state.result = fixText(state.input, engineOptions(state.accepted));
+  state.result = applyManualOverrides(fixText(state.input, engineOptions(state.accepted)));
   state.fileSaved = false;
   render();
   toast("پیشنهاد اعمال شد.", "success");
+}
+
+function closeInlineEditor(): void {
+  if (inlineEditor) {
+    inlineEditor.remove();
+    inlineEditor = null;
+  }
+}
+
+function openInlineEditor(target: HTMLElement): void {
+  const id = target.dataset.changeId;
+  if (!id) return;
+  closeInlineEditor();
+  const rect = target.getBoundingClientRect();
+  const container = document.createElement("div");
+  container.className = "inline-edit";
+  const input = document.createElement("input");
+  input.type = "text";
+  input.className = "inline-edit-input";
+  input.value = (target.textContent ?? "").replace(/\u200C/g, "\u200C");
+  const btn = document.createElement("button");
+  btn.type = "button";
+  btn.className = "inline-edit-confirm";
+  btn.innerHTML = icon("check", 14);
+  container.appendChild(input);
+  container.appendChild(btn);
+  document.body.appendChild(container);
+  container.style.position = "fixed";
+  container.style.left = `${Math.max(8, rect.left)}px`;
+  container.style.top = `${Math.max(8, rect.top - 36)}px`;
+  inlineEditor = container;
+
+  const confirm = () => applyManualEdit(id, input.value);
+  btn.addEventListener("click", (e) => {
+    e.stopPropagation();
+    confirm();
+  });
+  input.addEventListener("keydown", (e) => {
+    if (e.key === "Enter") {
+      e.preventDefault();
+      confirm();
+    } else if (e.key === "Escape") {
+      e.preventDefault();
+      closeInlineEditor();
+    }
+  });
+  window.setTimeout(() => {
+    const outside = (ev: MouseEvent) => {
+      if (inlineEditor && !inlineEditor.contains(ev.target as Node)) {
+        closeInlineEditor();
+        document.removeEventListener("mousedown", outside, true);
+      }
+    };
+    document.addEventListener("mousedown", outside, true);
+  }, 0);
+  input.focus();
+  input.select();
+}
+
+function applyManualEdit(id: string, value: string): void {
+  const v = value.trim();
+  if (!v) return;
+  state.manualOverrides[id] = v;
+  if (state.result) {
+    state.result = applyManualOverrides(fixText(state.input, engineOptions(state.accepted)));
+    state.fileSaved = false;
+  }
+  closeInlineEditor();
+  render();
 }
 
 function acceptAllSuggestions(): void {
   if (!state.result || state.result.suggestions.length === 0) return;
   const count = state.result.suggestions.length;
   state.accepted = Array.from(new Set([...state.accepted, ...state.result.suggestions.map((s) => s.id)]));
-  state.result = fixText(state.input, engineOptions(state.accepted));
+  state.result = applyManualOverrides(fixText(state.input, engineOptions(state.accepted)));
   state.fileSaved = false;
   render();
   toast(`${faNum(count)} پیشنهاد اعمال شد.`, "success");
@@ -523,6 +613,7 @@ function renderAppHtml(): string {
  * input is not interrupted when a re-render is triggered from it.
  */
 function render(): void {
+  closeInlineEditor();
   const active = document.activeElement as HTMLElement | null;
   const activeId = active && active.id ? active.id : null;
   let selStart: number | null = null;
@@ -1031,6 +1122,11 @@ function bindEvents(): void {
         render();
         return;
       }
+    }
+    const editLabel = target.closest<HTMLElement>(".edit-label");
+    if (editLabel && editLabel.dataset.changeId && root.contains(editLabel)) {
+      openInlineEditor(editLabel);
+      return;
     }
     if (!actionEl || !root.contains(actionEl)) return;
     const action = actionEl.dataset.action;

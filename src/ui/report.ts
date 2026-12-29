@@ -143,7 +143,7 @@ export function buildCompareHtml(input: string, changes: Correction[]): { oldHtm
     oldHtml += escapeHtml(input.slice(cursor, c.position));
     oldHtml += `<mark class="diff-old">${markZwnj(escapeHtml(c.original))}</mark>`;
     newHtml += escapeHtml(input.slice(cursor, c.position));
-    newHtml += `<mark class="diff-new">${markZwnj(escapeHtml(c.corrected))}</mark>`;
+    newHtml += `<mark class="diff-new edit-label" data-change-id="${escapeHtml(c.id)}">${markZwnj(escapeHtml(c.corrected))}</mark>`;
     cursor = c.position + c.original.length;
   }
   oldHtml += escapeHtml(input.slice(cursor));
