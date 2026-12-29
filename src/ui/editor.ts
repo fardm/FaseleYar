@@ -94,7 +94,7 @@ export function renderWorkspace(state: AppState): string {
             <div class="panel-meta">
               <span class="counter" id="char-count">${faNum(state.input.length)} کاراکتر</span>
               <span class="counter" id="word-count">${faNum(words)} کلمه</span>
-              <button class="icon-btn" data-action="clear-input" title="پاک کردن متن" aria-label="پاک کردن متن" ${hasInput ? "" : "disabled"}>${icon("trash", 16)}</button>
+              <button class="icon-btn" data-action="clear-input" title="پاک کردن متن" aria-label="پاک کردن متن" ${hasInput || state.file ? "" : "disabled"}>${icon("trash", 16)}</button>
             </div>
           </div>
           ${inputBody}

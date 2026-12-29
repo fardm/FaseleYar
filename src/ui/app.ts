@@ -792,12 +792,15 @@ function handleAction(action: string, el: HTMLElement): void {
       runFix();
       break;
     case "clear-input":
+      state.file = null;
+      state.fileSaved = false;
       state.input = "";
       state.result = null;
       state.resultInput = null;
-      state.fileSaved = false;
       state.accepted = [];
       state.compare = false;
+      sourceHandle = null;
+      sourceHadBom = false;
       if (state.settings.saveInputText) saveInput("", storage);
       render();
       document.getElementById("input-text")?.focus();
