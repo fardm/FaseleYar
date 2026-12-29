@@ -14,10 +14,10 @@ export function renderStats(state: AppState): string {
   const s = res.stats;
   const cards: Array<{ label: string; value: number; icon: Parameters<typeof icon>[0]; cls: string; sub?: string }> = [
     { label: "کل اصلاحات", value: s.total, icon: "clipboardList", cls: "stat-total" },
-    { label: "پیشوند", value: s.prefixes, icon: "type", cls: "stat-prefix" },
-    { label: "پسوند", value: s.suffixes, icon: "sliders", cls: "stat-suffix" },
-    { label: "ترکیب", value: s.compounds, icon: "sparkles", cls: "stat-compound" },
-    { label: "یکسان‌سازی", value: s.normalization, icon: "caseSensitive", cls: "stat-norm" },
+    { label: "پیشوند", value: s.prefixes, icon: "arrowRightFromLine", cls: "stat-prefix" },
+    { label: "پسوند", value: s.suffixes, icon: "arrowLeftFromLine", cls: "stat-suffix" },
+    { label: "ترکیب", value: s.compounds, icon: "squareAxisVertical", cls: "stat-compound" },
+    { label: "یکسان‌سازی", value: s.normalization, icon: "textInitial", cls: "stat-norm" },
   ];
   return `
     <section class="stats" aria-label="گزارش آماری">

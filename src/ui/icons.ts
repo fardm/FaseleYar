@@ -1,6 +1,8 @@
 import {
+  ArrowLeftFromLine,
   ArrowLeftRight,
   ArrowRight,
+  ArrowRightFromLine,
   Ban,
   CaseSensitive,
   Check,
@@ -55,9 +57,33 @@ const TEXT_CURSOR_INPUT = [
   ],
 ] as const;
 
+const SQUARE_AXIS_VERTICAL = [
+  "svg",
+  {},
+  [
+    ["path", { d: "M12 2v20" }],
+    ["path", { d: "M16 3h3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-3" }],
+    ["path", { d: "M8 3H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h3" }],
+  ],
+] as const;
+
+const TEXT_INITIAL = [
+  "svg",
+  {},
+  [
+    ["path", { d: "M15 5h6" }],
+    ["path", { d: "M15 12h6" }],
+    ["path", { d: "M3 19h18" }],
+    ["path", { d: "m3 12 3.553-7.724a.5.5 0 0 1 .894 0L11 12" }],
+    ["path", { d: "M3.92 10h6.16" }],
+  ],
+] as const;
+
 const ICONS = {
+  arrowLeftFromLine: ArrowLeftFromLine,
   arrowLeftRight: ArrowLeftRight,
   arrowRight: ArrowRight,
+  arrowRightFromLine: ArrowRightFromLine,
   ban: Ban,
   caseSensitive: CaseSensitive,
   check: Check,
@@ -89,8 +115,10 @@ const ICONS = {
   shieldCheck: ShieldCheck,
   sliders: SlidersHorizontal,
   sparkles: Sparkles,
+  squareAxisVertical: SQUARE_AXIS_VERTICAL as unknown as typeof ArrowLeftFromLine,
   sun: Sun,
   textCursorInput: TEXT_CURSOR_INPUT as unknown as typeof TextCursorInput,
+  textInitial: TEXT_INITIAL as unknown as typeof TextCursorInput,
   trash: Trash2,
   warning: TriangleAlert,
   type: Type,
