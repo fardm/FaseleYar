@@ -52,7 +52,6 @@ function sanitizeException(raw: unknown, index: number): ExceptionRule | null {
     phrase,
     replacement,
     enabled: r.enabled !== false,
-    note: typeof r.note === "string" ? r.note : undefined,
   };
 }
 

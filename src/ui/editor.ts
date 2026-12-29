@@ -35,14 +35,19 @@ export function renderWorkspace(state: AppState): string {
   const res = state.result;
   const hasInput = state.input.trim().length > 0;
   const words = countWords(state.input);
+  const stale = res && state.resultInput !== null && state.input !== state.resultInput;
   const outputBadge = state.busy
     ? `<span class="badge badge-busy"><span class="spinner sm"></span> در حال پردازش</span>`
-    : "";
+    : stale
+      ? `<span class="badge badge-warn" id="output-stale">مربوط به نسخه قبلی ورودی</span>`
+      : res
+        ? `<span class="badge" id="output-stale" hidden></span>`
+        : "";
 
   const compareHtml = res && state.compare ? buildCompareHtml(state.input, res.changes) : null;
 
   const inputBody = compareHtml
-    ? `<pre class="editor-area compare-view" id="input-view" tabindex="0" aria-label="متن اصلی با علامت‌گذاری">${compareHtml.oldHtml || '<span class="muted">(متن خالی)</span>'}</pre>`
+    ? `<pre class="editor-area compare-view" id="input-view" data-input="main" contenteditable="true" tabindex="0" aria-label="متن اصلی با علامت‌گذاری" dir="rtl" lang="fa">${compareHtml.oldHtml || '<span class="muted">(متن خالی)</span>'}</pre>`
     : `<textarea
             id="input-text"
             data-input="main"
@@ -108,7 +113,7 @@ export function renderWorkspace(state: AppState): string {
         </div>
 
         <div class="action-bar">
-          <button class="btn btn-primary btn-lg" data-action="fix" ${state.busy || !hasInput || res ? "disabled" : ""}>
+          <button class="btn btn-primary btn-lg" data-action="fix" ${state.busy || !hasInput || (res && state.input === state.resultInput) ? "disabled" : ""}>
             ${state.busy ? '<span class="spinner sm"></span> در حال اصلاح…' : `${icon("wand", 18)} اصلاح متن`}
           </button>
 

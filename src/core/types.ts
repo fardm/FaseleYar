@@ -51,7 +51,6 @@ export interface ExceptionRule {
   /** Replacement, only for type "force" */
   replacement?: string;
   enabled: boolean;
-  note?: string;
 }
 
 export interface CategoryToggles {

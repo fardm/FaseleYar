@@ -31,7 +31,6 @@ export interface ExceptionDraft {
   type: ExceptionType;
   phrase: string;
   replacement: string;
-  note: string;
 }
 
 export interface AppState {
@@ -41,6 +40,8 @@ export interface AppState {
   input: string;
   file: SourceFileInfo | null;
   result: FixResult | null;
+  /** The input text that produced `result`; used to tell when the output is stale */
+  resultInput: string | null;
   /** True when the corrected text was written back to the opened file */
   fileSaved: boolean;
   /** Ids of suggestions the user accepted */

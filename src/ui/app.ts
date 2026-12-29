@@ -66,6 +66,7 @@ function createInitialState(): AppState {
     input: saved ?? "",
     file: null,
     result: null,
+    resultInput: null,
     fileSaved: false,
     accepted: [],
     filter: { category: "all", kind: "all", query: "" },
@@ -138,6 +139,7 @@ function recompute(): void {
   persistSettings();
   if (state.result) {
     state.result = applyManualOverrides(fixText(state.input, engineOptions(state.accepted)));
+    state.resultInput = state.input;
     state.fileSaved = false;
   }
   render();
@@ -179,6 +181,7 @@ function runFix(): void {
       const res = applyManualOverrides(fixText(state.input, engineOptions([])));
       state.accepted = [];
       state.result = res;
+      state.resultInput = state.input;
       state.busy = false;
       state.fileSaved = false;
       state.compare = true;
@@ -203,6 +206,7 @@ function acceptSuggestion(id: string): void {
   if (!state.result) return;
   state.accepted = Array.from(new Set([...state.accepted, id]));
   state.result = applyManualOverrides(fixText(state.input, engineOptions(state.accepted)));
+  state.resultInput = state.input;
   state.fileSaved = false;
   render();
   toast("پیشنهاد اعمال شد.", "success");
@@ -271,6 +275,7 @@ function applyManualEdit(id: string, value: string): void {
   state.manualOverrides[id] = v;
   if (state.result) {
     state.result = applyManualOverrides(fixText(state.input, engineOptions(state.accepted)));
+    state.resultInput = state.input;
     state.fileSaved = false;
   }
   closeInlineEditor();
@@ -282,6 +287,7 @@ function acceptAllSuggestions(): void {
   const count = state.result.suggestions.length;
   state.accepted = Array.from(new Set([...state.accepted, ...state.result.suggestions.map((s) => s.id)]));
   state.result = applyManualOverrides(fixText(state.input, engineOptions(state.accepted)));
+  state.resultInput = state.input;
   state.fileSaved = false;
   render();
   toast(`${faNum(count)} پیشنهاد اعمال شد.`, "success");
@@ -317,6 +323,7 @@ async function handleDocumentFile(file: File, handle: SaveableFileHandle | null 
     state.input = text;
     state.file = { name: file.name, size: file.size, format };
     state.result = null;
+    state.resultInput = null;
     state.fileSaved = false;
     state.accepted = [];
     state.compare = false;
@@ -350,19 +357,20 @@ function updateCounters(value: string): void {
   const clearBtn = root.querySelector<HTMLButtonElement>('[data-action="clear-input"]');
   if (clearBtn) clearBtn.disabled = !value.trim();
   const fixBtn = root.querySelector<HTMLButtonElement>('[data-action="fix"]');
-  if (fixBtn) fixBtn.disabled = !value.trim() || state.busy || !!state.result;
+  const unchanged = !!state.result && state.input === state.resultInput;
+  if (fixBtn) fixBtn.disabled = !value.trim() || state.busy || unchanged;
 }
 
 function onMainInput(value: string): void {
   state.input = value;
   state.fileSaved = false;
-  updateCounters(value);
-  if (state.result) {
-    state.result = null;
-    state.accepted = [];
+  if (state.result && state.input !== state.resultInput) {
     state.compare = false;
-    render();
   }
+  updateCounters(value);
+  // keep previous output, but mark it as stale
+  const badge = root.querySelector<HTMLElement>("#output-stale");
+  if (badge) badge.hidden = !(state.result && state.input !== state.resultInput);
   if (state.settings.saveInputText) scheduleSavedInput();
 }
 
@@ -717,7 +725,6 @@ function editException(id: string): void {
     type: ex.type,
     phrase: ex.phrase,
     replacement: ex.replacement ?? "",
-    note: ex.note ?? "",
   };
   state.exError = null;
   render();
@@ -745,7 +752,6 @@ function submitExceptionForm(form: HTMLFormElement): void {
   const type = val("type") === "force" ? "force" : "ignore";
   const phrase = val("phrase");
   const replacement = val("replacement");
-  const note = val("note") || undefined;
   if (!phrase) {
     state.exError = "عبارت استثنا را وارد کنید.";
     render();
@@ -762,7 +768,6 @@ function submitExceptionForm(form: HTMLFormElement): void {
     type,
     phrase,
     replacement: type === "force" ? replacement : undefined,
-    note,
     enabled: existing ? existing.enabled : true,
   };
   if (existing) {
@@ -777,7 +782,7 @@ function submitExceptionForm(form: HTMLFormElement): void {
 }
 
 function newExDraft(): ExceptionDraft {
-  return { id: null, type: "ignore", phrase: "", replacement: "", note: "" };
+  return { id: null, type: "ignore", phrase: "", replacement: "" };
 }
 
 function handleAction(action: string, el: HTMLElement): void {
@@ -789,6 +794,7 @@ function handleAction(action: string, el: HTMLElement): void {
     case "clear-input":
       state.input = "";
       state.result = null;
+      state.resultInput = null;
       state.fileSaved = false;
       state.accepted = [];
       state.compare = false;
@@ -804,6 +810,7 @@ function handleAction(action: string, el: HTMLElement): void {
       state.fileSaved = false;
       state.input = "";
       state.result = null;
+      state.resultInput = null;
       state.accepted = [];
       state.compare = false;
       sourceHandle = null;
@@ -1100,8 +1107,13 @@ function bindEvents(): void {
 
   root.addEventListener("input", (ev) => {
     const target = ev.target as HTMLElement | null;
-    if (!target || !(target instanceof HTMLInputElement || target instanceof HTMLTextAreaElement)) return;
+    if (!target) return;
     const kind = target.dataset.input;
+    if (kind === "main" && target.isContentEditable) {
+      onMainInput(target.textContent ?? "");
+      return;
+    }
+    if (!(target instanceof HTMLInputElement || target instanceof HTMLTextAreaElement)) return;
     if (kind === "main") {
       onMainInput(target.value);
     } else if (kind === "search") {

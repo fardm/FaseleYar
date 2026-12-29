@@ -27,10 +27,6 @@ function renderExceptionForm(state: AppState): string {
           <span>شکل جایگزین</span>
           <input id="ex-replacement" name="replacement" type="text" value="${escapeHtml(d.replacement)}" placeholder="مثلاً: می‌نوشید" autocomplete="off" />
         </label>
-        <label class="field">
-          <span>یادداشت (اختیاری)</span>
-          <input name="note" type="text" value="${escapeHtml(d.note)}" placeholder="توضیح کوتاه برای خودتان" autocomplete="off" />
-        </label>
       </div>
       <p class="field-help">${icon("info", 14)} استثناها پیش از همه قواعد اجرا می‌شوند. «تغییر نده» عبارت را دست‌نخورده نگه می‌دارد و «تبدیل کن» آن را دقیقاً با شکل جایگزین عوض می‌کند.</p>
       ${state.exError ? `<p class="form-error">${icon("warning", 15)} ${escapeHtml(state.exError)}</p>` : ""}
@@ -54,7 +50,6 @@ function renderExceptionsTab(state: AppState): string {
             <code class="diff-text before">${markZwnj(escapeHtml(ex.phrase))}</code>
             ${isForce ? `<span class="arrow">←</span><code class="diff-text after">${markZwnj(escapeHtml(ex.replacement ?? ""))}</code>` : ""}
           </div>
-          ${ex.note ? `<p class="muted small-text">${escapeHtml(ex.note)}</p>` : ""}
         </div>
         <div class="item-actions">
           <label class="switch" title="فعال / غیرفعال">
