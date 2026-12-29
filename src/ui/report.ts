@@ -43,8 +43,8 @@ function changeRow(c: Correction): string {
     : `<button class="btn btn-sm btn-soft" data-action="accept-suggestion" data-id="${escapeHtml(c.id)}" title="اعمال این پیشنهاد">${icon("check", 14)} اعمال پیشنهاد</button>`;
   return `
     <tr class="change-row ${c.applied ? "" : "is-suggestion"}">
-      <td data-label="قبل"><code class="diff-text before">${markZwnj(escapeHtml(c.original))}</code></td>
-      <td data-label="بعد"><code class="diff-text after">${markZwnj(escapeHtml(c.corrected))}</code></td>
+      <td data-label="قبل" class="report-cell-before" data-action="jump-to-word" data-id="${escapeHtml(c.id)}" data-position="${c.position}" data-length="${c.original.length}">${markZwnj(escapeHtml(c.original))}</td>
+      <td data-label="بعد">${markZwnj(escapeHtml(c.corrected))}</td>
       <td data-label="نوع"><span class="badge cat-${c.category}">${CATEGORY_LABELS[c.category]}</span></td>
       <td data-label="اطمینان"><span class="confidence">${percent(c.confidence)}</span></td>
       <td data-label="وضعیت">${status}</td>
@@ -141,7 +141,7 @@ export function buildCompareHtml(input: string, changes: Correction[]): { oldHtm
   let cursor = 0;
   for (const c of changes) {
     oldHtml += escapeHtml(input.slice(cursor, c.position));
-    oldHtml += `<mark class="diff-old">${markZwnj(escapeHtml(c.original))}</mark>`;
+    oldHtml += `<mark class="diff-old" data-change-id="${escapeHtml(c.id)}">${markZwnj(escapeHtml(c.original))}</mark>`;
     newHtml += escapeHtml(input.slice(cursor, c.position));
     newHtml += `<mark class="diff-new edit-label" data-change-id="${escapeHtml(c.id)}">${markZwnj(escapeHtml(c.corrected))}</mark>`;
     cursor = c.position + c.original.length;

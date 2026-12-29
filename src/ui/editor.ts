@@ -22,7 +22,7 @@ function renderDropzone(): string {
       <div class="dropzone-top">
         <span class="dropzone-icon">${icon("upload", 17)}</span>
         <span class="dropzone-title">فایل را اینجا رها کنید</span>
-        <span class="dropzone-hint">فرمت‌های پشتیبانی‌شده: TXT، MD، MARKDOWN</span>
+        <span class="dropzone-hint">فرمت‌های پشتیبانی‌شده: TXT، MD</span>
       </div>
       <div class="dropzone-actions">
         <button class="btn btn-soft btn-sm" data-action="pick-file">${icon("folderOpen", 15)} انتخاب از حافظه</button>

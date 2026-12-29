@@ -302,7 +302,7 @@ function formatOfFile(name: string): SourceFormat | null {
 async function handleDocumentFile(file: File, handle: SaveableFileHandle | null = null): Promise<void> {
   const format = formatOfFile(file.name);
   if (!format) {
-    toast("فقط فایل‌های TXT، MD و MARKDOWN پشتیبانی می‌شوند.", "error");
+    toast("فقط فایل‌های TXT و MD پشتیبانی می‌شوند.", "error");
     return;
   }
   if (file.size > 5 * 1024 * 1024) {
@@ -851,6 +851,42 @@ function handleAction(action: string, el: HTMLElement): void {
     case "copy-report":
       copyReport();
       break;
+    case "jump-to-word": { console.log("JUMP HANDLER", dataset);
+      const pos = Number(dataset.position);
+      const len = Number(dataset.length) || 0;
+      const changeId = dataset.id;
+      if (!Number.isFinite(pos)) break;
+      const inputText = document.getElementById("input-text") as HTMLTextAreaElement | null;
+      if (inputText) {
+        const end = Math.min(inputText.value.length, pos + Math.max(1, len));
+        inputText.focus();
+        inputText.setSelectionRange(pos, end);
+        inputText.classList.add("is-flashing");
+        window.setTimeout(() => {
+          inputText.classList.remove("is-flashing");
+          inputText.setSelectionRange(pos, pos);
+        }, 1400);
+        break;
+      }
+      const inputView = document.getElementById("input-view");
+      if (inputView) {
+        let target: HTMLElement | null = null;
+        if (changeId) target = inputView.querySelector('mark.diff-old[data-change-id="' + changeId + '"]');
+        if (!target) {
+          const marks = Array.from(inputView.querySelectorAll("mark.diff-old"));
+          // fall back to the mark whose text matches the cell
+          target = (marks[0] as HTMLElement) ?? null;
+        }
+        console.log("TARGET FOUND", changeId, target); if (target) {
+          target.scrollIntoView({ behavior: "smooth", block: "center" });
+          target.classList.add("temp-highlight");
+          window.setTimeout(() => target.classList.remove("temp-highlight"), 1400);
+        } else {
+          inputView.scrollIntoView({ behavior: "smooth", block: "center" });
+        }
+      }
+      break;
+    }
     case "accept-suggestion":
       if (dataset.id) acceptSuggestion(dataset.id);
       break;
@@ -995,7 +1031,7 @@ function handleChange(target: HTMLInputElement | HTMLSelectElement): void {
 }
 
 function bindEvents(): void {
-  root.addEventListener("click", (ev) => {
+  root.addEventListener("click", (ev) => { console.log("CLICK EVENT", (ev.target as HTMLElement)?.tagName, (ev.target as HTMLElement)?.closest?.("[data-action]")?.dataset?.action);
     const target = ev.target as HTMLElement | null;
     if (!target) return;
     const actionEl = target.closest<HTMLElement>("[data-action]");

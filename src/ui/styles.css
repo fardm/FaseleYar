@@ -1210,6 +1210,19 @@ code {
   background: color-mix(in srgb, var(--surface-2) 55%, transparent);
 }
 
+.changes-table td.report-cell-before {
+  cursor: pointer;
+}
+.changes-table td.report-cell-before:hover {
+  color: var(--accent-text);
+}
+
+.editor-area.is-flashing,
+.compare-view.is-flashing {
+  box-shadow: 0 0 0 3px var(--accent-soft);
+  transition: box-shadow 0.2s ease;
+}
+
 .change-row.is-suggestion td {
   background: color-mix(in srgb, var(--amber-soft) 45%, transparent);
 }
@@ -2048,4 +2061,10 @@ code {
     animation-duration: 0.01ms !important;
     transition-duration: 0.01ms !important;
   }
+}
+
+mark.diff-old.temp-highlight {
+  box-shadow: 0 0 0 3px var(--accent-soft);
+  background: var(--accent-soft);
+  transition: box-shadow 0.2s ease, background 0.2s ease;
 }
