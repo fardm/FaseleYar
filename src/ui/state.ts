@@ -45,6 +45,8 @@ export interface AppState {
   accepted: string[];
   filter: ReportFilterState;
   compare: boolean;
+  /** Download format menu in the action bar */
+  menuOpen: boolean;
   busy: boolean;
   prefDraft: PrefDraft | null;
   prefError: string | null;

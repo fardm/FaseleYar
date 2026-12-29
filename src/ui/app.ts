@@ -46,6 +46,7 @@ function createInitialState(): AppState {
     accepted: [],
     filter: { category: "all", kind: "all", query: "" },
     compare: false,
+    menuOpen: false,
     busy: false,
     prefDraft: null,
     prefError: null,
@@ -71,13 +72,6 @@ function applyTheme(): void {
   document.documentElement.dataset.theme = theme;
   document.documentElement.lang = "fa";
   document.documentElement.dir = "rtl";
-}
-
-function themeIcon(): IconName {
-  const t = state.settings.theme;
-  if (t === "light") return "sun";
-  if (t === "dark") return "moon";
-  return "monitor";
 }
 
 // ---------------------------------------------------------------------------
@@ -351,9 +345,6 @@ function renderHeader(): string {
           </button>`,
         ).join("")}
       </nav>
-      <div class="topbar-actions">
-        <button class="icon-btn theme-btn" data-action="cycle-theme" title="تغییر تم روشن / تاریک" aria-label="تغییر تم">${icon(themeIcon(), 18)}</button>
-      </div>
     </header>`;
 }
 
@@ -598,11 +589,19 @@ function handleAction(action: string, el: HTMLElement): void {
     case "copy-output":
       if (state.result) void copyText(state.result.text, "متن اصلاح‌شده کپی شد.");
       break;
+    case "toggle-download-menu":
+      state.menuOpen = !state.menuOpen;
+      render();
+      break;
     case "download-txt":
+      state.menuOpen = false;
       downloadOutput("txt");
+      render();
       break;
     case "download-md":
+      state.menuOpen = false;
       downloadOutput("md");
+      render();
       break;
     case "swap":
       if (state.result) {
@@ -630,10 +629,6 @@ function handleAction(action: string, el: HTMLElement): void {
       break;
     case "set-cat":
       state.filter.category = (dataset.cat as Category | "all") ?? "all";
-      render();
-      break;
-    case "set-kind":
-      state.filter.kind = (dataset.kind as AppState["filter"]["kind"]) ?? "all";
       render();
       break;
     case "set-tab":
@@ -754,15 +749,6 @@ function handleChange(target: HTMLInputElement | HTMLSelectElement): void {
     }
     return;
   }
-  if (change === "toggle-save-input") {
-    const on = (target as HTMLInputElement).checked;
-    state.settings.saveInputText = on;
-    if (on) saveInput(state.input, storage);
-    else clearSavedInput(storage);
-    persistSettings();
-    toast(on ? "ذخیره متن ورودی فعال شد." : "ذخیره متن ورودی غیرفعال شد و متن ذخیره‌شده پاک شد.", "info");
-    return;
-  }
   if (target.id === "ex-type") {
     const field = document.getElementById("ex-replacement-field");
     if (field) field.hidden = target.value !== "force";
@@ -774,8 +760,17 @@ function bindEvents(): void {
     const target = ev.target as HTMLElement | null;
     if (!target) return;
     const actionEl = target.closest<HTMLElement>("[data-action]");
+    const insideMenu = !!target.closest("[data-menu='download']");
+    if (state.menuOpen && (!actionEl || actionEl.dataset.action !== "toggle-download-menu") && !insideMenu) {
+      state.menuOpen = false;
+      if (!actionEl || !root.contains(actionEl) || (actionEl as HTMLButtonElement).disabled) {
+        render();
+        return;
+      }
+    }
     if (!actionEl || !root.contains(actionEl)) return;
     const action = actionEl.dataset.action;
+    if (action && !insideMenu && action !== "toggle-download-menu" && state.menuOpen) state.menuOpen = false;
     if (!action) return;
     if ((actionEl as HTMLButtonElement).disabled) return;
     handleAction(action, actionEl);

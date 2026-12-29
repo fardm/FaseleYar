@@ -616,6 +616,50 @@ code {
   flex-wrap: wrap;
 }
 
+.download-menu {
+  position: relative;
+  display: inline-flex;
+}
+
+.menu {
+  position: absolute;
+  top: calc(100% + 6px);
+  inset-inline-start: 0;
+  z-index: 50;
+  min-width: 210px;
+  padding: 6px;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.14);
+}
+
+.menu-item {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  width: 100%;
+  padding: 9px 10px;
+  border-radius: 8px;
+  background: transparent;
+  color: var(--text);
+  font-size: 13px;
+  font-weight: 600;
+  text-align: start;
+  transition: background 0.15s;
+}
+
+.menu-item:hover {
+  background: var(--surface-2);
+}
+
+.menu-item .icon {
+  color: var(--accent);
+}
+
 /* ------------------------------------------------------------------ compare */
 
 .compare {
@@ -711,9 +755,9 @@ code {
 
 .stats {
   display: grid;
-  grid-template-columns: repeat(6, minmax(0, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
   gap: 10px;
-  margin-top: 18px;
+  margin-bottom: 16px;
 }
 
 .stat-card {
@@ -1326,33 +1370,61 @@ code {
 
 /* ------------------------------------------------------------------ settings */
 
-.settings-grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-  gap: 12px;
+.settings-list {
+  padding: 0;
+  overflow: hidden;
 }
 
-.settings-card {
-  padding: 16px;
+.settings-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  flex-wrap: wrap;
+  padding: 18px 20px;
+  border-bottom: 1px solid var(--border);
+}
+
+.settings-row:last-child {
+  border-bottom: none;
+}
+
+.settings-row-info {
+  flex: 1 1 220px;
+  min-width: 0;
   display: flex;
   flex-direction: column;
-  gap: 10px;
+  gap: 4px;
 }
 
-.settings-card h3 {
+.settings-row-info h3 {
   display: flex;
   align-items: center;
   gap: 7px;
-  font-size: 15px;
+  font-size: 14.5px;
   font-weight: 700;
 }
 
-.settings-card h3 .icon {
+.settings-row-info h3 .icon {
   color: var(--accent);
 }
 
-.settings-card p {
-  font-size: 13px;
+.settings-row-info p {
+  font-size: 12.5px;
+  line-height: 1.7;
+}
+
+.settings-row-control {
+  flex: 1 1 320px;
+  min-width: 0;
+}
+
+.settings-row-control.option-row {
+  flex-wrap: nowrap;
+}
+
+.settings-row-control .toggle-list {
+  gap: 12px;
 }
 
 .option-row {
@@ -1545,6 +1617,16 @@ code {
 
   .stats {
     grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .settings-row {
+    padding: 16px 14px;
+    gap: 12px;
+  }
+
+  .settings-row-control,
+  .settings-row-control.option-row {
+    flex-basis: 100%;
   }
 
   .action-bar {

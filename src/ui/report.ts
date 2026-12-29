@@ -17,8 +17,6 @@ export function renderStats(state: AppState): string {
     { label: "پیشوند فعلی", value: s.prefixes, icon: "type", cls: "stat-prefix" },
     { label: "پسوند", value: s.suffixes, icon: "sliders", cls: "stat-suffix" },
     { label: "ترکیب", value: s.compounds, icon: "sparkles", cls: "stat-compound" },
-    { label: "یکسان‌سازی", value: s.normalization, icon: "shieldCheck", cls: "stat-norm" },
-    { label: "پیشنهادها", value: s.suggestions, icon: "info", cls: "stat-suggest" },
   ];
   return `
     <section class="stats" aria-label="گزارش آماری">
@@ -62,12 +60,6 @@ export function renderReport(state: AppState): string {
     { key: "all", label: "همه" },
     ...CATEGORY_ORDER.map((c) => ({ key: c, label: CATEGORY_LABELS[c] })),
   ];
-  const kindChips: Array<{ key: "all" | "applied" | "suggested"; label: string }> = [
-    { key: "all", label: "همه وضعیت‌ها" },
-    { key: "applied", label: "اعمال‌شده" },
-    { key: "suggested", label: "پیشنهادها" },
-  ];
-
   const suggestionBanner =
     res.suggestions.length > 0
       ? `<div class="notice notice-warn">
@@ -99,23 +91,15 @@ export function renderReport(state: AppState): string {
       <div class="section-head">
         <div class="section-title">
           <h2>${icon("clipboardList", 20)} گزارش تغییرات</h2>
-          <p class="muted">فهرست تمام اصلاحات با دسته‌بندی، میزان اطمینان و وضعیت اعمال.</p>
         </div>
-        <button class="btn" data-action="copy-report" ${all.length === 0 ? "disabled" : ""}>${icon("copy", 16)} کپی گزارش</button>
       </div>
+      ${renderStats(state)}
       ${suggestionBanner}
       <div class="report-toolbar">
         <div class="chip-row" role="group" aria-label="فیلتر دسته‌بندی">
           ${catChips
             .map(
               (c) => `<button class="chip ${state.filter.category === c.key ? "active" : ""}" data-action="set-cat" data-cat="${c.key}">${c.label}</button>`,
-            )
-            .join("")}
-        </div>
-        <div class="chip-row kind-row" role="group" aria-label="فیلتر وضعیت">
-          ${kindChips
-            .map(
-              (c) => `<button class="chip ${state.filter.kind === c.key ? "active" : ""}" data-action="set-kind" data-kind="${c.key}">${c.label}</button>`,
             )
             .join("")}
         </div>

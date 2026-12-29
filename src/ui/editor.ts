@@ -1,6 +1,6 @@
 import { countWords, escapeHtml, faNum, formatBytes } from "./format";
 import { icon } from "./icons";
-import { renderCompare, renderReport, renderStats } from "./report";
+import { renderCompare, renderReport } from "./report";
 import type { AppState } from "./state";
 
 function renderFileInfo(state: AppState): string {
@@ -34,21 +34,21 @@ export function renderWorkspace(state: AppState): string {
         <span class="muted">پس از زدن دکمه «اصلاح متن»، نتیجه و گزارش تغییرات را می‌بینید.</span>
       </div>`;
 
-  const formatHint = res
-    ? `آماده برای دانلود · ${faNum(res.changes.length)} تغییر اعمال‌شده${res.suggestions.length ? ` · ${faNum(res.suggestions.length)} پیشنهاد` : ""}`
-    : state.file
-      ? state.file.format === "txt"
-        ? "خروجی با قالب TXT قابل دانلود است."
-        : "ساختار Markdown حفظ می‌شود و خروجی با قالب MD قابل دانلود است."
-      : "خروجی را می‌توانید به‌صورت TXT یا Markdown دانلود کنید.";
+  const downloadMenu = `
+    <div class="download-menu" data-menu="download">
+      <button class="btn btn-soft" data-action="toggle-download-menu" aria-haspopup="menu" aria-expanded="${state.menuOpen}" ${res ? "" : "disabled"}>${icon("download", 16)} دانلود ${icon("chevronDown", 14)}</button>
+      ${
+        state.menuOpen && res
+          ? `<div class="menu" role="menu" aria-label="قالب دانلود">
+              <button class="menu-item" role="menuitem" data-action="download-txt" data-menu="download">${icon("fileDown", 16)}<span>دانلود TXT</span></button>
+              <button class="menu-item" role="menuitem" data-action="download-md" data-menu="download">${icon("fileText", 16)}<span>دانلود Markdown (MD)</span></button>
+            </div>`
+          : ""
+      }
+    </div>`;
 
   return `
     <section class="workspace" aria-label="فضای اصلاح متن">
-      <p class="intro">
-        ${icon("lock", 15)}
-        متن فارسی خود را وارد کنید تا نیم‌فاصله‌ها، پسوندها، ترکیب‌ها و کاراکترهای عربی اصلاح شوند. همه پردازش‌ها در مرورگر شما انجام می‌شود و متنی به سرور فرستاده نمی‌شود.
-      </p>
-
       <div class="toolbar">
         <div class="toolbar-right">
           <button class="btn" data-action="pick-file">${icon("upload", 16)} وارد کردن فایل</button>
@@ -81,9 +81,6 @@ export function renderWorkspace(state: AppState): string {
             placeholder="متن فارسی خود را اینجا بنویسید یا بچسبانید…"
             aria-label="متن ورودی"
           >${escapeHtml(state.input)}</textarea>
-          <div class="panel-foot">
-            <span class="muted">پاراگراف‌بندی و خطوط جدید حفظ می‌شوند.</span>
-          </div>
         </div>
 
         <div class="panel">
@@ -91,14 +88,9 @@ export function renderWorkspace(state: AppState): string {
             <div class="panel-title">${icon("sparkles", 18)}<span>متن اصلاح‌شده</span>${outputBadge}</div>
             <div class="panel-meta">
               <button class="icon-btn" data-action="copy-output" title="کپی متن اصلاح‌شده" aria-label="کپی متن اصلاح‌شده" ${res ? "" : "disabled"}>${icon("copy", 16)}</button>
-              <button class="icon-btn" data-action="download-txt" title="دانلود TXT" aria-label="دانلود TXT" ${res ? "" : "disabled"}>${icon("fileDown", 16)}</button>
-              <button class="icon-btn" data-action="download-md" title="دانلود Markdown" aria-label="دانلود Markdown" ${res ? "" : "disabled"}>${icon("fileText", 16)}</button>
             </div>
           </div>
           <div class="output-wrap">${outputBody}</div>
-          <div class="panel-foot">
-            <span class="muted">${formatHint}</span>
-          </div>
         </div>
       </div>
 
@@ -109,13 +101,11 @@ export function renderWorkspace(state: AppState): string {
         <div class="action-secondary">
           <button class="btn" data-action="swap" title="جابه‌جایی متن ورودی و خروجی" ${res ? "" : "disabled"}>${icon("arrowLeftRight", 16)} جابه‌جایی ورودی و خروجی</button>
           <button class="btn ${state.compare ? "is-active" : ""}" data-action="toggle-compare" aria-pressed="${state.compare}" ${res ? "" : "disabled"}>${icon("fileCode", 16)} مقایسه</button>
-          <button class="btn btn-soft" data-action="download-txt" ${res ? "" : "disabled"}>${icon("download", 16)} دانلود TXT</button>
-          <button class="btn btn-soft" data-action="download-md" ${res ? "" : "disabled"}>${icon("download", 16)} دانلود MD</button>
+          ${downloadMenu}
         </div>
       </div>
 
       ${renderCompare(state)}
-      ${renderStats(state)}
       ${renderReport(state)}
     </section>`;
 }

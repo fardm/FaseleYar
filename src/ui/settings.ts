@@ -1,7 +1,7 @@
 import type { Category, Preference, PreferenceMode } from "../core/types";
 import { MODE_LABELS, PREFERENCE_MODES } from "../preferences/preferences";
-import { SETTINGS_VERSION, type ThemeMode } from "../preferences/settings";
-import { escapeHtml, fa, markZwnj } from "./format";
+import type { ThemeMode } from "../preferences/settings";
+import { escapeHtml, markZwnj } from "./format";
 import { icon } from "./icons";
 import type { AppState } from "./state";
 
@@ -216,10 +216,13 @@ export function renderSettingsTab(state: AppState): string {
         </div>
       </div>
 
-      <div class="settings-grid">
-        <div class="card settings-card">
-          <h3>${icon("palette", 18)} ظاهر</h3>
-          <div class="option-row">
+      <div class="card settings-list">
+        <section class="settings-row">
+          <div class="settings-row-info">
+            <h3>${icon("palette", 18)} ظاهر</h3>
+            <p class="muted">تم روشن، تاریک یا هماهنگ با سیستم.</p>
+          </div>
+          <div class="settings-row-control option-row">
             ${THEME_OPTIONS.map(
               (t) => `
               <button class="option-card ${s.theme === t.value ? "selected" : ""}" data-action="set-theme" data-theme="${t.value}" aria-pressed="${s.theme === t.value}">
@@ -227,11 +230,14 @@ export function renderSettingsTab(state: AppState): string {
               </button>`,
             ).join("")}
           </div>
-        </div>
+        </section>
 
-        <div class="card settings-card">
-          <h3>${icon("sliders", 18)} دسته‌های اصلاح</h3>
-          <div class="toggle-list">
+        <section class="settings-row">
+          <div class="settings-row-info">
+            <h3>${icon("sliders", 18)} دسته‌های اصلاح</h3>
+            <p class="muted">هر دسته را می‌توانید جداگانه فعال یا غیرفعال کنید.</p>
+          </div>
+          <div class="settings-row-control toggle-list">
             ${CATEGORY_OPTIONS.map(
               (c) => `
               <label class="toggle-row">
@@ -243,41 +249,24 @@ export function renderSettingsTab(state: AppState): string {
               </label>`,
             ).join("")}
           </div>
-        </div>
+        </section>
 
-        <div class="card settings-card">
-          <h3>${icon("shieldCheck", 18)} حریم خصوصی</h3>
-          <label class="toggle-row">
-            <span class="toggle-text">
-              <b>ذخیره متن ورودی در این مرورگر</b>
-              <span class="muted">به‌صورت پیش‌فرض متن شما ذخیره نمی‌شود. با فعال کردن این گزینه، متن فعلی در LocalStorage همین مرورگر نگه داشته می‌شود تا بعد از بستن صفحه از بین نرود.</span>
-            </span>
-            <span class="switch">
-              <input type="checkbox" data-change="toggle-save-input" ${s.saveInputText ? "checked" : ""} aria-label="ذخیره متن ورودی" />
-              <span class="switch-track"></span>
-            </span>
-          </label>
-          <p class="field-help">${icon("lock", 14)} هیچ متنی به سرور یا سرویس خارجی ارسال نمی‌شود؛ همه چیز در همین مرورگر پردازش می‌شود.</p>
-        </div>
-
-        <div class="card settings-card">
-          <h3>${icon("fileUp", 18)} پشتیبان‌گیری از تنظیمات</h3>
-          <p class="muted">ترجیحات، استثناها، دسته‌های اصلاح و ظاهر را در یک فایل JSON نسخه‌بندی‌شده ذخیره کنید و در مرورگر یا دستگاه دیگری وارد کنید.</p>
-          <div class="btn-row">
-            <button class="btn" data-action="export-settings">${icon("fileDown", 16)} خروجی JSON</button>
-            <button class="btn" data-action="pick-settings-file">${icon("upload", 16)} ورود از فایل</button>
-            <input type="file" id="settings-file-input" data-input="settings-file" accept=".json,application/json" hidden />
-            <button class="btn btn-soft danger-text" data-action="reset-settings">${icon("rotateCcw", 16)} بازگشت به پیش‌فرض</button>
+        <section class="settings-row">
+          <div class="settings-row-info">
+            <h3>${icon("fileUp", 18)} پشتیبان‌گیری از تنظیمات</h3>
+            <p class="muted">ترجیحات، استثناها، دسته‌های اصلاح و ظاهر را در یک فایل JSON نسخه‌بندی‌شده ذخیره یا وارد کنید.</p>
           </div>
-          ${state.settingsNotice ? `<p class="form-ok">${icon("circleCheck", 15)} ${escapeHtml(state.settingsNotice)}</p>` : ""}
-          ${state.settingsError ? `<p class="form-error">${icon("warning", 15)} ${escapeHtml(state.settingsError)}</p>` : ""}
-        </div>
-
-        <div class="card settings-card about-card">
-          <h3>${icon("info", 18)} درباره فاصله‌نگار</h3>
-          <p class="muted">نسخه ۱٫۰٫۰ · ساختار تنظیمات نسخه ${fa(SETTINGS_VERSION)}</p>
-          <p class="muted">موتور اصلاح قاعده‌محور است و از فرهنگ افعال، فرهنگ ترکیبات، ترجیحات و استثناهای شما استفاده می‌کند. در موارد مبهم، تغییر خودکار انجام نمی‌شود و فقط پیشنهاد نمایش داده می‌شود.</p>
-        </div>
+          <div class="settings-row-control">
+            <div class="btn-row">
+              <button class="btn" data-action="export-settings">${icon("fileDown", 16)} خروجی JSON</button>
+              <button class="btn" data-action="pick-settings-file">${icon("upload", 16)} ورود از فایل</button>
+              <input type="file" id="settings-file-input" data-input="settings-file" accept=".json,application/json" hidden />
+              <button class="btn btn-soft danger-text" data-action="reset-settings">${icon("rotateCcw", 16)} بازگشت به پیش‌فرض</button>
+            </div>
+            ${state.settingsNotice ? `<p class="form-ok">${icon("circleCheck", 15)} ${escapeHtml(state.settingsNotice)}</p>` : ""}
+            ${state.settingsError ? `<p class="form-error">${icon("warning", 15)} ${escapeHtml(state.settingsError)}</p>` : ""}
+          </div>
+        </section>
       </div>
     </section>`;
 }
