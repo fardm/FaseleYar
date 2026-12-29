@@ -19,6 +19,8 @@ describe("prefix rule: می / نمی", () => {
     ["میخواهم", "می‌خواهم"],
     ["میشود", "می‌شود"],
     ["می آید", "می‌آید"],
+    ["می خورم", "می‌خورم"],
+    ["می خوردم", "می‌خوردم"],
   ])("%s → %s", (input, expected) => {
     const res = fix(input);
     expect(res.text).toBe(expected);

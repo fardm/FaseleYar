@@ -208,8 +208,7 @@
     {
       "infinitive": "چشیدن",
       "past": "چشید",
-      "present": "چش",
-      "ambiguous": true
+      "present": "چش"
     },
     {
       "infinitive": "خراشیدن",
@@ -249,8 +248,7 @@
     {
       "infinitive": "خوردن",
       "past": "خورد",
-      "present": "خور",
-      "ambiguous": true
+      "present": "خور"
     },
     {
       "infinitive": "دادن",
