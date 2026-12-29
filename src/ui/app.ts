@@ -764,11 +764,15 @@ function handleAction(action: string, el: HTMLElement): void {
     case "remove-file":
       state.file = null;
       state.fileSaved = false;
+      state.input = "";
+      state.result = null;
+      state.accepted = [];
       state.compare = false;
       sourceHandle = null;
       sourceHadBom = false;
+      if (state.settings.saveInputText) saveInput("", storage);
       render();
-      toast("فایل از فهرست حذف شد؛ متن در کادر ورودی باقی ماند.", "info");
+      toast("فایل و متن ورودی حذف شدند.", "info");
       break;
     case "copy-output":
       if (state.result) void copyText(state.result.text, "متن اصلاح‌شده کپی شد.");
