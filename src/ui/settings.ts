@@ -2,6 +2,7 @@ import type { Category, Preference } from "../core/types";
 import { MODE_LABELS, PREFERENCE_MODES } from "../preferences/preferences";
 import type { ThemeMode } from "../preferences/settings";
 import { escapeHtml, markZwnj } from "./format";
+import { ZWNJ } from "../core/normalizer";
 import { icon } from "./icons";
 import type { AppState, SettingsTab } from "./state";
 
@@ -10,6 +11,13 @@ function renderPrefForm(state: AppState): string {
   if (!d) return "";
   const title = d.id ? "ویرایش ترجیح" : "ترجیح جدید";
   const customHidden = d.selected !== "custom";
+  const parts = (d.title || "").split(/[\s\u200C]+/).filter(Boolean);
+  const modeWord: Record<string, string> = {
+    joined: parts.join(""),
+    zwnj: parts.join(ZWNJ),
+    space: parts.join(" "),
+    custom: (d.custom || "").trim(),
+  };
   return `
     <form class="card form-card" data-form="pref" novalidate>
       <h3>${icon("plus", 18)} ${title}</h3>
@@ -29,7 +37,7 @@ function renderPrefForm(state: AppState): string {
             (m) => `
             <label class="radio-chip">
               <input type="radio" name="selected" value="${m}" ${d.selected === m ? "checked" : ""} />
-              <span>${MODE_LABELS[m]}</span>
+              <span>${MODE_LABELS[m]}${modeWord[m] ? " (" + markZwnj(escapeHtml(modeWord[m])) + ")" : ""}</span>
             </label>`,
           ).join("")}
         </div>
@@ -267,4 +275,3 @@ export function renderSettingsTab(state: AppState): string {
       ${content}
     </section>`;
 }
-

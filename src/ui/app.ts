@@ -1032,6 +1032,12 @@ function bindEvents(): void {
       state.filter.query = target.value;
       render();
     }
+    // Live-preview the output form of the title in the preference radio labels.
+    if (state.prefDraft && (target.name === "title" || target.name === "custom")) {
+      if (target.name === "title") state.prefDraft.title = target.value;
+      if (target.name === "custom") state.prefDraft.custom = target.value;
+      render();
+    }
   });
 
   root.addEventListener("dragover", (ev) => {
