@@ -143,7 +143,7 @@ describe("regression: report and stats", () => {
     const lines = report.split("\n");
     expect(lines).toHaveLength(2);
     expect(lines[1]).toContain("می کند");
-    expect(lines[1]).toContain("پیشوند فعلی");
+    expect(lines[1]).toContain("پیشوند");
   });
 });
 

@@ -1,7 +1,7 @@
 import type { Category, Correction, FixStats } from "./types";
 
 export const CATEGORY_LABELS: Record<Category, string> = {
-  prefix: "پیشوند فعلی",
+  prefix: "پیشوند",
   suffix: "پسوند",
   compound: "ترکیب",
   normalization: "یکسان‌سازی",

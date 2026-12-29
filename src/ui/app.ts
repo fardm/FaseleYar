@@ -388,23 +388,67 @@ function render(): void {
       }
     }
   }
-  // Keeps the input and output boxes at the same scroll position in compare mode.
-  const inputView = document.getElementById("input-view");
+  // Keeps the input and output boxes at the same scroll position (normal and compare mode).
+  const inputView = document.getElementById("input-view") ?? document.getElementById("input-text");
   const outputView = document.getElementById("output-text");
   if (inputView && outputView) {
-    let lock = false;
-    const sync = (from: HTMLElement, to: HTMLElement) => () => {
-      if (lock) return;
-      lock = true;
-      if (to.scrollTop !== from.scrollTop) to.scrollTop = from.scrollTop;
-      if (to.scrollLeft !== from.scrollLeft) to.scrollLeft = from.scrollLeft;
-      lock = false;
-    };
-    inputView.addEventListener("scroll", sync(inputView, outputView), { passive: true });
-    outputView.addEventListener("scroll", sync(outputView, inputView), { passive: true });
+    let pendingInput = -1;
+    let pendingOutput = -1;
+    inputView.addEventListener(
+      "scroll",
+      () => {
+        if (inputView.scrollTop === pendingInput) {
+          pendingInput = -1;
+          return;
+        }
+        pendingOutput = inputView.scrollTop;
+        outputView.scrollTop = inputView.scrollTop;
+        outputView.scrollLeft = inputView.scrollLeft;
+      },
+      { passive: true },
+    );
+    outputView.addEventListener(
+      "scroll",
+      () => {
+        if (outputView.scrollTop === pendingOutput) {
+          pendingOutput = -1;
+          return;
+        }
+        pendingInput = outputView.scrollTop;
+        inputView.scrollTop = outputView.scrollTop;
+        inputView.scrollLeft = outputView.scrollLeft;
+      },
+      { passive: true },
+    );
   }
 
+  positionDownloadMenu();
+
   if (Math.abs(window.scrollY - scrollY) > 1) window.scrollTo(0, scrollY);
+}
+
+/** Places the download menu next to its button and keeps it inside the viewport. */
+function positionDownloadMenu(): void {
+  if (!state.menuOpen) return;
+  const button = root.querySelector<HTMLElement>('[data-action="toggle-download-menu"]');
+  const menu = root.querySelector<HTMLElement>(".download-menu .menu");
+  if (!button || !menu) return;
+  const rect = button.getBoundingClientRect();
+  const pad = 8;
+  const width = Math.max(rect.width, 156);
+  menu.style.width = `${Math.round(width)}px`;
+  const menuHeight = menu.offsetHeight;
+  let left = rect.left;
+  left = Math.max(pad, Math.min(left, window.innerWidth - width - pad));
+  let top = rect.bottom + 2;
+  if (top + menuHeight > window.innerHeight - pad) {
+    top = Math.max(pad, rect.top - menuHeight - 2);
+  }
+  menu.style.position = "fixed";
+  menu.style.left = `${Math.round(left)}px`;
+  menu.style.top = `${Math.round(top)}px`;
+  menu.style.right = "auto";
+  menu.style.insetInlineStart = "auto";
 }
 
 // ---------------------------------------------------------------------------
@@ -867,6 +911,12 @@ export function initApp(rootEl: HTMLElement): void {
   window.addEventListener("drop", (ev) => {
     if (ev.dataTransfer && Array.from(ev.dataTransfer.types).includes("Files")) ev.preventDefault();
   });
+
+  const repositionMenu = () => {
+    if (state.menuOpen) positionDownloadMenu();
+  };
+  window.addEventListener("resize", repositionMenu);
+  window.addEventListener("scroll", repositionMenu, true);
 
   bindEvents();
   render();
