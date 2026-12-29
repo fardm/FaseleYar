@@ -694,12 +694,16 @@ function submitPreferenceForm(form: HTMLFormElement): void {
   const selected: PreferenceMode = ["joined", "zwnj", "space", "custom"].includes(selectedRaw)
     ? (selectedRaw as PreferenceMode)
     : "joined";
+  const parts = val("variants")
+    .split(/\r?\n/)
+    .map((s) => s.trim())
+    .filter(Boolean);
   const data = {
     title: val("title"),
-    joined: val("joined") || undefined,
-    zwnj: val("zwnj") || undefined,
-    space: val("space") || undefined,
-    custom: val("custom") || undefined,
+    joined: parts[0] || undefined,
+    zwnj: parts[1] || undefined,
+    space: parts[2] || undefined,
+    custom: selected === "custom" ? val("custom") || parts[3] || undefined : parts[3] || val("custom") || undefined,
     selected,
     category: "compound" as Category,
   };
@@ -982,6 +986,10 @@ function handleChange(target: HTMLInputElement | HTMLSelectElement): void {
   if (target.id === "ex-type") {
     const field = document.getElementById("ex-replacement-field");
     if (field) field.hidden = target.value !== "force";
+  }
+  if (target instanceof HTMLInputElement && target.name === "selected") {
+    const field = document.getElementById("pref-custom-field");
+    if (field) field.hidden = target.value !== "custom";
   }
 }
 

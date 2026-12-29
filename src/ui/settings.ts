@@ -5,16 +5,12 @@ import { escapeHtml, markZwnj } from "./format";
 import { icon } from "./icons";
 import type { AppState, SettingsTab } from "./state";
 
-const MODE_FIELDS: Array<{ mode: Exclude<PreferenceMode, "custom">; label: string; hint: string }> = [
-  { mode: "joined", label: "سرهم", hint: "مثال: آنکه" },
-  { mode: "zwnj", label: "با نیم‌فاصله", hint: "مثال: آن‌که" },
-  { mode: "space", label: "با فاصله", hint: "مثال: آن که" },
-];
-
 function renderPrefForm(state: AppState): string {
   const d = state.prefDraft;
   if (!d) return "";
   const title = d.id ? "ویرایش ترجیح" : "ترجیح جدید";
+  const variants = [d.joined, d.zwnj, d.space, d.custom].filter((v) => v && v.trim()).join("\n");
+  const customHidden = d.selected !== "custom";
   return `
     <form class="card form-card" data-form="pref" novalidate>
       <h3>${icon("plus", 18)} ${title}</h3>
@@ -23,16 +19,9 @@ function renderPrefForm(state: AppState): string {
           <span>عنوان</span>
           <input id="pref-title" name="title" type="text" value="${escapeHtml(d.title)}" placeholder="مثلاً: آنکه" autocomplete="off" />
         </label>
-        ${MODE_FIELDS.map(
-          (f) => `
-          <label class="field">
-            <span>${f.label}</span>
-            <input id="pref-${f.mode}" name="${f.mode}" type="text" value="${escapeHtml(d[f.mode])}" placeholder="${f.hint}" autocomplete="off" />
-          </label>`,
-        ).join("")}
-        <label class="field">
-          <span>شکل دستی</span>
-          <input id="pref-custom" name="custom" type="text" value="${escapeHtml(d.custom)}" placeholder="هر شکل دلخواه دیگر" autocomplete="off" />
+        <label class="field field-wide">
+          <span>شکل‌های نوشتاری (هر خط یک شکل)</span>
+          <textarea id="pref-variants" name="variants" rows="4" placeholder="آنکه\nآن‌که\nآن که" autocomplete="off">${escapeHtml(variants)}</textarea>
         </label>
       </div>
       <div class="field">
@@ -47,6 +36,10 @@ function renderPrefForm(state: AppState): string {
           ).join("")}
         </div>
       </div>
+      <label class="field" id="pref-custom-field" ${customHidden ? "hidden" : ""}>
+        <span>شکل دستی</span>
+        <input id="pref-custom" name="custom" type="text" value="${escapeHtml(d.custom)}" placeholder="هر شکل دلخواه دیگر" autocomplete="off" />
+      </label>
       ${state.prefError ? `<p class="form-error">${icon("warning", 15)} ${escapeHtml(state.prefError)}</p>` : ""}
       <div class="form-actions">
         <button class="btn btn-primary" type="submit">${icon("save", 16)} ذخیره</button>
