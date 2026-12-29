@@ -82,7 +82,7 @@ export function renderReport(state: AppState): string {
           ${icon("info", 18)}
           <span>${faNum(res.suggestions.length)} مورد مبهم پیدا شد که به‌صورت خودکار تغییر نکرد. می‌توانید پیشنهادها را بررسی و اعمال کنید.</span>
           <button class="btn btn-sm" data-action="accept-all">${icon("check", 14)} پذیرش همه</button>
-          <button class="btn btn-sm btn-soft" data-action="view-details">${icon("chevronDown", 14)} مشاهده جزئیات</button>
+          <button class="btn btn-sm btn-soft" data-action="view-details">${icon("eye", 14)} مشاهده جزئیات</button>
         </div>`
       : "";
 
