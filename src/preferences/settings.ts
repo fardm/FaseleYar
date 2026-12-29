@@ -2,9 +2,9 @@ import type { CategoryToggles, ExceptionRule } from "../core/types";
 import { getBrowserStorage, MemoryStorage, readJson, removeKey, writeJson, type StorageLike } from "./storage";
 
 export const SETTINGS_VERSION = 1;
-export const SETTINGS_KEY = "fasehlenegar.settings";
-export const INPUT_KEY = "fasehlenegar.input";
-export const APP_MARK = "fasehlenegar";
+export const SETTINGS_KEY = "fasele-yar.settings";
+export const INPUT_KEY = "fasele-yar.input";
+export const APP_MARK = "fasele-yar";
 
 export type ThemeMode = "light" | "dark" | "system";
 
@@ -125,16 +125,16 @@ export function importSettingsJson(json: string): AppSettings {
   if (!raw || typeof raw !== "object") throw new Error("ساختار فایل تنظیمات درست نیست.");
   const r = raw as Record<string, unknown>;
   if (r.app !== undefined && r.app !== APP_MARK) {
-    throw new Error("این فایل مربوط به فاصله‌نگار نیست.");
+    throw new Error("این فایل مربوط به فاصله‌یار نیست.");
   }
   if (r.version !== undefined) {
     if (typeof r.version !== "number" || r.version < 1) throw new Error("نسخه فایل تنظیمات معتبر نیست.");
     if (r.version > SETTINGS_VERSION) {
-      throw new Error("این فایل با نسخه جدیدتری از فاصله‌نگار ساخته شده و این نسخه نمی‌تواند آن را بخواند.");
+      throw new Error("این فایل با نسخه جدیدتری از فاصله‌یار ساخته شده و این نسخه نمی‌تواند آن را بخواند.");
     }
   }
   if (r.app === undefined && r.version === undefined && !Array.isArray(r.exceptions)) {
-    throw new Error("فایل تنظیمات فاصله‌نگار تشخیص داده نشد.");
+    throw new Error("فایل تنظیمات فاصله‌یار تشخیص داده نشد.");
   }
   return normalizeSettings(r);
 }

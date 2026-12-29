@@ -415,7 +415,7 @@ function downloadBlob(filename: string, content: string, mime: string): void {
 
 function downloadOutput(kind: "txt" | "md"): void {
   if (!state.result) return;
-  const base = state.file ? state.file.name.replace(/\.[^.]+$/, "") : "fasehlenegar";
+  const base = state.file ? state.file.name.replace(/\.[^.]+$/, "") : "fasele-yar";
   const filename = `${base}-اصلاح‌شده.${kind}`;
   if (kind === "txt") {
     downloadBlob(filename, "\uFEFF" + state.result.text, "text/plain;charset=utf-8");
@@ -556,7 +556,7 @@ function renderHeader(): string {
       <div class="brand">
         <div class="brand-mark">${icon("textCursorInput", 22)}</div>
         <div class="brand-text">
-          <h1>فاصله‌نگار</h1>
+          <h1>فاصله‌یار</h1>
           <p class="brand-sub">اصلاح‌گر نیم‌فاصله و فاصله‌گذاری فارسی</p>
         </div>
       </div>
@@ -598,7 +598,7 @@ function renderAppHtml(): string {
       <main class="content">${renderCurrentTab()}</main>
       <footer class="footer">
         <span>${icon("shieldCheck", 14)} کاملاً آفلاین · بدون سرور · بدون ارسال متن</span>
-        <a class="footer-link" href="https://github.com/fardm/fasehlenegar" target="_blank" rel="noopener noreferrer">${icon("github", 14)} گیت هاب</a>
+        <a class="footer-link" href="https://github.com/fardm/FaseleYar" target="_blank" rel="noopener noreferrer">${icon("github", 14)} گیت هاب</a>
       </footer>
     </div>
     ${renderSaveModal()}`;
@@ -1019,7 +1019,7 @@ function handleAction(action: string, el: HTMLElement): void {
       render();
       break;
     case "export-settings":
-      downloadBlob("fasehlenegar-settings.json", exportSettingsJson(state.settings), "application/json;charset=utf-8");
+      downloadBlob("fasele-yar-settings.json", exportSettingsJson(state.settings), "application/json;charset=utf-8");
       state.settingsNotice = "فایل تنظیمات دانلود شد.";
       state.settingsError = null;
       render();

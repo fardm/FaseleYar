@@ -21,7 +21,7 @@ export class MemoryStorage implements StorageLike {
 export function getBrowserStorage(): StorageLike {
   try {
     if (typeof window !== "undefined" && window.localStorage) {
-      const probe = "__fasehlenegar_probe__";
+      const probe = "__fasele-yar_probe__";
       window.localStorage.setItem(probe, "1");
       window.localStorage.removeItem(probe);
       return window.localStorage;

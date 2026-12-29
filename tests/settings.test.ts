@@ -31,7 +31,7 @@ describe("settings storage and import/export", () => {
     s.categories.prefix = false;
     s.exceptions = [{ id: "x1", type: "force", phrase: "می نوشید", replacement: "مینوشید", enabled: true }];
     expect(saveSettings(s, storage)).toBe(true);
-    expect(storage.getItem(SETTINGS_KEY)).toContain("fasehlenegar");
+    expect(storage.getItem(SETTINGS_KEY)).toContain("fasele-yar");
 
     const loaded = loadSettings(storage);
     expect(loaded.theme).toBe("dark");
@@ -52,7 +52,7 @@ describe("settings storage and import/export", () => {
     s.exceptions = [{ id: "e", type: "ignore", phrase: "می نوشید", enabled: true }];
     const json = exportSettingsJson(s);
     const parsed = JSON.parse(json);
-    expect(parsed.app).toBe("fasehlenegar");
+    expect(parsed.app).toBe("fasele-yar");
     expect(parsed.version).toBe(SETTINGS_VERSION);
 
     const imported = importSettingsJson(json);
@@ -63,7 +63,7 @@ describe("settings storage and import/export", () => {
   it("rejects invalid or newer settings files", () => {
     expect(() => importSettingsJson("not json")).toThrow();
     expect(() => importSettingsJson(JSON.stringify({ app: "other", version: 1 }))).toThrow();
-    expect(() => importSettingsJson(JSON.stringify({ app: "fasehlenegar", version: SETTINGS_VERSION + 1 }))).toThrow();
+    expect(() => importSettingsJson(JSON.stringify({ app: "fasele-yar", version: SETTINGS_VERSION + 1 }))).toThrow();
     expect(() => importSettingsJson(JSON.stringify({ foo: "bar" }))).toThrow();
   });
 

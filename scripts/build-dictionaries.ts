@@ -206,7 +206,7 @@ writeJson("suffix-exceptions.json", suffixClean);
 // Report
 // ---------------------------------------------------------------------------
 
-console.log("فرهنگ‌های فاصله‌نگار ساخته و بررسی شدند:");
+console.log("فرهنگ‌های فاصله‌یار ساخته و بررسی شدند:");
 console.log(`  افعال: ${verbs.length} مصدر → ${seenForms.size} صورت صرفی یکتا (${ambiguousCount} صورت مبهم)`);
 console.log(`  ترکیبات: ${compounds.length} مدخل → ${keyOwner.size} کلید`);
 console.log(
