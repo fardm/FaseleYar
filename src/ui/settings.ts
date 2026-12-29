@@ -46,8 +46,8 @@ function renderExceptionsTab(state: AppState): string {
       <div class="card item-card ${ex.enabled ? "" : "is-disabled"}">
         <div class="item-main">
           <div class="item-title">
-            <span class="badge ${isForce ? "cat-compound" : "cat-norm"}">${isForce ? `${icon("arrowLeftRight", 12)} تبدیل به شکل ثابت` : `${icon("ban", 12)} تغییر نده`}</span>
             <code class="diff-text before">${markZwnj(escapeHtml(ex.phrase))}</code>
+            <span class="badge ${isForce ? "cat-compound" : "cat-norm"}">${isForce ? `${icon("arrowLeftRight", 12)} تبدیل به شکل ثابت` : `${icon("ban", 12)} تغییر نده`}</span>
             ${isForce ? `<span class="arrow">←</span><code class="diff-text after">${markZwnj(escapeHtml(ex.replacement ?? ""))}</code>` : ""}
           </div>
         </div>
