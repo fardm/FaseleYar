@@ -851,7 +851,7 @@ function handleAction(action: string, el: HTMLElement): void {
     case "copy-report":
       copyReport();
       break;
-    case "jump-to-word": { console.log("JUMP HANDLER", dataset);
+    case "jump-to-word": {
       const pos = Number(dataset.position);
       const len = Number(dataset.length) || 0;
       const changeId = dataset.id;
@@ -862,28 +862,62 @@ function handleAction(action: string, el: HTMLElement): void {
         inputText.focus();
         inputText.setSelectionRange(pos, end);
         inputText.classList.add("is-flashing");
+        const outputText = document.getElementById("output-text");
+        let restoreOutput: (() => void) | null = null;
+        if (outputText && state.result) {
+          const corr = [...state.result.changes, ...state.result.suggestions].find((c) => c.id === changeId);
+          if (corr) {
+            let delta = 0;
+            const sorted = [...state.result.changes, ...state.result.suggestions].sort((a, b) => a.position - b.position);
+            for (const c of sorted) {
+              if (c.position >= corr.position) break;
+              if (c.applied) delta += c.corrected.length - c.original.length;
+            }
+            const outPos = corr.position + delta;
+            const outLen = corr.applied ? corr.corrected.length : corr.original.length;
+            const text = outputText.textContent || "";
+            const originalHtml = outputText.innerHTML;
+            const before = text.slice(0, outPos);
+            const word = text.slice(outPos, outPos + outLen);
+            const after = text.slice(outPos + outLen);
+            outputText.innerHTML = escapeHtml(before) + '<span class="temp-highlight">' + escapeHtml(word) + "</span>" + escapeHtml(after);
+            restoreOutput = () => {
+              outputText.innerHTML = originalHtml;
+            };
+          }
+        }
         window.setTimeout(() => {
           inputText.classList.remove("is-flashing");
           inputText.setSelectionRange(pos, pos);
-        }, 1400);
+          if (restoreOutput) restoreOutput();
+        }, 2000);
         break;
       }
       const inputView = document.getElementById("input-view");
       if (inputView) {
-        let target: HTMLElement | null = null;
+        let target = null;
         if (changeId) target = inputView.querySelector('mark.diff-old[data-change-id="' + changeId + '"]');
         if (!target) {
           const marks = Array.from(inputView.querySelectorAll("mark.diff-old"));
-          // fall back to the mark whose text matches the cell
-          target = (marks[0] as HTMLElement) ?? null;
+          target = marks[0] || null;
         }
-        console.log("TARGET FOUND", changeId, target); if (target) {
+        if (target) {
           target.scrollIntoView({ behavior: "smooth", block: "center" });
           target.classList.add("temp-highlight");
-          window.setTimeout(() => target.classList.remove("temp-highlight"), 1400);
-        } else {
-          inputView.scrollIntoView({ behavior: "smooth", block: "center" });
         }
+        const outputView = document.getElementById("output-text");
+        if (outputView && changeId) {
+          const outTarget = outputView.querySelector('mark.diff-new[data-change-id="' + changeId + '"]');
+          if (outTarget) outTarget.classList.add("temp-highlight");
+        }
+        window.setTimeout(() => {
+          if (target) target.classList.remove("temp-highlight");
+          const outputView2 = document.getElementById("output-text");
+          if (outputView2 && changeId) {
+            const outTarget2 = outputView2.querySelector('mark.diff-new[data-change-id="' + changeId + '"]');
+            if (outTarget2) outTarget2.classList.remove("temp-highlight");
+          }
+        }, 2000);
       }
       break;
     }
@@ -1031,7 +1065,7 @@ function handleChange(target: HTMLInputElement | HTMLSelectElement): void {
 }
 
 function bindEvents(): void {
-  root.addEventListener("click", (ev) => { console.log("CLICK EVENT", (ev.target as HTMLElement)?.tagName, (ev.target as HTMLElement)?.closest?.("[data-action]")?.dataset?.action);
+  root.addEventListener("click", (ev) => {
     const target = ev.target as HTMLElement | null;
     if (!target) return;
     const actionEl = target.closest<HTMLElement>("[data-action]");
