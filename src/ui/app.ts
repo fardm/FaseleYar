@@ -602,7 +602,7 @@ function renderAppHtml(): string {
       <main class="content">${renderCurrentTab()}</main>
       <footer class="footer">
         <span>${icon("shieldCheck", 14)} کاملاً آفلاین · بدون سرور · بدون ارسال متن</span>
-        <span>فاصله‌نگار نسخه ۱٫۰٫۰</span>
+        <a class="footer-link" href="https://github.com/fardm/fasehlenegar" target="_blank" rel="noopener noreferrer">${icon("github", 14)} گیت هاب</a>
       </footer>
     </div>
     ${renderSaveModal()}`;

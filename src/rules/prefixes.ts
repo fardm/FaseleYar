@@ -62,7 +62,7 @@ export function collectPrefixEdits(working: string, tokens: Token[]): Edit[] {
       if (!isVerbForm(next.text, forms)) continue;
 
       // Wine reading of «می» before verbs like خورد / نوشید / چشید
-      if (ambiguous.has(next.text)) {
+      if (ambiguous.has(next.text) && text === "می") {
         const prev = tokens[i - 1];
         const wineContext = prev !== undefined && !prev.protected && gapIsSpaces(working, prev, tok) && WINE_CONTEXT.has(prev.text);
         if (wineContext) continue; // low confidence → no change, no suggestion

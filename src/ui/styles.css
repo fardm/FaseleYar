@@ -334,6 +334,20 @@ code {
   gap: 6px;
 }
 
+.footer a,
+.footer-link {
+  color: var(--text);
+  text-decoration: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.footer a:hover,
+.footer-link:hover {
+  color: var(--primary-bg);
+}
+
 /* ------------------------------------------------------------------ buttons */
 
 .btn {
