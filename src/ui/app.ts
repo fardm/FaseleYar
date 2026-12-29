@@ -927,6 +927,14 @@ function handleAction(action: string, el: HTMLElement): void {
     case "accept-all":
       acceptAllSuggestions();
       break;
+    case "view-details":
+      state.reportSort = { column: "status", dir: "desc" };
+      render();
+      window.setTimeout(() => {
+        const target = document.querySelector(".table-wrap") ?? document.querySelector(".changes-table");
+        target?.scrollIntoView({ behavior: "smooth", block: "start" });
+      }, 50);
+      break;
     case "set-cat":
       state.filter.category = (dataset.cat as Category | "all") ?? "all";
       render();
