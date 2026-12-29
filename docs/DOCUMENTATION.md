@@ -88,7 +88,7 @@
 
 ## فرهنگ‌ها و داده‌ها
 
-- `src/dictionaries/verbs.json`: ۱۱۰ ستاک فعل؛ ۱۲۵۶ صورت صرفی در زمان اجرا ساخته می‌شود (۳۶ صورت مبهم).
+- `src/dictionaries/verbs.json`: ۱۱۱ ستاک فعل؛ ۱۲۶۷ صورت صرفی در زمان اجرا ساخته می‌شود (۳۶ صورت مبهم).
 - `src/dictionaries/compounds.json`: ۱۴۴ مدخل و ۱۵۲ کلید با نام‌های مستعار.
 - `src/dictionaries/suffix-exceptions.json`: استثناهای پسوند و فهرست صفت‌ها.
 - `src/dictionaries/default-preferences.json`: ۵ ترجیح پیش‌فرض.
