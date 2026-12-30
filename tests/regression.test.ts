@@ -75,19 +75,19 @@ describe("regression: protected content", () => {
 });
 
 describe("regression: normalization", () => {
-  it("unifies Arabic ي and ك", () => {
+  it("does not unify Arabic characters", () => {
     const res = fixText("كتاب من");
-    expect(res.text).toBe("کتاب من");
-    expect(res.stats.normalization).toBe(1);
-    expect(res.changes[0].category).toBe("normalization");
+    expect(res.text).toBe("كتاب من");
+    expect(res.stats.normalization).toBe(0);
+    expect(res.changes).toHaveLength(0);
   });
 
-  it("unifies characters inside corrected words without double reporting", () => {
-    const res = fixText("مي كند");
+  it("applies prefix without double reporting", () => {
+    const res = fixText("می کند");
     expect(res.text).toBe("می‌کند");
     expect(res.changes).toHaveLength(1);
     expect(res.changes[0].category).toBe("prefix");
-    expect(res.changes[0].original).toBe("مي كند");
+    expect(res.changes[0].original).toBe("می کند");
   });
 
   it("keeps Arabic characters when normalization is disabled", () => {
@@ -125,8 +125,8 @@ describe("regression: report and stats", () => {
     expect(res.stats.prefixes).toBe(2);
     expect(res.stats.suffixes).toBe(1);
     expect(res.stats.compounds).toBe(1);
-    expect(res.stats.normalization).toBe(1);
-    expect(res.stats.uniqueChanges).toBe(4);
+    expect(res.stats.normalization).toBe(0);
+    expect(res.stats.uniqueChanges).toBe(3);
     expect(res.changes.map((c) => c.position)).toEqual([...res.changes.map((c) => c.position)].sort((a, b) => a - b));
   });
 
@@ -168,7 +168,7 @@ describe("regression: long text and idempotency", () => {
     const opts = { exceptions: [{ id: "e1", type: "ignore" as const, phrase: "میانه", enabled: true }] };
     const first = fixText(text, opts);
     expect(first.text).toBe(
-      `او می نوشید. میانه خوب است. کتاب${ZWNJ}ها و گفت${ZWNJ}وگو. بزرگ${ZWNJ}ترین و سریع${ZWNJ}تر. به${ZWNJ}هرحال tests.`,
+      `او می نوشید. میانه خوب است. كتاب${ZWNJ}ها و گفت${ZWNJ}وگو. بزرگ${ZWNJ}ترین و سریع${ZWNJ}تر. به${ZWNJ}هرحال tests.`,
     );
     const second = fixText(first.text, { ...opts, accepted: [] });
     expect(second.text).toBe(first.text);

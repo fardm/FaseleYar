@@ -1,7 +1,7 @@
 import { CONF_HIGH, CONF_MEDIUM } from "../core/confidence";
 import { COLLOQUIAL_INDEX, VERB_INDEX } from "../core/dictionaries";
 import { gapIsSpaces } from "../core/matcher";
-import { unifyChars, ZWNJ } from "../core/normalizer";
+import { ZWNJ } from "../core/normalizer";
 import type { Token } from "../core/tokenizer";
 import type { Edit } from "../core/types";
 
@@ -10,9 +10,7 @@ const PREVERBS = ["در", "بر", "باز", "فرو", "وا", "فرا", "پس"];
 
 /** Words that, right before «می», make the wine reading of «می» likely. */
 const WINE_CONTEXT = new Set(
-  ["یک", "این", "آن", "جام", "لیوان", "باده", "شراب", "پیمانه", "ساقی", "کوزه", "خم", "پیاله", "جرعه", "نوش", "اندر", "قدح"].map(
-    (w) => unifyChars(w).text,
-  ),
+  ["یک", "این", "آن", "جام", "لیوان", "باده", "شراب", "پیمانه", "ساقی", "کوزه", "خم", "پیاله", "جرعه", "نوش", "اندر", "قدح"],
 );
 
 /**

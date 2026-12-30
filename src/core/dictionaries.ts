@@ -3,7 +3,7 @@ import colloquialJson from "../dictionaries/colloquial-verbs.json";
 import ezafeJson from "../dictionaries/ezafe.json";
 import compoundsJson from "../dictionaries/compounds.json";
 import suffixExceptionsJson from "../dictionaries/suffix-exceptions.json";
-import { stripKey, unifyChars } from "./normalizer";
+import { stripKey } from "./normalizer";
 
 interface VerbEntry {
   infinitive: string;
@@ -79,14 +79,14 @@ function buildColloquialIndex(): ColloquialIndex {
   const forms = new Set<string>();
   for (const verb of doc.verbs) {
     for (const f of verb.forms) {
-      const form = unifyChars(f).text;
+      const form = f;
       if (form) forms.add(form);
     }
   }
   return {
     forms,
-    ambiguous: new Set(doc.ambiguousForms.map((f) => unifyChars(f).text)),
-    nonVerbs: new Set(doc.nonVerbs.map((w) => unifyChars(w).text)),
+    ambiguous: new Set(doc.ambiguousForms),
+    nonVerbs: new Set(doc.nonVerbs),
   };
 }
 
@@ -100,15 +100,15 @@ interface EzafeDocument {
 }
 
 const ezafeDoc = ezafeJson as EzafeDocument;
-export const EZAFE_SILENT_HE = new Set<string>(ezafeDoc.silentHe.map((w) => unifyChars(w).text));
-export const EZAFE_PRONOUNCED_HE = new Set<string>(ezafeDoc.pronouncedHe.map((w) => unifyChars(w).text));
-export const EZAFE_INDEFINITE_HE = new Set<string>(ezafeDoc.indefiniteHe.map((w) => unifyChars(w).text));
-export const EZAFE_LETTER_CONTEXT = new Set<string>(ezafeDoc.letterContext.map((w) => unifyChars(w).text));
+export const EZAFE_SILENT_HE = new Set<string>(ezafeDoc.silentHe);
+export const EZAFE_PRONOUNCED_HE = new Set<string>(ezafeDoc.pronouncedHe);
+export const EZAFE_INDEFINITE_HE = new Set<string>(ezafeDoc.indefiniteHe);
+export const EZAFE_LETTER_CONTEXT = new Set<string>(ezafeDoc.letterContext);
 
 export function buildCompoundMap(): Map<string, string> {
   const map = new Map<string, string>();
   for (const entry of compoundsJson.entries as CompoundEntry[]) {
-    const form = unifyChars(entry.form).text;
+    const form = entry.form;
     map.set(stripKey(form), form);
     for (const alias of entry.aliases ?? []) {
       const key = stripKey(alias);

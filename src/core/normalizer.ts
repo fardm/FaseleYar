@@ -2,39 +2,12 @@ import type { Edit } from "./types";
 
 export const ZWNJ = "\u200C";
 
-/**
- * Arabic characters that have a Persian equivalent, plus their Persian form.
- * The mapping is 1:1 (one code unit → one code unit) so offsets stay valid.
- */
-const CHAR_MAP: Record<string, string> = {
-  "\u0643": "\u06A9", // ك → ک
-  "\u06AA": "\u06A9", // ڪ → ک
-  "\u064A": "\u06CC", // ي → ی
-  "\u0649": "\u06CC", // ى → ی
-  "\u06D2": "\u06CC", // ے → ی
-  "\u0629": "\u0647", // ة → ه
-};
-
 /** Persian/Arabic word character class (includes ZWNJ, excludes punctuation and digits). */
 export const WORD_CHARS = "\\u0621-\\u063A\\u0641-\\u064A\\u066E-\\u06D3";
 
-/** Unify Arabic ي/ك/... with Persian forms. Length-preserving (1:1). */
+/** No-op: Arabic-to-Persian character unification has been removed. */
 export function unifyChars(text: string): { text: string; changed: boolean[] } {
-  const changed: boolean[] = new Array(text.length).fill(false);
-  let out = "";
-  let touched = false;
-  for (let i = 0; i < text.length; i++) {
-    const ch = text[i];
-    const mapped = CHAR_MAP[ch];
-    if (mapped) {
-      out += mapped;
-      changed[i] = true;
-      touched = true;
-    } else {
-      out += ch;
-    }
-  }
-  return { text: touched ? out : text, changed };
+  return { text, changed: new Array(text.length).fill(false) };
 }
 
 /** Remove ZWNJ and whitespace from a phrase; used for dictionary keys. */
@@ -75,29 +48,14 @@ export function lineOf(text: string, index: number): { start: number; end: numbe
 export function collectNormalizationEdits(
   input: string,
   working: string,
-  charChanged: boolean[],
   protectedArr: Uint8Array,
   enabled: boolean,
 ): Edit[] {
   if (!enabled) return [];
   const edits: Edit[] = [];
   const base = { category: "normalization" as const, priority: 10 };
-
-  // 1. Character unification (one edit per character)
-  for (let i = 0; i < working.length; i++) {
-    if (charChanged[i] && !protectedArr[i]) {
-      edits.push({
-        ...base,
-        start: i,
-        end: i + 1,
-        replacement: working[i],
-        confidence: 0.99,
-        rule: "normalize-char",
-        priority: 30,
-      });
-    }
-  }
   void input;
+  void working;
 
   // 2. Runs of 2+ spaces between words on a line (not indentation, not line ends,
   //    and not on table rows that contain "|").

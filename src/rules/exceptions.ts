@@ -1,4 +1,4 @@
-import { unifyChars, ZWNJ } from "../core/normalizer";
+import { ZWNJ } from "../core/normalizer";
 import type { Category, Edit, ExceptionRule } from "../core/types";
 
 function escapeRegex(s: string): string {
@@ -10,7 +10,7 @@ function escapeRegex(s: string): string {
  * any run of spaces in the phrase matches any run of spaces/tabs.
  */
 export function phraseRegex(phrase: string): RegExp {
-  const unified = unifyChars(phrase.trim()).text;
+  const unified = phrase.trim();
   const parts = unified.split(/[ \t]+/).map(escapeRegex);
   return new RegExp(parts.join("[ \\t]+"), "g");
 }

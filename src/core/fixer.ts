@@ -5,7 +5,7 @@ import { collectEzafeEdits, collectIndefiniteEdits } from "../rules/ezafe";
 import { collectPrefixEdits } from "../rules/prefixes";
 import { collectSuffixEdits } from "../rules/suffixes";
 import { levelOf } from "./confidence";
-import { collectNormalizationEdits, unifyChars } from "./normalizer";
+import { collectNormalizationEdits } from "./normalizer";
 import { computeProtected } from "./protected";
 import { buildStats } from "./reporter";
 import { tokenize } from "./tokenizer";
@@ -34,8 +34,7 @@ function resolveCategories(partial?: Partial<CategoryToggles>): CategoryToggles 
  */
 export function fixText(input: string, options: EngineOptions = {}): FixResult {
   const cats = resolveCategories(options.categories);
-  const working = unifyChars(input);
-  const workingText = working.text;
+  const workingText = input;
 
   const markdown = options.markdown === true;
   const baseProtection = computeProtected(workingText, markdown);
@@ -66,7 +65,7 @@ export function fixText(input: string, options: EngineOptions = {}): FixResult {
   }
 
   // 7. normalization (character unification, redundant spaces, punctuation)
-  edits.push(...collectNormalizationEdits(input, workingText, working.changed, protectedArr, cats.normalization));
+  edits.push(...collectNormalizationEdits(input, workingText, protectedArr, cats.normalization));
 
   // Drop edits that would not change the user's text
   const candidates = edits.filter((e) => {

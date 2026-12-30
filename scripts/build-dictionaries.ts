@@ -39,15 +39,8 @@ const PERSIAN_WORD = /^[\u0621-\u063A\u0641-\u064A\u066E-\u06D3\u200C]+$/;
 const errors: string[] = [];
 const fail = (msg: string) => errors.push(msg);
 
-function unify(s: string): string {
-  return s
-    .replace(/\u0643|\u06AA/g, "\u06A9")
-    .replace(/\u064A|\u0649|\u06D2/g, "\u06CC")
-    .replace(/\u0629/g, "\u0647");
-}
-
 function stripKey(s: string): string {
-  return unify(s).replace(/[\u200C\s]+/g, "");
+  return s.replace(/[\u200C\s]+/g, "");
 }
 
 function readJson<T>(file: string): T {
@@ -132,7 +125,7 @@ const colloquialClean: typeof colloquialDoc = {
 const seenColloquial = new Set<string>();
 const nonVerbs = new Set<string>();
 for (const w of colloquialDoc.nonVerbs) {
-  const word = unify(String(w)).trim();
+  const word = String(w).trim();
   if (!word) { fail("colloquial: nonVerb خالی"); continue; }
   if (!PERSIAN_WORD.test(word)) { fail(`colloquial: nonVerb نامعتبر «${word}»`); continue; }
   if (nonVerbs.has(word)) { fail(`colloquial: nonVerb تکراری «${word}»`); continue; }
@@ -140,7 +133,7 @@ for (const w of colloquialDoc.nonVerbs) {
   colloquialClean.nonVerbs.push(word);
 }
 for (const f of colloquialDoc.ambiguousForms) {
-  const form = unify(String(f)).trim();
+  const form = String(f).trim();
   if (!form) { fail("colloquial: ambiguousForm خالی"); continue; }
   if (!PERSIAN_WORD.test(form)) { fail(`colloquial: ambiguousForm نامعتبر «${form}»`); continue; }
   colloquialClean.ambiguousForms.push(form);
@@ -148,13 +141,13 @@ for (const f of colloquialDoc.ambiguousForms) {
 const seenInfinitivesCol = new Set<string>();
 let colloquialFormCount = 0;
 for (const v of colloquialDoc.verbs) {
-  const infinitive = unify(String(v.infinitive)).trim();
+  const infinitive = String(v.infinitive).trim();
   if (!infinitive || !PERSIAN_WORD.test(infinitive)) { fail(`colloquial: مصدر نامعتبر «${v.infinitive}»`); continue; }
   if (seenInfinitivesCol.has(infinitive)) { fail(`colloquial: مصدر تکراری «${infinitive}»`); continue; }
   seenInfinitivesCol.add(infinitive);
   const forms: string[] = [];
   for (const raw of v.forms) {
-    const form = unify(String(raw)).trim();
+    const form = String(raw).trim();
     if (!form) continue;
     if (!PERSIAN_WORD.test(form)) { fail(`colloquial: صورت نامعتبر «${form}» برای ${infinitive}`); continue; }
     if (seenColloquial.has(form)) { fail(`colloquial: صورت تکراری «${form}» برای ${infinitive}`); continue; }
@@ -179,7 +172,7 @@ const compounds: CompoundEntry[] = [];
 const seenCompoundForms = new Set<string>();
 
 for (const entry of compoundsDoc.entries) {
-  const form = unify(entry.form).trim();
+  const form = entry.form.trim();
   if (!form) {
     fail("compound: مدخل خالی");
     continue;
@@ -217,7 +210,7 @@ for (const entry of compoundsDoc.entries) {
 
   const clean: CompoundEntry = { form };
   if (entry.aliases && entry.aliases.length > 0) {
-    clean.aliases = Array.from(new Set(entry.aliases.map((a) => unify(a).trim()))).sort((a, b) => a.localeCompare(b, "fa"));
+    clean.aliases = Array.from(new Set(entry.aliases.map((a) => String(a).trim()))).sort((a, b) => a.localeCompare(b, "fa"));
   }
   compounds.push(clean);
 }
@@ -240,7 +233,7 @@ const suffixDoc = readJson<{
 function cleanList(name: string, list: string[]): string[] {
   const out = new Set<string>();
   for (const raw of list) {
-    const w = unify(String(raw)).trim();
+    const w = String(raw).trim();
     if (!w) continue;
     if (!PERSIAN_WORD.test(w)) {
       fail(`suffix.${name}: واژه نامعتبر «${w}»`);
