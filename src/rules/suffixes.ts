@@ -105,29 +105,19 @@ export function collectSuffixEdits(working: string, tokens: Token[]): Edit[] {
         continue;
       }
 
-      // A two-word compound base (e.g. «کم جمعیت ترین»، «کم رنگ تر»).
-      const beforeBase = tokens[i - 2];
-      if (
-        beforeBase &&
-        !beforeBase.protected &&
-        !beforeBase.text.includes(ZWNJ) &&
-        beforeBase.text.length >= 2 &&
-        isPersianWord(beforeBase.text) &&
-        gapIsSpaces(working, beforeBase, prev)
-      ) {
-        const compForm = COMPOUND_MAP.get(stripKey(beforeBase.text + base));
-        if (compForm && ADJECTIVES.has(stripKey(compForm))) {
-          edits.push({
-            start: beforeBase.start,
-            end: tok.end,
-            replacement: compForm + suffixSeparator(compForm) + text,
-            category: "suffix",
-            confidence: CONF_HIGH,
-            rule: "suffix-spaced",
-            priority: 65,
-          });
-          continue;
-        }
+      // A multi-word compound base (e.g. «کم جمعیت ترین»، «کم رنگ تر»، «پر سر و صدا تر»).
+      const compMatch = findCompoundBase(working, tokens, i, base, 4, true);
+      if (compMatch) {
+        edits.push({
+          start: compMatch.start,
+          end: tok.end,
+          replacement: compMatch.form + suffixSeparator(compMatch.form) + text,
+          category: "suffix",
+          confidence: CONF_HIGH,
+          rule: "suffix-spaced",
+          priority: 65,
+        });
+        continue;
       }
 
       const joinedWhole = stripKey(base + text);
@@ -252,6 +242,22 @@ export function collectSuffixEdits(working: string, tokens: Token[]): Edit[] {
         const base = text.slice(0, -suf.length);
         if (base.length < 2 || !isPersianWord(base)) break;
         if (STOP_BASE.has(stripKey(base))) break;
+        // Attached suffix on a spaced compound base (e.g. «کم نورتر»)
+        const compMatch = baseEndsNonConnecting(base)
+          ? findCompoundBase(working, tokens, i, base, 4, false)
+          : null;
+        if (compMatch) {
+          edits.push({
+            start: compMatch.start,
+            end: tok.end,
+            replacement: compMatch.form + suffixSeparator(compMatch.form) + suf,
+            category: "suffix",
+            confidence: CONF_HIGH,
+            rule: "suffix-attached",
+            priority: 65,
+          });
+          break;
+        }
         if (baseEndsNonConnecting(base)) {
           // already joined correctly; do not add ZWNJ
           break;
@@ -310,4 +316,48 @@ export function collectSuffixEdits(working: string, tokens: Token[]): Edit[] {
   }
 
   return edits;
+}
+
+/**
+ * Looks back up to `maxTokens` tokens before the suffix token and finds a
+ * spaced compound (in COMPOUND_MAP) that is also a known adjective.
+ * For spaced suffixes the last token before the suffix is part of the compound;
+ * for attached suffixes that base is passed in as `base`.
+ */
+function findCompoundBase(
+  working: string,
+  tokens: Token[],
+  suffixIndex: number,
+  base: string,
+  maxTokens: number,
+  spacedSuffix: boolean,
+): { start: number; form: string } | null {
+  // Spaced suffix: tokens [startIdx .. suffixIndex-1] make the compound (last is base).
+  // Attached suffix: tokens [startIdx .. suffixIndex-1] followed by base.
+  const limit = Math.min(maxTokens, spacedSuffix ? suffixIndex : suffixIndex + 1);
+  for (let n = limit; n >= 2; n--) {
+    const startIdx = spacedSuffix ? suffixIndex - n : suffixIndex - (n - 1);
+    if (startIdx < 0) continue;
+    const count = spacedSuffix ? n : n - 1;
+    const previous = tokens.slice(startIdx, startIdx + count);
+    let ok = true;
+    for (let k = 0; k < previous.length; k++) {
+      const t = previous[k];
+      if (!t || t.protected || t.text.includes(ZWNJ) || t.text.length < 1 || !isPersianWord(t.text)) {
+        ok = false;
+        break;
+      }
+      if (k > 0 && !gapIsSpaces(working, previous[k - 1], t)) {
+        ok = false;
+        break;
+      }
+    }
+    if (!ok) continue;
+    const parts = spacedSuffix ? previous.map((t) => t.text) : [...previous.map((t) => t.text), base];
+    const form = COMPOUND_MAP.get(parts.map(stripKey).join(""));
+    if (form && ADJECTIVES.has(stripKey(form))) {
+      return { start: previous[0].start, form };
+    }
+  }
+  return null;
 }

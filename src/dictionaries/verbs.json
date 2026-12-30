@@ -156,6 +156,11 @@
       "present": "پذیر"
     },
     {
+      "infinitive": "پراکندن",
+      "past": "پراکند",
+      "present": "پراکن"
+    },
+    {
       "infinitive": "پراندن",
       "past": "پراند",
       "present": "پران"
@@ -191,6 +196,11 @@
       "present": "پوش"
     },
     {
+      "infinitive": "پیچاندن",
+      "past": "پیچاند",
+      "present": "پیچان"
+    },
+    {
       "infinitive": "پیچیدن",
       "past": "پیچید",
       "present": "پیچ"
@@ -214,6 +224,11 @@
       "infinitive": "تافتن",
       "past": "تافت",
       "present": "تاب"
+    },
+    {
+      "infinitive": "تپیدن",
+      "past": "تپید",
+      "present": "تپ"
     },
     {
       "infinitive": "تراشیدن",
@@ -276,9 +291,19 @@
       "present": "چش"
     },
     {
+      "infinitive": "چکیدن",
+      "past": "چکید",
+      "present": "چک"
+    },
+    {
       "infinitive": "خراشیدن",
       "past": "خراشید",
       "present": "خراش"
+    },
+    {
+      "infinitive": "خروشیدن",
+      "past": "خروشید",
+      "present": "خروش"
     },
     {
       "infinitive": "خریدن",
@@ -286,9 +311,19 @@
       "present": "خر"
     },
     {
+      "infinitive": "خزیدن",
+      "past": "خزید",
+      "present": "خز"
+    },
+    {
       "infinitive": "خشکاندن",
       "past": "خشکاند",
       "present": "خشکان"
+    },
+    {
+      "infinitive": "خشکیدن",
+      "past": "خشکید",
+      "present": "خشک"
     },
     {
       "infinitive": "خندیدن",
@@ -401,6 +436,11 @@
       "present": "رقص"
     },
     {
+      "infinitive": "رویاندن",
+      "past": "رویاند",
+      "present": "رویان"
+    },
+    {
       "infinitive": "ریختن",
       "past": "ریخت",
       "present": "ریز"
@@ -471,6 +511,11 @@
       "present": "شکن"
     },
     {
+      "infinitive": "شکوفیدن",
+      "past": "شکوفید",
+      "present": "شکوف"
+    },
+    {
       "infinitive": "شمردن",
       "past": "شمرد",
       "present": "شمار"
@@ -513,7 +558,7 @@
     {
       "infinitive": "فشردن",
       "past": "فشرد",
-      "present": "فشر"
+      "present": "فشار"
     },
     {
       "infinitive": "فهمیدن",
@@ -571,6 +616,11 @@
       "present": "گیر"
     },
     {
+      "infinitive": "گریاندن",
+      "past": "گریاند",
+      "present": "گریان"
+    },
+    {
       "infinitive": "گریختن",
       "past": "گریخت",
       "present": "گریز"
@@ -612,6 +662,11 @@
       "infinitive": "لرزیدن",
       "past": "لرزید",
       "present": "لرز"
+    },
+    {
+      "infinitive": "لغزاندن",
+      "past": "لغزاند",
+      "present": "لغزان"
     },
     {
       "infinitive": "لغزیدن",
