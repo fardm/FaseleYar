@@ -1,5 +1,5 @@
 import { CONF_HIGH, CONF_MEDIUM } from "../core/confidence";
-import { VERB_INDEX } from "../core/dictionaries";
+import { COLLOQUIAL_INDEX, VERB_INDEX } from "../core/dictionaries";
 import { gapIsSpaces } from "../core/matcher";
 import { unifyChars, ZWNJ } from "../core/normalizer";
 import type { Token } from "../core/tokenizer";
@@ -15,22 +15,30 @@ const WINE_CONTEXT = new Set(
 /**
  * Prefix rule for «می» / «نمی».
  *
- * Attached (میکند، نمیرود، میخواهم): a change is made only when the remainder is a
- * conjugated verb form from the verb lexicon. This protects words like «میانه»،
- * «میدان»، «میراث» and «میمون».
+ * Attached (میکند، نمیرود، میخواهم، میرم، میتونم): a change is made only when the
+ * remainder is a conjugated verb form from the formal or colloquial verb lexicon.
+ * Colloquial forms keep the user's own spelling; only a ZWNJ is added. Words in the
+ * non-verb list (میانه، میدان، میراث، میری، ...) are never touched, and ambiguous
+ * colloquial forms only produce a suggestion.
  *
- * Spaced (می کند، نمی رود): the next token must be a conjugated verb form. When that
+ * Spaced (می کند، نمی رود، می رم): the next token must be a conjugated verb form. When that
  * medium-confidence suggestion, and in a clear wine context it is not proposed at all.
  */
 export function collectPrefixEdits(working: string, tokens: Token[]): Edit[] {
   const edits: Edit[] = [];
   const { forms, ambiguous } = VERB_INDEX;
+  const {
+    forms: colloquialForms,
+    ambiguous: colloquialAmbiguous,
+    nonVerbs: colloquialNonVerbs,
+  } = COLLOQUIAL_INDEX;
 
   for (let i = 0; i < tokens.length; i++) {
     const tok = tokens[i];
     if (tok.protected) continue;
     const text = tok.text;
     if (text.includes(ZWNJ)) continue;
+    if (colloquialNonVerbs.has(text)) continue;
 
     // 1. Attached form
     let prefix: string | null = null;
@@ -38,14 +46,17 @@ export function collectPrefixEdits(working: string, tokens: Token[]): Edit[] {
     else if (text.startsWith("می")) prefix = "می";
     if (prefix && text.length > prefix.length + 1) {
       const rest = text.slice(prefix.length);
-      if (isVerbForm(rest, forms)) {
+      const formal = isVerbForm(rest, forms);
+      const colloquial = !formal && colloquialForms.has(rest);
+      if (formal || colloquial) {
+        const isAmbiguous = formal ? false : colloquialAmbiguous.has(rest);
         edits.push({
           start: tok.start,
           end: tok.end,
           replacement: prefix + ZWNJ + rest,
           category: "prefix",
-          confidence: CONF_HIGH,
-          rule: "prefix-attached",
+          confidence: isAmbiguous ? CONF_MEDIUM : CONF_HIGH,
+          rule: formal ? "prefix-attached" : isAmbiguous ? "prefix-colloquial-suggestion" : "prefix-colloquial-attached",
           priority: 50,
         });
         continue;
@@ -58,7 +69,29 @@ export function collectPrefixEdits(working: string, tokens: Token[]): Edit[] {
       if (!next || next.protected) continue;
       if (!gapIsSpaces(working, tok, next)) continue;
       if (next.text.includes(ZWNJ)) continue;
-      if (!isVerbForm(next.text, forms)) continue;
+      if (colloquialNonVerbs.has(next.text)) continue;
+      const formal = isVerbForm(next.text, forms);
+      const colloquial = !formal && colloquialForms.has(next.text);
+      if (!formal && !colloquial) continue;
+
+      // Colloquial ambiguous forms (e.g. «مونم») are only proposed, never auto-applied
+      if (colloquial && colloquialAmbiguous.has(next.text)) {
+        if (text === "می") {
+          const prev = tokens[i - 1];
+          const wineContext = prev !== undefined && !prev.protected && gapIsSpaces(working, prev, tok) && WINE_CONTEXT.has(prev.text);
+          if (wineContext) continue;
+        }
+        edits.push({
+          start: tok.start,
+          end: next.end,
+          replacement: text + ZWNJ + next.text,
+          category: "prefix",
+          confidence: CONF_MEDIUM,
+          rule: "prefix-colloquial-spaced-suggestion",
+          priority: 50,
+        });
+        continue;
+      }
 
       // Wine reading of «می» before verbs like خورد / نوشید / چشید
       if (ambiguous.has(next.text) && text === "می") {
@@ -83,7 +116,7 @@ export function collectPrefixEdits(working: string, tokens: Token[]): Edit[] {
         replacement: text + ZWNJ + next.text,
         category: "prefix",
         confidence: CONF_HIGH,
-        rule: "prefix-spaced",
+        rule: formal ? "prefix-spaced" : "prefix-colloquial-spaced",
         priority: 50,
       });
     }

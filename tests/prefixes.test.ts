@@ -95,3 +95,53 @@ describe("prefix rule: می / نمی", () => {
     expect(fix("میکند", { categories: { prefix: false } }).text).toBe("میکند");
   });
 });
+
+describe("prefix rule: colloquial forms", () => {
+  it.each([
+    ["میتونم", "می‌تونم"],
+    ["می تونم", "می‌تونم"],
+    ["نمیتونم", "نمی‌تونم"],
+    ["میرم", "می‌رم"],
+    ["می رم", "می‌رم"],
+    ["نمی رم", "نمی‌رم"],
+    ["میگم", "می‌گم"],
+    ["میشه", "می‌شه"],
+    ["میخوام", "می‌خوام"],
+    ["می خوام", "می‌خوام"],
+    ["میام", "می‌ام"],
+    ["میذارم", "می‌ذارم"],
+    ["میدونم", "می‌دونم"],
+    ["میدم", "می‌دم"],
+    ["میاره", "می‌اره"],
+    ["میره", "می‌ره"],
+    ["میکنه", "می‌کنه"],
+    ["می کنه", "می‌کنه"],
+    ["نمی کنه", "نمی‌کنه"],
+    ["میکنن", "می‌کنن"],
+  ])("%s → %s (keeps user spelling)", (input, expected) => {
+    const res = fix(input);
+    expect(res.text).toBe(expected);
+    expect(res.stats.prefixes).toBe(1);
+    expect(res.changes[0].category).toBe("prefix");
+  });
+
+  it("leaves non-verb words that look like colloquial forms untouched", () => {
+    for (const word of ["میان", "میدان", "میانه", "میراث", "میمون", "میزان", "میلیون", "مینا", "میوه", "میهن", "میری", "میران"]) {
+      const res = fix(word);
+      expect(res.text).toBe(word);
+      expect(res.changes).toHaveLength(0);
+      expect(res.suggestions).toHaveLength(0);
+    }
+  });
+
+  it("only suggests ambiguous colloquial forms like میمونم", () => {
+    const first = fix("میمونم");
+    expect(first.text).toBe("میمونم");
+    expect(first.changes).toHaveLength(0);
+    expect(first.suggestions).toHaveLength(1);
+    expect(first.suggestions[0].corrected).toBe("می‌مونم");
+    expect(first.suggestions[0].level).toBe("medium");
+    const second = fix("میمونم", { accepted: [first.suggestions[0].id] });
+    expect(second.text).toBe("می‌مونم");
+  });
+});

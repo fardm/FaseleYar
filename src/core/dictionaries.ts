@@ -1,4 +1,5 @@
 import verbsJson from "../dictionaries/verbs.json";
+import colloquialJson from "../dictionaries/colloquial-verbs.json";
 import compoundsJson from "../dictionaries/compounds.json";
 import suffixExceptionsJson from "../dictionaries/suffix-exceptions.json";
 import { stripKey, unifyChars } from "./normalizer";
@@ -56,6 +57,39 @@ function buildVerbIndex(): VerbFormIndex {
 }
 
 export const VERB_INDEX: VerbFormIndex = buildVerbIndex();
+
+interface ColloquialDocument {
+  nonVerbs: string[];
+  ambiguousForms: string[];
+  verbs: Array<{ infinitive: string; forms: string[] }>;
+}
+
+export interface ColloquialIndex {
+  /** Colloquial forms that can follow می / نمی */
+  forms: Set<string>;
+  /** Forms that are also used as non-verbs or names; propose them only */
+  ambiguous: Set<string>;
+  /** Whole tokens that start with می / نمی but are never verbs */
+  nonVerbs: Set<string>;
+}
+
+function buildColloquialIndex(): ColloquialIndex {
+  const doc = colloquialJson as ColloquialDocument;
+  const forms = new Set<string>();
+  for (const verb of doc.verbs) {
+    for (const f of verb.forms) {
+      const form = unifyChars(f).text;
+      if (form) forms.add(form);
+    }
+  }
+  return {
+    forms,
+    ambiguous: new Set(doc.ambiguousForms.map((f) => unifyChars(f).text)),
+    nonVerbs: new Set(doc.nonVerbs.map((w) => unifyChars(w).text)),
+  };
+}
+
+export const COLLOQUIAL_INDEX: ColloquialIndex = buildColloquialIndex();
 
 export function buildCompoundMap(): Map<string, string> {
   const map = new Map<string, string>();

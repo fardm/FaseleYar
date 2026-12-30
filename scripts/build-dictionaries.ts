@@ -112,6 +112,64 @@ verbs.sort((a, b) => a.infinitive.localeCompare(b.infinitive, "fa"));
 writeJson("verbs.json", { version: verbsDoc.version ?? 1, description: verbsDoc.description, verbs });
 
 // ---------------------------------------------------------------------------
+// 1b. Colloquial verb forms
+// ---------------------------------------------------------------------------
+
+const colloquialDoc = readJson<{
+  version: number;
+  description?: string;
+  nonVerbs: string[];
+  ambiguousForms: string[];
+  verbs: Array<{ infinitive: string; forms: string[] }>;
+}>("colloquial-verbs.json");
+const colloquialClean: typeof colloquialDoc = {
+  version: colloquialDoc.version ?? 1,
+  description: colloquialDoc.description,
+  nonVerbs: [],
+  ambiguousForms: [],
+  verbs: [],
+};
+const seenColloquial = new Set<string>();
+const nonVerbs = new Set<string>();
+for (const w of colloquialDoc.nonVerbs) {
+  const word = unify(String(w)).trim();
+  if (!word) { fail("colloquial: nonVerb خالی"); continue; }
+  if (!PERSIAN_WORD.test(word)) { fail(`colloquial: nonVerb نامعتبر «${word}»`); continue; }
+  if (nonVerbs.has(word)) { fail(`colloquial: nonVerb تکراری «${word}»`); continue; }
+  nonVerbs.add(word);
+  colloquialClean.nonVerbs.push(word);
+}
+for (const f of colloquialDoc.ambiguousForms) {
+  const form = unify(String(f)).trim();
+  if (!form) { fail("colloquial: ambiguousForm خالی"); continue; }
+  if (!PERSIAN_WORD.test(form)) { fail(`colloquial: ambiguousForm نامعتبر «${form}»`); continue; }
+  colloquialClean.ambiguousForms.push(form);
+}
+const seenInfinitivesCol = new Set<string>();
+let colloquialFormCount = 0;
+for (const v of colloquialDoc.verbs) {
+  const infinitive = unify(String(v.infinitive)).trim();
+  if (!infinitive || !PERSIAN_WORD.test(infinitive)) { fail(`colloquial: مصدر نامعتبر «${v.infinitive}»`); continue; }
+  if (seenInfinitivesCol.has(infinitive)) { fail(`colloquial: مصدر تکراری «${infinitive}»`); continue; }
+  seenInfinitivesCol.add(infinitive);
+  const forms: string[] = [];
+  for (const raw of v.forms) {
+    const form = unify(String(raw)).trim();
+    if (!form) continue;
+    if (!PERSIAN_WORD.test(form)) { fail(`colloquial: صورت نامعتبر «${form}» برای ${infinitive}`); continue; }
+    if (seenColloquial.has(form)) { fail(`colloquial: صورت تکراری «${form}» برای ${infinitive}`); continue; }
+    seenColloquial.add(form);
+    forms.push(form);
+    colloquialFormCount++;
+  }
+  colloquialClean.verbs.push({ infinitive, forms });
+}
+colloquialClean.nonVerbs.sort((a, b) => a.localeCompare(b, "fa"));
+colloquialClean.ambiguousForms = Array.from(new Set(colloquialClean.ambiguousForms)).sort((a, b) => a.localeCompare(b, "fa"));
+colloquialClean.verbs.sort((a, b) => a.infinitive.localeCompare(b.infinitive, "fa"));
+writeJson("colloquial-verbs.json", colloquialClean);
+
+// ---------------------------------------------------------------------------
 // 2. Compounds
 // ---------------------------------------------------------------------------
 
@@ -208,6 +266,7 @@ writeJson("suffix-exceptions.json", suffixClean);
 
 console.log("فرهنگ‌های فاصله‌یار ساخته و بررسی شدند:");
 console.log(`  افعال: ${verbs.length} مصدر → ${seenForms.size} صورت صرفی یکتا (${ambiguousCount} صورت مبهم)`);
+console.log(`  محاوره‌ای: ${colloquialClean.verbs.length} مصدر → ${colloquialFormCount} صورت (${nonVerbs.size} کلمه غیرفعل)`);
 console.log(`  ترکیبات: ${compounds.length} مدخل → ${keyOwner.size} کلید`);
 console.log(
   `  استثناهای پسوند: ${suffixClean.noPluralSuffix.length} بدون جمع، ${suffixClean.noComparativeSuffix.length} بدون مقایسه‌ای، ${suffixClean.adjectives.length} صفت`,
