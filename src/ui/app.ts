@@ -368,6 +368,9 @@ function onMainInput(value: string): void {
     state.compare = false;
   }
   updateCounters(value);
+  // Typing clears the highlight marks, so the backdrop shows the plain text again.
+  const backdrop = document.getElementById("input-backdrop");
+  if (backdrop) backdrop.innerHTML = escapeHtml(value) + (value.endsWith("\n") ? "\n" : "");
   // keep previous output, but mark it as stale
   const badge = root.querySelector<HTMLElement>("#output-stale");
   if (badge) badge.hidden = !(state.result && state.input !== state.resultInput);
@@ -646,6 +649,20 @@ function render(): void {
       }
     }
   }
+  // Syncs the input backdrop with the textarea so highlights line up while scrolling.
+  const inputTextEl = document.getElementById("input-text") as HTMLTextAreaElement | null;
+  const inputBackdrop = document.getElementById("input-backdrop");
+  if (inputTextEl && inputBackdrop) {
+    const syncBackdrop = () => {
+      inputBackdrop.scrollTop = inputTextEl.scrollTop;
+      inputBackdrop.scrollLeft = inputTextEl.scrollLeft;
+      const scrollbar = inputTextEl.offsetWidth - inputTextEl.clientWidth;
+      inputBackdrop.style.insetInlineEnd = `${Math.max(0, scrollbar)}px`;
+    };
+    syncBackdrop();
+    inputTextEl.addEventListener("scroll", syncBackdrop, { passive: true });
+  }
+
   // Keeps the input and output boxes at the same scroll position (normal and compare mode).
   const inputView = document.getElementById("input-view") ?? document.getElementById("input-text");
   const outputView = document.getElementById("output-text");

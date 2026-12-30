@@ -47,17 +47,22 @@ export function renderWorkspace(state: AppState): string {
   const compareHtml = res && state.compare ? buildCompareHtml(state.input, res.changes) : null;
 
   // The input is always a plain textarea, so editing keeps newlines and spaces intact.
-  const inputBody = `<textarea
-            id="input-text"
-            data-input="main"
-            class="editor-area"
-            dir="rtl"
-            lang="fa"
-            spellcheck="false"
-            autocomplete="off"
-            placeholder="متن فارسی خود را اینجا بنویسید یا بچسبانید…"
-            aria-label="متن ورودی"
-          >${escapeHtml(state.input)}</textarea>`;
+  // A backdrop layer behind it shows the colored changes while the textarea text stays transparent.
+  const backdropHtml = (compareHtml ? compareHtml.oldHtml : escapeHtml(state.input)) + (state.input.endsWith("\n") ? "\n" : "");
+  const inputBody = `<div class="editor-wrap">
+            <pre class="editor-backdrop" id="input-backdrop" aria-hidden="true">${backdropHtml}</pre>
+            <textarea
+              id="input-text"
+              data-input="main"
+              class="editor-area"
+              dir="rtl"
+              lang="fa"
+              spellcheck="false"
+              autocomplete="off"
+              placeholder="متن فارسی خود را اینجا بنویسید یا بچسبانید…"
+              aria-label="متن ورودی"
+            >${escapeHtml(state.input)}</textarea>
+          </div>`;
 
   const outputBody = res
     ? `<pre class="output-area" id="output-text" tabindex="0" aria-label="متن اصلاح‌شده">${
