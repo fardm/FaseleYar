@@ -1,5 +1,6 @@
 import verbsJson from "../dictionaries/verbs.json";
 import colloquialJson from "../dictionaries/colloquial-verbs.json";
+import ezafeJson from "../dictionaries/ezafe.json";
 import compoundsJson from "../dictionaries/compounds.json";
 import suffixExceptionsJson from "../dictionaries/suffix-exceptions.json";
 import { stripKey, unifyChars } from "./normalizer";
@@ -90,6 +91,17 @@ function buildColloquialIndex(): ColloquialIndex {
 }
 
 export const COLLOQUIAL_INDEX: ColloquialIndex = buildColloquialIndex();
+
+interface EzafeDocument {
+  silentHe: string[];
+  pronouncedHe: string[];
+  letterContext: string[];
+}
+
+const ezafeDoc = ezafeJson as EzafeDocument;
+export const EZAFE_SILENT_HE = new Set<string>(ezafeDoc.silentHe.map((w) => unifyChars(w).text));
+export const EZAFE_PRONOUNCED_HE = new Set<string>(ezafeDoc.pronouncedHe.map((w) => unifyChars(w).text));
+export const EZAFE_LETTER_CONTEXT = new Set<string>(ezafeDoc.letterContext.map((w) => unifyChars(w).text));
 
 export function buildCompoundMap(): Map<string, string> {
   const map = new Map<string, string>();

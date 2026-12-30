@@ -1,5 +1,6 @@
 import { applyExceptions } from "../rules/exceptions";
 import { collectCompoundEdits } from "../rules/compounds";
+import { collectEzafeEdits } from "../rules/ezafe";
 import { collectPrefixEdits } from "../rules/prefixes";
 import { collectSuffixEdits } from "../rules/suffixes";
 import { levelOf } from "./confidence";
@@ -58,6 +59,7 @@ export function fixText(input: string, options: EngineOptions = {}): FixResult {
   // 6. suffixes
   if (cats.suffix) {
     edits.push(...collectSuffixEdits(workingText, tokens));
+    edits.push(...collectEzafeEdits(workingText, tokens));
   }
 
   // 7. normalization (character unification, redundant spaces, punctuation)
