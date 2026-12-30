@@ -3,9 +3,79 @@
   "description": "ستاک‌های گذشته و حال افعال فارسی پرکاربرد. صورت‌های صرف‌شده در زمان اجرا از روی ستاک‌ها ساخته می‌شوند.",
   "verbs": [
     {
+      "infinitive": "آجیدن",
+      "past": "آجید",
+      "present": "آجین"
+    },
+    {
+      "infinitive": "آچاردن",
+      "past": "آچارد",
+      "present": "آچار"
+    },
+    {
+      "infinitive": "آختن",
+      "past": "آخت",
+      "present": "آهاز"
+    },
+    {
+      "infinitive": "آراستن",
+      "past": "آراست",
+      "present": "آرای"
+    },
+    {
+      "infinitive": "آردن",
+      "past": "آرد",
+      "present": "آر"
+    },
+    {
+      "infinitive": "آرستن",
+      "past": "آرست",
+      "present": "آر"
+    },
+    {
+      "infinitive": "آزدن",
+      "past": "آزد",
+      "present": "آز"
+    },
+    {
+      "infinitive": "آزردن",
+      "past": "آزرد",
+      "present": "آزار"
+    },
+    {
       "infinitive": "آزمودن",
       "past": "آزمود",
       "present": "آزمای"
+    },
+    {
+      "infinitive": "آژدن",
+      "past": "آژد",
+      "present": "آژن"
+    },
+    {
+      "infinitive": "آژندن",
+      "past": "آژند",
+      "present": "آژن"
+    },
+    {
+      "infinitive": "آژندیدن",
+      "past": "آژندید",
+      "present": "آژن"
+    },
+    {
+      "infinitive": "آژیریدن",
+      "past": "آژیرید",
+      "present": "آژیر"
+    },
+    {
+      "infinitive": "آسغدن",
+      "past": "آسغد",
+      "present": "آسغ"
+    },
+    {
+      "infinitive": "آسغدنن",
+      "past": "آسغدن",
+      "present": "آسغ"
     },
     {
       "infinitive": "آسودن",
@@ -23,9 +93,129 @@
       "present": "آشوب"
     },
     {
+      "infinitive": "آغازیدن",
+      "past": "آغازید",
+      "present": "آغاز"
+    },
+    {
+      "infinitive": "آغالیدن",
+      "past": "آغالید",
+      "present": "آغال"
+    },
+    {
+      "infinitive": "آغستن",
+      "past": "آغست",
+      "present": "آغن"
+    },
+    {
+      "infinitive": "آغشتن",
+      "past": "آغشت",
+      "present": "آغار"
+    },
+    {
+      "infinitive": "آغوشتن",
+      "past": "آغوشت",
+      "present": "آغوش"
+    },
+    {
+      "infinitive": "آغوشیدن",
+      "past": "آغوشید",
+      "present": "آغوش"
+    },
+    {
       "infinitive": "آفریدن",
       "past": "آفرید",
       "present": "آفرین"
+    },
+    {
+      "infinitive": "آفندیدن",
+      "past": "آفندید",
+      "present": "آفند"
+    },
+    {
+      "infinitive": "آکندن",
+      "past": "آکند",
+      "present": "آکن"
+    },
+    {
+      "infinitive": "آگاهاندن",
+      "past": "آگاهاند",
+      "present": "آگاهان"
+    },
+    {
+      "infinitive": "آگاهانیدن",
+      "past": "آگاهانید",
+      "present": "آگاهان"
+    },
+    {
+      "infinitive": "آگندن",
+      "past": "آگند",
+      "present": "آگن"
+    },
+    {
+      "infinitive": "آگهیدن",
+      "past": "آگهید",
+      "present": "آگاه"
+    },
+    {
+      "infinitive": "آگیشیدن",
+      "past": "آگیشید",
+      "present": "آگیش"
+    },
+    {
+      "infinitive": "آلفتن",
+      "past": "آلفت",
+      "present": "آلوب"
+    },
+    {
+      "infinitive": "آلودن",
+      "past": "آلود",
+      "present": "آلای"
+    },
+    {
+      "infinitive": "آلیختن",
+      "past": "آلیخت",
+      "present": "آلیز"
+    },
+    {
+      "infinitive": "آلیختنن",
+      "past": "آلیختن",
+      "present": "آلیز"
+    },
+    {
+      "infinitive": "آلیزیدن",
+      "past": "آلیزید",
+      "present": "آلیز"
+    },
+    {
+      "infinitive": "آلیزیدنن",
+      "past": "آلیزیدن",
+      "present": "آلیز"
+    },
+    {
+      "infinitive": "آمادن",
+      "past": "آماد",
+      "present": "آمای"
+    },
+    {
+      "infinitive": "آماردن",
+      "past": "آمارد",
+      "present": "آمار"
+    },
+    {
+      "infinitive": "آماریدن",
+      "past": "آمارید",
+      "present": "آمار"
+    },
+    {
+      "infinitive": "آماسیدن",
+      "past": "آماسید",
+      "present": "آماس"
+    },
+    {
+      "infinitive": "آماهیدن",
+      "past": "آماهید",
+      "present": "آماه"
     },
     {
       "infinitive": "آمدن",
@@ -46,6 +236,16 @@
       "present": "آموز"
     },
     {
+      "infinitive": "آمودن",
+      "past": "آمود",
+      "present": "آمای"
+    },
+    {
+      "infinitive": "آموزاندن",
+      "past": "آموزاند",
+      "present": "آموزان"
+    },
+    {
       "infinitive": "آمیختن",
       "past": "آمیخت",
       "present": "آمیز"
@@ -56,9 +256,79 @@
       "present": "آور"
     },
     {
+      "infinitive": "آوردیدن",
+      "past": "آوردید",
+      "present": "آورد"
+    },
+    {
+      "infinitive": "آویختن",
+      "past": "آویخت",
+      "present": "آویز"
+    },
+    {
+      "infinitive": "آهاردن",
+      "past": "آهارد",
+      "present": "آهار"
+    },
+    {
+      "infinitive": "آهاردنن",
+      "past": "آهاردن",
+      "present": "آهار"
+    },
+    {
+      "infinitive": "آهنگیدن",
+      "past": "آهنگید",
+      "present": "آهنگ"
+    },
+    {
+      "infinitive": "آهیختن",
+      "past": "آهیخت",
+      "present": "آهنج"
+    },
+    {
+      "infinitive": "ارزیدن",
+      "past": "ارزید",
+      "present": "ارز"
+    },
+    {
+      "infinitive": "ارغیدن",
+      "past": "ارغید",
+      "present": "ارغ"
+    },
+    {
+      "infinitive": "اشاندن",
+      "past": "اشاند",
+      "present": "اشان"
+    },
+    {
+      "infinitive": "اشنوسیدن",
+      "past": "اشنوسید",
+      "present": "اشنوس"
+    },
+    {
       "infinitive": "افتادن",
       "past": "افتاد",
       "present": "افت"
+    },
+    {
+      "infinitive": "افدیدن",
+      "past": "افدید",
+      "present": "افد"
+    },
+    {
+      "infinitive": "افراختن",
+      "past": "افراخت",
+      "present": "افراز"
+    },
+    {
+      "infinitive": "افراشتن",
+      "past": "افراشت",
+      "present": "افراز"
+    },
+    {
+      "infinitive": "افروختن",
+      "past": "افروخت",
+      "present": "افروز"
     },
     {
       "infinitive": "افزودن",
@@ -66,9 +336,114 @@
       "present": "افزای"
     },
     {
+      "infinitive": "افژولیدن",
+      "past": "افژولید",
+      "present": "افژول"
+    },
+    {
+      "infinitive": "افساییدن",
+      "past": "افسایید",
+      "present": "افسای"
+    },
+    {
+      "infinitive": "افسردن",
+      "past": "افسرد",
+      "present": "افسر"
+    },
+    {
+      "infinitive": "افسودن",
+      "past": "افسود",
+      "present": "افسای"
+    },
+    {
+      "infinitive": "افشاندن",
+      "past": "افشاند",
+      "present": "افشان"
+    },
+    {
+      "infinitive": "افشردن",
+      "past": "افشرد",
+      "present": "افشر"
+    },
+    {
       "infinitive": "افکندن",
       "past": "افکند",
       "present": "افکن"
+    },
+    {
+      "infinitive": "افگاردن",
+      "past": "افگارد",
+      "present": "افگار"
+    },
+    {
+      "infinitive": "الفختن",
+      "past": "الفخت",
+      "present": "الفاز"
+    },
+    {
+      "infinitive": "الفنجیدن",
+      "past": "الفنجید",
+      "present": "الفنج"
+    },
+    {
+      "infinitive": "انبازیدن",
+      "past": "انبازید",
+      "present": "انباز"
+    },
+    {
+      "infinitive": "انباشتن",
+      "past": "انباشت",
+      "present": "انبار"
+    },
+    {
+      "infinitive": "انبودن",
+      "past": "انبود",
+      "present": "انبوی"
+    },
+    {
+      "infinitive": "انبوسیدن",
+      "past": "انبوسید",
+      "present": "انبوس"
+    },
+    {
+      "infinitive": "انبوشتن",
+      "past": "انبوشت",
+      "present": "انبوی"
+    },
+    {
+      "infinitive": "انجالیدن",
+      "past": "انجالید",
+      "present": "انجال"
+    },
+    {
+      "infinitive": "انجاماندن",
+      "past": "انجاماند",
+      "present": "انجامان"
+    },
+    {
+      "infinitive": "انجامیدن",
+      "past": "انجامید",
+      "present": "انجام"
+    },
+    {
+      "infinitive": "انجوختن",
+      "past": "انجوخت",
+      "present": "انجوخ"
+    },
+    {
+      "infinitive": "انجوغیدن",
+      "past": "انجوغید",
+      "present": "انجوغ"
+    },
+    {
+      "infinitive": "انجیدن",
+      "past": "انجید",
+      "present": "انج"
+    },
+    {
+      "infinitive": "انجیردن",
+      "past": "انجیرد",
+      "present": "انجیرد"
     },
     {
       "infinitive": "انداختن",
@@ -76,9 +451,34 @@
       "present": "انداز"
     },
     {
+      "infinitive": "اندخسیدن",
+      "past": "اندخسید",
+      "present": "اندخس"
+    },
+    {
+      "infinitive": "اندمیدن",
+      "past": "اندمید",
+      "present": "اندم"
+    },
+    {
+      "infinitive": "اندوختن",
+      "past": "اندوخت",
+      "present": "اندوز"
+    },
+    {
+      "infinitive": "اندودن",
+      "past": "اندود",
+      "present": "اندای"
+    },
+    {
       "infinitive": "اندیشیدن",
       "past": "اندیشید",
       "present": "اندیش"
+    },
+    {
+      "infinitive": "انگاشتن",
+      "past": "انگاشت",
+      "present": "انگار"
     },
     {
       "infinitive": "انگیختن",
@@ -86,9 +486,84 @@
       "present": "انگیز"
     },
     {
+      "infinitive": "انگیزاندن",
+      "past": "انگیزاند",
+      "present": "انگیزان"
+    },
+    {
+      "infinitive": "اوباشتن",
+      "past": "اوباشت",
+      "present": "اوبار"
+    },
+    {
+      "infinitive": "اورندیدن",
+      "past": "اورندید",
+      "present": "اورند"
+    },
+    {
+      "infinitive": "اوژنیدن",
+      "past": "اوژنید",
+      "present": "اوژن"
+    },
+    {
+      "infinitive": "اوسانیدن",
+      "past": "اوسانید",
+      "present": "اوسان"
+    },
+    {
       "infinitive": "ایستادن",
       "past": "ایستاد",
       "present": "ایست"
+    },
+    {
+      "infinitive": "ایستاندن",
+      "past": "ایستاند",
+      "present": "ایستان"
+    },
+    {
+      "infinitive": "باختن",
+      "past": "باخت",
+      "present": "باز"
+    },
+    {
+      "infinitive": "باراندن",
+      "past": "باراند",
+      "present": "باران"
+    },
+    {
+      "infinitive": "باریدن",
+      "past": "بارید",
+      "present": "بار"
+    },
+    {
+      "infinitive": "بازآمدن",
+      "past": "بازآمد",
+      "present": "بازآی"
+    },
+    {
+      "infinitive": "بازاندن",
+      "past": "بازاند",
+      "present": "بازان"
+    },
+    {
+      "infinitive": "بازخواستن",
+      "past": "بازخواست",
+      "present": "بازخواند"
+    },
+    {
+      "infinitive": "بازگشتن",
+      "past": "بازگشت",
+      "present": "بازگرد"
+    },
+    {
+      "infinitive": "بازنمودن",
+      "past": "بازنمود",
+      "present": "بازنمای"
+    },
+    {
+      "infinitive": "باشیدن",
+      "past": "باشید",
+      "present": "باش"
     },
     {
       "infinitive": "بافتن",
@@ -101,6 +576,31 @@
       "present": "بال"
     },
     {
+      "infinitive": "بانگیدن",
+      "past": "بانگید",
+      "present": "بانگ"
+    },
+    {
+      "infinitive": "باوراندن",
+      "past": "باوراند",
+      "present": "باوران"
+    },
+    {
+      "infinitive": "بایستن",
+      "past": "بایست",
+      "present": "بای"
+    },
+    {
+      "infinitive": "بختن",
+      "past": "بخت",
+      "present": "بوز"
+    },
+    {
+      "infinitive": "بخشاییدن",
+      "past": "بخشایید",
+      "present": "بخشای"
+    },
+    {
       "infinitive": "بخشودن",
       "past": "بخشود",
       "present": "بخشای"
@@ -111,9 +611,44 @@
       "present": "بخش"
     },
     {
+      "infinitive": "بدستیدن",
+      "past": "بدستید",
+      "present": "بدست"
+    },
+    {
+      "infinitive": "برازیدن",
+      "past": "برازید",
+      "present": "براز"
+    },
+    {
       "infinitive": "بردن",
       "past": "برد",
       "present": "بر"
+    },
+    {
+      "infinitive": "برشتن",
+      "past": "برشت",
+      "present": "بریج"
+    },
+    {
+      "infinitive": "برشمیدن",
+      "past": "برشمید",
+      "present": "برشم"
+    },
+    {
+      "infinitive": "برگشتن",
+      "past": "برگشت",
+      "present": "برگرد"
+    },
+    {
+      "infinitive": "برمرداشتن",
+      "past": "برمرداشت",
+      "present": "برمردار"
+    },
+    {
+      "infinitive": "برنمودن",
+      "past": "برنمود",
+      "present": "برنمای"
     },
     {
       "infinitive": "بریدن",
@@ -121,9 +656,29 @@
       "present": "بر"
     },
     {
+      "infinitive": "بساویدن",
+      "past": "بساوید",
+      "present": "بساو"
+    },
+    {
       "infinitive": "بستن",
       "past": "بست",
       "present": "بند"
+    },
+    {
+      "infinitive": "بسودن",
+      "past": "بسود",
+      "present": "بسای"
+    },
+    {
+      "infinitive": "بسیجیدن",
+      "past": "بسیجید",
+      "present": "بسیج"
+    },
+    {
+      "infinitive": "بسیدن",
+      "past": "بسید",
+      "present": "بس"
     },
     {
       "infinitive": "بلعیدن",
@@ -136,9 +691,44 @@
       "present": "باش"
     },
     {
+      "infinitive": "بوسیدن",
+      "past": "بوسید",
+      "present": "بوس"
+    },
+    {
       "infinitive": "بوییدن",
       "past": "بویید",
       "present": "بوی"
+    },
+    {
+      "infinitive": "بیختن",
+      "past": "بیخت",
+      "present": "بیز"
+    },
+    {
+      "infinitive": "بیختنن",
+      "past": "بیختن",
+      "present": "بیز"
+    },
+    {
+      "infinitive": "بیشازیدن",
+      "past": "بیشازید",
+      "present": "بیشاز"
+    },
+    {
+      "infinitive": "بیوازیدن",
+      "past": "بیوازید",
+      "present": "بیواز"
+    },
+    {
+      "infinitive": "بیوسیدن",
+      "past": "بیوسید",
+      "present": "بیوس"
+    },
+    {
+      "infinitive": "پاشاندن",
+      "past": "پاشاند",
+      "present": "پاشان"
     },
     {
       "infinitive": "پاشیدن",
@@ -146,9 +736,49 @@
       "present": "پاش"
     },
     {
+      "infinitive": "پالاییدن",
+      "past": "پالایید",
+      "present": "پالای"
+    },
+    {
+      "infinitive": "پالودن",
+      "past": "پالود",
+      "present": "پالا"
+    },
+    {
+      "infinitive": "پالیدن",
+      "past": "پالید",
+      "present": "پال"
+    },
+    {
+      "infinitive": "پایستن",
+      "past": "پایست",
+      "present": "پای"
+    },
+    {
+      "infinitive": "پاییدن",
+      "past": "پایید",
+      "present": "پا"
+    },
+    {
       "infinitive": "پختن",
       "past": "پخت",
       "present": "پز"
+    },
+    {
+      "infinitive": "پدافندیدن",
+      "past": "پدافندید",
+      "present": "پدافند"
+    },
+    {
+      "infinitive": "پدرامیدن",
+      "past": "پدرامید",
+      "present": "پدرام"
+    },
+    {
+      "infinitive": "پذیراندن",
+      "past": "پذیراند",
+      "present": "پذیران"
     },
     {
       "infinitive": "پذیرفتن",
@@ -166,9 +796,24 @@
       "present": "پران"
     },
     {
+      "infinitive": "پرتابیدن",
+      "past": "پرتابید",
+      "present": "پرتاب"
+    },
+    {
+      "infinitive": "پرچیدن",
+      "past": "پرچید",
+      "present": "پرچین"
+    },
+    {
       "infinitive": "پرداختن",
       "past": "پرداخت",
       "present": "پرداز"
+    },
+    {
+      "infinitive": "پرستیدن",
+      "past": "پرستید",
+      "present": "پرست"
     },
     {
       "infinitive": "پرسیدن",
@@ -176,9 +821,39 @@
       "present": "پرس"
     },
     {
+      "infinitive": "پرماسیدن",
+      "past": "پرماسید",
+      "present": "پرماس"
+    },
+    {
+      "infinitive": "پرواسیدن",
+      "past": "پرواسید",
+      "present": "پرواس"
+    },
+    {
       "infinitive": "پروردن",
       "past": "پرورد",
       "present": "پرور"
+    },
+    {
+      "infinitive": "پرویختن",
+      "past": "پرویخت",
+      "present": "پرویز"
+    },
+    {
+      "infinitive": "پرهودن",
+      "past": "پرهود",
+      "present": "پرهون"
+    },
+    {
+      "infinitive": "پرهیختن",
+      "past": "پرهیخت",
+      "present": "پرهیز"
+    },
+    {
+      "infinitive": "پرهیزیدن",
+      "past": "پرهیزید",
+      "present": "پرهیز"
     },
     {
       "infinitive": "پریدن",
@@ -186,8 +861,68 @@
       "present": "پر"
     },
     {
+      "infinitive": "پریشیدن",
+      "past": "پریشید",
+      "present": "پریش"
+    },
+    {
+      "infinitive": "پزیدن",
+      "past": "پزید",
+      "present": "پز"
+    },
+    {
+      "infinitive": "پژمردن",
+      "past": "پژمرد",
+      "present": "پژمر"
+    },
+    {
+      "infinitive": "پژوهیدن",
+      "past": "پژوهید",
+      "present": "پژوه"
+    },
+    {
+      "infinitive": "پسندیدن",
+      "past": "پسندید",
+      "present": "پسند"
+    },
+    {
+      "infinitive": "پنافتن",
+      "past": "پنافت",
+      "present": "پنام"
+    },
+    {
+      "infinitive": "پناهیدن",
+      "past": "پناهید",
+      "present": "پناه"
+    },
+    {
+      "infinitive": "پنداریدن",
+      "past": "پندارید",
+      "present": "پندار"
+    },
+    {
+      "infinitive": "پنداشتن",
+      "past": "پنداشت",
+      "present": "پندار"
+    },
+    {
+      "infinitive": "پنگاشتن",
+      "past": "پنگاشت",
+      "present": "پنگار"
+    },
+    {
+      "infinitive": "پوزیدن",
+      "past": "پوزید",
+      "present": "پوز"
+    },
+    {
       "infinitive": "پوشاندن",
       "past": "پوشاند",
+      "present": "پوشان"
+    },
+    {
+      "infinitive": "پوشانیدن",
+      "past": "پوشانید",
       "present": "پوشان"
     },
     {
@@ -196,8 +931,23 @@
       "present": "پوش"
     },
     {
+      "infinitive": "پوکاندن",
+      "past": "پوکاند",
+      "present": "پوکان"
+    },
+    {
+      "infinitive": "پوکیدن",
+      "past": "پوکید",
+      "present": "پوک"
+    },
+    {
       "infinitive": "پیچاندن",
       "past": "پیچاند",
+      "present": "پیچان"
+    },
+    {
+      "infinitive": "پیچاندنن",
+      "past": "پیچاندن",
       "present": "پیچان"
     },
     {
@@ -206,9 +956,44 @@
       "present": "پیچ"
     },
     {
+      "infinitive": "پیچیدنن",
+      "past": "پیچیدن",
+      "present": "پیچ"
+    },
+    {
+      "infinitive": "پیراستن",
+      "past": "پیراست",
+      "present": "پیرا"
+    },
+    {
+      "infinitive": "پیرانوشتن",
+      "past": "پیرانوشت",
+      "present": "پیرانویس"
+    },
+    {
+      "infinitive": "پیماییدن",
+      "past": "پیمایید",
+      "present": "پیمای"
+    },
+    {
+      "infinitive": "پیموختن",
+      "past": "پیموخت",
+      "present": "پیموز"
+    },
+    {
       "infinitive": "پیمودن",
       "past": "پیمود",
       "present": "پیمای"
+    },
+    {
+      "infinitive": "پیوستن",
+      "past": "پیوست",
+      "present": "پیوند"
+    },
+    {
+      "infinitive": "پیونداندن",
+      "past": "پیونداند",
+      "present": "پیوندان"
     },
     {
       "infinitive": "تاباندن",
@@ -221,14 +1006,39 @@
       "present": "تاب"
     },
     {
+      "infinitive": "تاختن",
+      "past": "تاخت",
+      "present": "تاز"
+    },
+    {
+      "infinitive": "تاراندن",
+      "past": "تاراند",
+      "present": "تاران"
+    },
+    {
+      "infinitive": "تاسیدن",
+      "past": "تاسید",
+      "present": "تاس"
+    },
+    {
       "infinitive": "تافتن",
       "past": "تافت",
       "present": "تاب"
     },
     {
+      "infinitive": "تبیدنن",
+      "past": "تبیدن",
+      "present": "تب"
+    },
+    {
       "infinitive": "تپیدن",
       "past": "تپید",
       "present": "تپ"
+    },
+    {
+      "infinitive": "ترازیدن",
+      "past": "ترازید",
+      "present": "تراز"
     },
     {
       "infinitive": "تراشیدن",
@@ -246,9 +1056,134 @@
       "present": "ترس"
     },
     {
+      "infinitive": "ترکاندن",
+      "past": "ترکاند",
+      "present": "ترکان"
+    },
+    {
+      "infinitive": "ترکیدن",
+      "past": "ترکید",
+      "present": "ترک"
+    },
+    {
+      "infinitive": "ترنجیدن",
+      "past": "ترنجید",
+      "present": "ترنج"
+    },
+    {
+      "infinitive": "ترنگیدن",
+      "past": "ترنگید",
+      "present": "ترنگ"
+    },
+    {
+      "infinitive": "تفتن",
+      "past": "تفت",
+      "present": "تب"
+    },
+    {
+      "infinitive": "تفتیدن",
+      "past": "تفتید",
+      "present": "تفت"
+    },
+    {
+      "infinitive": "تفسیدن",
+      "past": "تفسید",
+      "present": "تفس"
+    },
+    {
+      "infinitive": "تفیدن",
+      "past": "تفید",
+      "present": "تف"
+    },
+    {
+      "infinitive": "تکاندن",
+      "past": "تکاند",
+      "present": "تکان"
+    },
+    {
+      "infinitive": "تکیدن",
+      "past": "تکید",
+      "present": "تک"
+    },
+    {
+      "infinitive": "تمبیدن",
+      "past": "تمبید",
+      "present": "تمب"
+    },
+    {
+      "infinitive": "تمرگیدن",
+      "past": "تمرگید",
+      "present": "تمرگ"
+    },
+    {
+      "infinitive": "تمیدن",
+      "past": "تمید",
+      "present": "تم"
+    },
+    {
+      "infinitive": "تنجیدن",
+      "past": "تنجید",
+      "present": "تنج"
+    },
+    {
+      "infinitive": "تندیدن",
+      "past": "تندید",
+      "present": "تند"
+    },
+    {
+      "infinitive": "تنودن",
+      "past": "تنود",
+      "present": "تن"
+    },
+    {
+      "infinitive": "تنیدن",
+      "past": "تنید",
+      "present": "تن"
+    },
+    {
+      "infinitive": "تنیدنن",
+      "past": "تنیدن",
+      "present": "تن"
+    },
+    {
       "infinitive": "توانستن",
       "past": "توانست",
       "present": "توان"
+    },
+    {
+      "infinitive": "توپیدن",
+      "past": "توپید",
+      "present": "توپ"
+    },
+    {
+      "infinitive": "توختن",
+      "past": "توخت",
+      "present": "توز"
+    },
+    {
+      "infinitive": "توریدن",
+      "past": "تورید",
+      "present": "تور"
+    },
+    {
+      "infinitive": "توفیدن",
+      "past": "توفید",
+      "present": "توف"
+    },
+    {
+      "infinitive": "تولیدن",
+      "past": "تولید",
+      "present": "تول"
+    },
+    {
+      "infinitive": "تیغیدن",
+      "past": "تیغید",
+      "present": "تیغ"
+    },
+    {
+      "infinitive": "جزیدن",
+      "past": "جزید",
+      "present": "جز"
     },
     {
       "infinitive": "جستن",
@@ -256,14 +1191,94 @@
       "present": "جو"
     },
     {
+      "infinitive": "جنباندن",
+      "past": "جنباند",
+      "present": "جنبان"
+    },
+    {
+      "infinitive": "جنبانیدن",
+      "past": "جنبانید",
+      "present": "جنبان"
+    },
+    {
       "infinitive": "جنبیدن",
       "past": "جنبید",
       "present": "جنب"
     },
     {
+      "infinitive": "جندن",
+      "past": "جند",
+      "present": "جن"
+    },
+    {
+      "infinitive": "جنگیدن",
+      "past": "جنگید",
+      "present": "جنگ"
+    },
+    {
+      "infinitive": "جوشاندن",
+      "past": "جوشاند",
+      "present": "جوشان"
+    },
+    {
       "infinitive": "جوشیدن",
       "past": "جوشید",
       "present": "جوش"
+    },
+    {
+      "infinitive": "جویدن",
+      "past": "جوید",
+      "present": "جو"
+    },
+    {
+      "infinitive": "جوییدن",
+      "past": "جویید",
+      "present": "جوی"
+    },
+    {
+      "infinitive": "جهیدن",
+      "past": "جهید",
+      "present": "جه"
+    },
+    {
+      "infinitive": "چاپیدن",
+      "past": "چاپید",
+      "present": "چاپ"
+    },
+    {
+      "infinitive": "چاقیدن",
+      "past": "چاقید",
+      "present": "چاق"
+    },
+    {
+      "infinitive": "چامیدن",
+      "past": "چامید",
+      "present": "چام"
+    },
+    {
+      "infinitive": "چاویدن",
+      "past": "چاوید",
+      "present": "چاو"
+    },
+    {
+      "infinitive": "چاییدن",
+      "past": "چایید",
+      "present": "چای"
+    },
+    {
+      "infinitive": "چبسیدن",
+      "past": "چبسید",
+      "present": "چبس"
+    },
+    {
+      "infinitive": "چخیدن",
+      "past": "چخید",
+      "present": "چخ"
+    },
+    {
+      "infinitive": "چربیدن",
+      "past": "چربید",
+      "present": "چرب"
     },
     {
       "infinitive": "چرخاندن",
@@ -276,6 +1291,26 @@
       "present": "چرخ"
     },
     {
+      "infinitive": "چرستیدن",
+      "past": "چرستید",
+      "present": "چرست"
+    },
+    {
+      "infinitive": "چرنگیدن",
+      "past": "چرنگید",
+      "present": "چرنگ"
+    },
+    {
+      "infinitive": "چرویدن",
+      "past": "چروید",
+      "present": "چرو"
+    },
+    {
+      "infinitive": "چزاندن",
+      "past": "چزاند",
+      "present": "چزان"
+    },
+    {
       "infinitive": "چسباندن",
       "past": "چسباند",
       "present": "چسبان"
@@ -286,9 +1321,34 @@
       "present": "چسب"
     },
     {
+      "infinitive": "چسیدن",
+      "past": "چسید",
+      "present": "چس"
+    },
+    {
       "infinitive": "چشیدن",
       "past": "چشید",
       "present": "چش"
+    },
+    {
+      "infinitive": "چفتن",
+      "past": "چفت",
+      "present": "چم"
+    },
+    {
+      "infinitive": "چفتیدن",
+      "past": "چفتید",
+      "present": "چفت"
+    },
+    {
+      "infinitive": "چفسیدن",
+      "past": "چفسید",
+      "present": "چفس"
+    },
+    {
+      "infinitive": "چکسیدن",
+      "past": "چکسید",
+      "present": "چکس"
     },
     {
       "infinitive": "چکیدن",
@@ -296,9 +1356,74 @@
       "present": "چک"
     },
     {
+      "infinitive": "چلسکیدن",
+      "past": "چلسکید",
+      "present": "چلسک"
+    },
+    {
+      "infinitive": "چمیدن",
+      "past": "چمید",
+      "present": "چم"
+    },
+    {
+      "infinitive": "چنگیدن",
+      "past": "چنگید",
+      "present": "چنگ"
+    },
+    {
+      "infinitive": "چوسیدن",
+      "past": "چوسید",
+      "present": "چوس"
+    },
+    {
+      "infinitive": "چیدن",
+      "past": "چید",
+      "present": "چین"
+    },
+    {
+      "infinitive": "چیریدن",
+      "past": "چیرید",
+      "present": "چیر"
+    },
+    {
+      "infinitive": "خاراندن",
+      "past": "خاراند",
+      "present": "خاران"
+    },
+    {
+      "infinitive": "خاریدن",
+      "past": "خارید",
+      "present": "خار"
+    },
+    {
+      "infinitive": "خاستن",
+      "past": "خاست",
+      "present": "خیز"
+    },
+    {
+      "infinitive": "خاییدن",
+      "past": "خایید",
+      "present": "خای"
+    },
+    {
+      "infinitive": "خپیدن",
+      "past": "خپید",
+      "present": "خپ"
+    },
+    {
+      "infinitive": "خراشاندن",
+      "past": "خراشاند",
+      "present": "خراشان"
+    },
+    {
       "infinitive": "خراشیدن",
       "past": "خراشید",
       "present": "خراش"
+    },
+    {
+      "infinitive": "خرامیدن",
+      "past": "خرامید",
+      "present": "خرام"
     },
     {
       "infinitive": "خروشیدن",
@@ -316,6 +1441,26 @@
       "present": "خز"
     },
     {
+      "infinitive": "خسبیدن",
+      "past": "خسبید",
+      "present": "خسب"
+    },
+    {
+      "infinitive": "خسپیدن",
+      "past": "خسپید",
+      "present": "خسپ"
+    },
+    {
+      "infinitive": "خستن",
+      "past": "خست",
+      "present": "خل"
+    },
+    {
+      "infinitive": "خستودن",
+      "past": "خستود",
+      "present": "خستای"
+    },
+    {
       "infinitive": "خشکاندن",
       "past": "خشکاند",
       "present": "خشکان"
@@ -326,9 +1471,49 @@
       "present": "خشک"
     },
     {
+      "infinitive": "خشودن",
+      "past": "خشود",
+      "present": "خشای"
+    },
+    {
+      "infinitive": "خفتن",
+      "past": "خفت",
+      "present": "خواب"
+    },
+    {
+      "infinitive": "خفسیدن",
+      "past": "خفسید",
+      "present": "خفس"
+    },
+    {
+      "infinitive": "خفیدن",
+      "past": "خفید",
+      "present": "خف"
+    },
+    {
+      "infinitive": "خلانیدن",
+      "past": "خلانید",
+      "present": "خلان"
+    },
+    {
+      "infinitive": "خلیدن",
+      "past": "خلید",
+      "present": "خل"
+    },
+    {
+      "infinitive": "خنداندن",
+      "past": "خنداند",
+      "present": "خندان"
+    },
+    {
       "infinitive": "خندیدن",
       "past": "خندید",
       "present": "خند"
+    },
+    {
+      "infinitive": "خنیدن",
+      "past": "خنید",
+      "present": "خن"
     },
     {
       "infinitive": "خواباندن",
@@ -351,9 +1536,29 @@
       "present": "خوان"
     },
     {
+      "infinitive": "خوراندن",
+      "past": "خوراند",
+      "present": "خوران"
+    },
+    {
       "infinitive": "خوردن",
       "past": "خورد",
       "present": "خور"
+    },
+    {
+      "infinitive": "خوستن",
+      "past": "خوست",
+      "present": "خوس"
+    },
+    {
+      "infinitive": "خوسیدن",
+      "past": "خوسید",
+      "present": "خوس"
+    },
+    {
+      "infinitive": "خوفیدن",
+      "past": "خوفید",
+      "present": "خوف"
     },
     {
       "infinitive": "دادن",
@@ -366,14 +1571,74 @@
       "present": "دار"
     },
     {
+      "infinitive": "دامیدن",
+      "past": "دامید",
+      "present": "دام"
+    },
+    {
       "infinitive": "دانستن",
       "past": "دانست",
       "present": "دان"
     },
     {
+      "infinitive": "داویدن",
+      "past": "داوید",
+      "present": "داو"
+    },
+    {
+      "infinitive": "داویدنن",
+      "past": "داویدن",
+      "present": "داو"
+    },
+    {
+      "infinitive": "درازیدن",
+      "past": "درازید",
+      "present": "دراز"
+    },
+    {
+      "infinitive": "دراییدن",
+      "past": "درایید",
+      "present": "درای"
+    },
+    {
       "infinitive": "درخشیدن",
       "past": "درخشید",
       "present": "درخش"
+    },
+    {
+      "infinitive": "درزیدن",
+      "past": "درزید",
+      "present": "درز"
+    },
+    {
+      "infinitive": "درفشیدن",
+      "past": "درفشید",
+      "present": "درفش"
+    },
+    {
+      "infinitive": "درنجیدن",
+      "past": "درنجید",
+      "present": "درنج"
+    },
+    {
+      "infinitive": "درنگیدن",
+      "past": "درنگید",
+      "present": "درنگ"
+    },
+    {
+      "infinitive": "درودن",
+      "past": "درود",
+      "present": "درو"
+    },
+    {
+      "infinitive": "دروشیدن",
+      "past": "دروشید",
+      "present": "دروش"
+    },
+    {
+      "infinitive": "درویدن",
+      "past": "دروید",
+      "present": "درو"
     },
     {
       "infinitive": "دریدن",
@@ -386,14 +1651,44 @@
       "present": "دزد"
     },
     {
+      "infinitive": "دگراندن",
+      "past": "دگراند",
+      "present": "دگران"
+    },
+    {
+      "infinitive": "دگریدن",
+      "past": "دگرید",
+      "present": "دگر"
+    },
+    {
       "infinitive": "دمیدن",
       "past": "دمید",
       "present": "دم"
     },
     {
+      "infinitive": "دندیدن",
+      "past": "دندید",
+      "present": "دند"
+    },
+    {
+      "infinitive": "دواندن",
+      "past": "دواند",
+      "present": "دوان"
+    },
+    {
       "infinitive": "دوختن",
       "past": "دوخت",
       "present": "دوز"
+    },
+    {
+      "infinitive": "دوسیدن",
+      "past": "دوسید",
+      "present": "دوس"
+    },
+    {
+      "infinitive": "دوشیدن",
+      "past": "دوشید",
+      "present": "دوش"
     },
     {
       "infinitive": "دویدن",
@@ -411,9 +1706,29 @@
       "present": "ران"
     },
     {
+      "infinitive": "رایاندن",
+      "past": "رایاند",
+      "present": "رایان"
+    },
+    {
       "infinitive": "ربودن",
       "past": "ربود",
       "present": "ربای"
+    },
+    {
+      "infinitive": "رخشیدن",
+      "past": "رخشید",
+      "present": "رخش"
+    },
+    {
+      "infinitive": "رخیدن",
+      "past": "رخید",
+      "present": "رخ"
+    },
+    {
+      "infinitive": "رزیدن",
+      "past": "رزید",
+      "present": "رز"
     },
     {
       "infinitive": "رساندن",
@@ -421,9 +1736,19 @@
       "present": "رسان"
     },
     {
+      "infinitive": "رستن",
+      "past": "رست",
+      "present": "ره"
+    },
+    {
       "infinitive": "رسیدن",
       "past": "رسید",
       "present": "رس"
+    },
+    {
+      "infinitive": "رشتن",
+      "past": "رشت",
+      "present": "ریس"
     },
     {
       "infinitive": "رفتن",
@@ -436,14 +1761,74 @@
       "present": "رقص"
     },
     {
+      "infinitive": "رمبیدن",
+      "past": "رمبید",
+      "present": "رمب"
+    },
+    {
+      "infinitive": "رمیدن",
+      "past": "رمید",
+      "present": "رم"
+    },
+    {
+      "infinitive": "رندیدن",
+      "past": "رندید",
+      "present": "رند"
+    },
+    {
+      "infinitive": "رنگیدن",
+      "past": "رنگید",
+      "present": "رنگ"
+    },
+    {
+      "infinitive": "روبیدن",
+      "past": "روبید",
+      "present": "روب"
+    },
+    {
+      "infinitive": "روزیدن",
+      "past": "روزید",
+      "present": "روز"
+    },
+    {
+      "infinitive": "روژیدن",
+      "past": "روژید",
+      "present": "روژ"
+    },
+    {
       "infinitive": "رویاندن",
       "past": "رویاند",
       "present": "رویان"
     },
     {
+      "infinitive": "روییدن",
+      "past": "رویید",
+      "present": "روی"
+    },
+    {
       "infinitive": "ریختن",
       "past": "ریخت",
       "present": "ریز"
+    },
+    {
+      "infinitive": "ریدن",
+      "past": "رید",
+      "present": "رین"
+    },
+    {
+      "infinitive": "زادن",
+      "past": "زاد",
+      "present": "زای"
+    },
+    {
+      "infinitive": "زاریدن",
+      "past": "زارید",
+      "present": "زار"
+    },
+    {
+      "infinitive": "زاییدن",
+      "past": "زایید",
+      "present": "زای"
     },
     {
       "infinitive": "زدن",
@@ -456,9 +1841,74 @@
       "present": "زدای"
     },
     {
+      "infinitive": "زمودن",
+      "past": "زمود",
+      "present": "زمای"
+    },
+    {
+      "infinitive": "زنگیدن",
+      "past": "زنگید",
+      "present": "زنگ"
+    },
+    {
+      "infinitive": "زنودن",
+      "past": "زنود",
+      "present": "زنوی"
+    },
+    {
+      "infinitive": "زنوییدن",
+      "past": "زنویید",
+      "present": "زنوی"
+    },
+    {
+      "infinitive": "زنهاریدن",
+      "past": "زنهارید",
+      "present": "زنهار"
+    },
+    {
+      "infinitive": "زهیدن",
+      "past": "زهید",
+      "present": "زه"
+    },
+    {
+      "infinitive": "زیبیدن",
+      "past": "زیبید",
+      "present": "زیب"
+    },
+    {
       "infinitive": "زیستن",
       "past": "زیست",
       "present": "زی"
+    },
+    {
+      "infinitive": "زیفتن",
+      "past": "زیفت",
+      "present": "زیب"
+    },
+    {
+      "infinitive": "ژکاریدن",
+      "past": "ژکارید",
+      "present": "ژکار"
+    },
+    {
+      "infinitive": "ژکیدن",
+      "past": "ژکید",
+      "present": "ژک"
+    },
+    {
+      "infinitive": "ژولیدن",
+      "past": "ژولید",
+      "present": "ژول"
+    },
+    {
+      "infinitive": "ژوهیدن",
+      "past": "ژوهید",
+      "present": "ژوه"
+    },
+    {
+      "infinitive": "سابیدن",
+      "past": "سابید",
+      "present": "ساب"
     },
     {
       "infinitive": "ساختن",
@@ -466,9 +1916,29 @@
       "present": "ساز"
     },
     {
+      "infinitive": "ساییدن",
+      "past": "سایید",
+      "present": "سای"
+    },
+    {
+      "infinitive": "سپاردن",
+      "past": "سپارد",
+      "present": "سپار"
+    },
+    {
       "infinitive": "سپردن",
       "past": "سپرد",
       "present": "سپر"
+    },
+    {
+      "infinitive": "سپوختن",
+      "past": "سپوخت",
+      "present": "سپوز"
+    },
+    {
+      "infinitive": "ستادن",
+      "past": "ستاد",
+      "present": "ایست"
     },
     {
       "infinitive": "ستاندن",
@@ -476,9 +1946,109 @@
       "present": "ستان"
     },
     {
+      "infinitive": "ستدن",
+      "past": "ستد",
+      "present": "ستان"
+    },
+    {
+      "infinitive": "ستردن",
+      "past": "سترد",
+      "present": "ستر"
+    },
+    {
       "infinitive": "ستودن",
       "past": "ستود",
       "present": "ستای"
+    },
+    {
+      "infinitive": "ستوهیدن",
+      "past": "ستوهید",
+      "present": "ستوه"
+    },
+    {
+      "infinitive": "ستهیدن",
+      "past": "ستهید",
+      "present": "سته"
+    },
+    {
+      "infinitive": "ستیزیدن",
+      "past": "ستیزید",
+      "present": "ستیز"
+    },
+    {
+      "infinitive": "ستیهیدن",
+      "past": "ستیهید",
+      "present": "ستیه"
+    },
+    {
+      "infinitive": "سختن",
+      "past": "سخت",
+      "present": "سنج"
+    },
+    {
+      "infinitive": "سراییدن",
+      "past": "سرایید",
+      "present": "سرای"
+    },
+    {
+      "infinitive": "سرشتن",
+      "past": "سرشت",
+      "present": "سریش"
+    },
+    {
+      "infinitive": "سرفیدن",
+      "past": "سرفید",
+      "present": "سرف"
+    },
+    {
+      "infinitive": "سرنگیدن",
+      "past": "سرنگید",
+      "present": "سرنگ"
+    },
+    {
+      "infinitive": "سرودن",
+      "past": "سرود",
+      "present": "سرا"
+    },
+    {
+      "infinitive": "سریدن",
+      "past": "سرید",
+      "present": "سر"
+    },
+    {
+      "infinitive": "سزیدن",
+      "past": "سزید",
+      "present": "سزا"
+    },
+    {
+      "infinitive": "سفتن",
+      "past": "سفت",
+      "present": "سنب"
+    },
+    {
+      "infinitive": "سکالیدن",
+      "past": "سکالید",
+      "present": "سکال"
+    },
+    {
+      "infinitive": "سکیزیدن",
+      "past": "سکیزید",
+      "present": "سکیز"
+    },
+    {
+      "infinitive": "سگالیدن",
+      "past": "سگالید",
+      "present": "سگال"
+    },
+    {
+      "infinitive": "سلفیدن",
+      "past": "سلفید",
+      "present": "سلف"
+    },
+    {
+      "infinitive": "سمیدن",
+      "past": "سمید",
+      "present": "سم"
     },
     {
       "infinitive": "سنجیدن",
@@ -491,9 +2061,79 @@
       "present": "سوز"
     },
     {
+      "infinitive": "سودن",
+      "past": "سود",
+      "present": "سا"
+    },
+    {
       "infinitive": "سوزاندن",
       "past": "سوزاند",
       "present": "سوزان"
+    },
+    {
+      "infinitive": "سهمیدن",
+      "past": "سهمید",
+      "present": "سهم"
+    },
+    {
+      "infinitive": "شاریدن",
+      "past": "شارید",
+      "present": "شار"
+    },
+    {
+      "infinitive": "شاشیدن",
+      "past": "شاشید",
+      "present": "شاش"
+    },
+    {
+      "infinitive": "شایستن",
+      "past": "شایست",
+      "present": "شای"
+    },
+    {
+      "infinitive": "شپلیدن",
+      "past": "شپلید",
+      "present": "شپل"
+    },
+    {
+      "infinitive": "شتاباندن",
+      "past": "شتاباند",
+      "present": "شتابان"
+    },
+    {
+      "infinitive": "شتابیدن",
+      "past": "شتابید",
+      "present": "شتاب"
+    },
+    {
+      "infinitive": "شتافتن",
+      "past": "شتافت",
+      "present": "شتاب"
+    },
+    {
+      "infinitive": "شخلیدن",
+      "past": "شخلید",
+      "present": "شخل"
+    },
+    {
+      "infinitive": "شخودن",
+      "past": "شخود",
+      "present": "شخای"
+    },
+    {
+      "infinitive": "شخودنن",
+      "past": "شخودن",
+      "present": "شخای"
+    },
+    {
+      "infinitive": "شخولیدن",
+      "past": "شخولید",
+      "present": "شخول"
+    },
+    {
+      "infinitive": "شخیدن",
+      "past": "شخید",
+      "present": "شخ"
     },
     {
       "infinitive": "شدن",
@@ -501,9 +2141,29 @@
       "present": "شو"
     },
     {
+      "infinitive": "شستن",
+      "past": "شست",
+      "present": "شوی"
+    },
+    {
       "infinitive": "شکافتن",
       "past": "شکافت",
       "present": "شکاف"
+    },
+    {
+      "infinitive": "شکافیدن",
+      "past": "شکافید",
+      "present": "شکاف"
+    },
+    {
+      "infinitive": "شکاندن",
+      "past": "شکاند",
+      "present": "شکان"
+    },
+    {
+      "infinitive": "شکریدن",
+      "past": "شکرید",
+      "present": "شکر"
     },
     {
       "infinitive": "شکستن",
@@ -511,9 +2171,54 @@
       "present": "شکن"
     },
     {
+      "infinitive": "شکفتن",
+      "past": "شکفت",
+      "present": "شکاف"
+    },
+    {
+      "infinitive": "شکنجیدن",
+      "past": "شکنجید",
+      "present": "شکنج"
+    },
+    {
       "infinitive": "شکوفیدن",
       "past": "شکوفید",
       "present": "شکوف"
+    },
+    {
+      "infinitive": "شکوهیدن",
+      "past": "شکوهید",
+      "present": "شکوه"
+    },
+    {
+      "infinitive": "شکیبیدن",
+      "past": "شکیبید",
+      "present": "شکیب"
+    },
+    {
+      "infinitive": "شکیفتن",
+      "past": "شکیفت",
+      "present": "شکیب"
+    },
+    {
+      "infinitive": "شگافیدن",
+      "past": "شگافید",
+      "present": "شگاف"
+    },
+    {
+      "infinitive": "شگفتن",
+      "past": "شگفت",
+      "present": "شگف"
+    },
+    {
+      "infinitive": "شگفتیدن",
+      "past": "شگفتید",
+      "present": "شگفت"
+    },
+    {
+      "infinitive": "شماردن",
+      "past": "شمارد",
+      "present": "شمر"
     },
     {
       "infinitive": "شمردن",
@@ -521,9 +2226,49 @@
       "present": "شمار"
     },
     {
+      "infinitive": "شمیدن",
+      "past": "شمید",
+      "present": "شم"
+    },
+    {
+      "infinitive": "شناختن",
+      "past": "شناخت",
+      "present": "شناس"
+    },
+    {
+      "infinitive": "شناساندن",
+      "past": "شناساند",
+      "present": "شناسان"
+    },
+    {
+      "infinitive": "شنفتن",
+      "past": "شنفت",
+      "present": "شنو"
+    },
+    {
+      "infinitive": "شنگیدن",
+      "past": "شنگید",
+      "present": "شنگ"
+    },
+    {
+      "infinitive": "شنودن",
+      "past": "شنود",
+      "present": "شنو"
+    },
+    {
       "infinitive": "شنیدن",
       "past": "شنید",
       "present": "شنو"
+    },
+    {
+      "infinitive": "شیفتن",
+      "past": "شیفت",
+      "present": "شیب"
+    },
+    {
+      "infinitive": "صرفیدن",
+      "past": "صرفید",
+      "present": "صرف"
     },
     {
       "infinitive": "طلبیدن",
@@ -531,14 +2276,99 @@
       "present": "طلب"
     },
     {
+      "infinitive": "غارتیدن",
+      "past": "غارتید",
+      "present": "غارت"
+    },
+    {
+      "infinitive": "غازیدن",
+      "past": "غازید",
+      "present": "غاز"
+    },
+    {
+      "infinitive": "غاژیدن",
+      "past": "غاژید",
+      "present": "غاژ"
+    },
+    {
+      "infinitive": "غرمیدن",
+      "past": "غرمید",
+      "present": "غرم"
+    },
+    {
+      "infinitive": "غرنبیدن",
+      "past": "غرنبید",
+      "present": "غرنب"
+    },
+    {
       "infinitive": "غلطیدن",
       "past": "غلتید",
       "present": "غلت"
     },
     {
+      "infinitive": "غنجیدن",
+      "past": "غنجید",
+      "present": "غنج"
+    },
+    {
+      "infinitive": "غنودن",
+      "past": "غنود",
+      "present": "غنو"
+    },
+    {
+      "infinitive": "غوتیدن",
+      "past": "غوتید",
+      "present": "غوت"
+    },
+    {
+      "infinitive": "فاریدن",
+      "past": "فارید",
+      "present": "فار"
+    },
+    {
+      "infinitive": "فاژیدن",
+      "past": "فاژید",
+      "present": "فاژ"
+    },
+    {
+      "infinitive": "فراگرفتن",
+      "past": "فراگرفت",
+      "present": "فراگیر"
+    },
+    {
+      "infinitive": "فرجامیدن",
+      "past": "فرجامید",
+      "present": "فرجام"
+    },
+    {
+      "infinitive": "فرخمیدن",
+      "past": "فرخمید",
+      "present": "فرخم"
+    },
+    {
+      "infinitive": "فرساییدن",
+      "past": "فرسایید",
+      "present": "فرسا"
+    },
+    {
       "infinitive": "فرستادن",
       "past": "فرستاد",
       "present": "فرست"
+    },
+    {
+      "infinitive": "فرسودن",
+      "past": "فرسود",
+      "present": "فرسا"
+    },
+    {
+      "infinitive": "فرغاریدن",
+      "past": "فرغارید",
+      "present": "فرغار"
+    },
+    {
+      "infinitive": "فرکندن",
+      "past": "فرکند",
+      "present": "فرکن"
     },
     {
       "infinitive": "فرمودن",
@@ -551,6 +2381,41 @@
       "present": "فروش"
     },
     {
+      "infinitive": "فرورفتن",
+      "past": "فرورفت",
+      "present": "فرورو"
+    },
+    {
+      "infinitive": "فرهیختن",
+      "past": "فرهیخت",
+      "present": "فرهنج"
+    },
+    {
+      "infinitive": "فریفتن",
+      "past": "فریفت",
+      "present": "فریب"
+    },
+    {
+      "infinitive": "فریوریدن",
+      "past": "فریورید",
+      "present": "فریور"
+    },
+    {
+      "infinitive": "فزودن",
+      "past": "فزود",
+      "present": "فزای"
+    },
+    {
+      "infinitive": "فسردن",
+      "past": "فسرد",
+      "present": "فسر"
+    },
+    {
+      "infinitive": "فسوسیدن",
+      "past": "فسوسید",
+      "present": "فسوس"
+    },
+    {
       "infinitive": "فشاندن",
       "past": "فشاند",
       "present": "فشان"
@@ -561,9 +2426,54 @@
       "present": "فشار"
     },
     {
+      "infinitive": "فکندن",
+      "past": "فکند",
+      "present": "فکن"
+    },
+    {
+      "infinitive": "فلخمیدن",
+      "past": "فلخمید",
+      "present": "فلخم"
+    },
+    {
+      "infinitive": "فلخودن",
+      "past": "فلخود",
+      "present": "فلخای"
+    },
+    {
+      "infinitive": "فلخیدن",
+      "past": "فلخید",
+      "present": "فلخ"
+    },
+    {
+      "infinitive": "فلنجیدن",
+      "past": "فلنجید",
+      "present": "فلنج"
+    },
+    {
+      "infinitive": "فنودن",
+      "past": "فنود",
+      "present": "فنای"
+    },
+    {
+      "infinitive": "فهماندن",
+      "past": "فهماند",
+      "present": "فهمان"
+    },
+    {
       "infinitive": "فهمیدن",
       "past": "فهمید",
       "present": "فهم"
+    },
+    {
+      "infinitive": "قاپیدن",
+      "past": "قاپید",
+      "present": "قاپ"
+    },
+    {
+      "infinitive": "قبولاندن",
+      "past": "قبولاند",
+      "present": "قبولان"
     },
     {
       "infinitive": "کاستن",
@@ -571,9 +2481,24 @@
       "present": "کاه"
     },
     {
+      "infinitive": "کاشتن",
+      "past": "کاشت",
+      "present": "کار"
+    },
+    {
+      "infinitive": "کافتن",
+      "past": "کافت",
+      "present": "کاف"
+    },
+    {
       "infinitive": "کاویدن",
       "past": "کاوید",
       "present": "کاو"
+    },
+    {
+      "infinitive": "کپیدن",
+      "past": "کپید",
+      "present": "کپ"
     },
     {
       "infinitive": "کردن",
@@ -581,9 +2506,49 @@
       "present": "کن"
     },
     {
+      "infinitive": "کرشیدن",
+      "past": "کرشید",
+      "present": "کرش"
+    },
+    {
+      "infinitive": "کشاندن",
+      "past": "کشاند",
+      "present": "کشان"
+    },
+    {
+      "infinitive": "کشتن",
+      "past": "کشت",
+      "present": "کار"
+    },
+    {
       "infinitive": "کشیدن",
       "past": "کشید",
       "present": "کش"
+    },
+    {
+      "infinitive": "کفتن",
+      "past": "کفت",
+      "present": "کف"
+    },
+    {
+      "infinitive": "کفیدن",
+      "past": "کفید",
+      "present": "کف"
+    },
+    {
+      "infinitive": "کلوچیدن",
+      "past": "کلوچید",
+      "present": "کلوچ"
+    },
+    {
+      "infinitive": "کندن",
+      "past": "کند",
+      "present": "کن"
+    },
+    {
+      "infinitive": "کوبیدن",
+      "past": "کوبید",
+      "present": "کوب"
     },
     {
       "infinitive": "کوشیدن",
@@ -596,9 +2561,39 @@
       "present": "کوب"
     },
     {
+      "infinitive": "گالیدن",
+      "past": "گالید",
+      "present": "گال"
+    },
+    {
+      "infinitive": "گاییدن",
+      "past": "گایید",
+      "present": "گای"
+    },
+    {
+      "infinitive": "گداختن",
+      "past": "گداخت",
+      "present": "گداز"
+    },
+    {
+      "infinitive": "گدشتن",
+      "past": "گدشت",
+      "present": "گذر"
+    },
+    {
+      "infinitive": "گذاردن",
+      "past": "گذارد",
+      "present": "گذار"
+    },
+    {
       "infinitive": "گذاشتن",
       "past": "گذاشت",
       "present": "گذار"
+    },
+    {
+      "infinitive": "گذراندن",
+      "past": "گذراند",
+      "present": "گذران"
     },
     {
       "infinitive": "گذشتن",
@@ -606,14 +2601,29 @@
       "present": "گذر"
     },
     {
+      "infinitive": "گرازیدن",
+      "past": "گرازید",
+      "present": "گراز"
+    },
+    {
       "infinitive": "گرداندن",
       "past": "گرداند",
       "present": "گردان"
     },
     {
+      "infinitive": "گرزیدن",
+      "past": "گرزید",
+      "present": "گرز"
+    },
+    {
       "infinitive": "گرفتن",
       "past": "گرفت",
       "present": "گیر"
+    },
+    {
+      "infinitive": "گرویدن",
+      "past": "گروید",
+      "present": "گرو"
     },
     {
       "infinitive": "گریاندن",
@@ -631,9 +2641,74 @@
       "present": "گری"
     },
     {
+      "infinitive": "گزاردن",
+      "past": "گزارد",
+      "present": "گزار"
+    },
+    {
+      "infinitive": "گزیدن",
+      "past": "گزید",
+      "present": "گز"
+    },
+    {
+      "infinitive": "گزیردن",
+      "past": "گزیرد",
+      "present": "گزیر"
+    },
+    {
+      "infinitive": "گزیریدن",
+      "past": "گزیرید",
+      "present": "گزیر"
+    },
+    {
+      "infinitive": "گساردن",
+      "past": "گسارد",
+      "present": "گسار"
+    },
+    {
+      "infinitive": "گستراندن",
+      "past": "گستراند",
+      "present": "گستران"
+    },
+    {
+      "infinitive": "گستردن",
+      "past": "گسترد",
+      "present": "گستر"
+    },
+    {
+      "infinitive": "گسستن",
+      "past": "گسست",
+      "present": "گسل"
+    },
+    {
+      "infinitive": "گسیختن",
+      "past": "گسیخت",
+      "present": "گسل"
+    },
+    {
+      "infinitive": "گسیلاندن",
+      "past": "گسیلاند",
+      "present": "گسیلان"
+    },
+    {
+      "infinitive": "گسیلیدن",
+      "past": "گسیلید",
+      "present": "گسیل"
+    },
+    {
+      "infinitive": "گشادن",
+      "past": "گشاد",
+      "present": "گشا"
+    },
+    {
       "infinitive": "گشتن",
       "past": "گشت",
       "present": "گرد"
+    },
+    {
+      "infinitive": "گشودن",
+      "past": "گشود",
+      "present": "گشا"
     },
     {
       "infinitive": "گفتن",
@@ -649,9 +2724,29 @@
       ]
     },
     {
+      "infinitive": "گلاندن",
+      "past": "گلاند",
+      "present": "گلان"
+    },
+    {
+      "infinitive": "گلانیدن",
+      "past": "گلانید",
+      "present": "گلان"
+    },
+    {
       "infinitive": "گماردن",
       "past": "گمارد",
       "present": "گمار"
+    },
+    {
+      "infinitive": "گماشتن",
+      "past": "گماشت",
+      "present": "گمار"
+    },
+    {
+      "infinitive": "گمیختن",
+      "past": "گمیخت",
+      "present": "گمیز"
     },
     {
       "infinitive": "گنجیدن",
@@ -659,9 +2754,89 @@
       "present": "گنج"
     },
     {
+      "infinitive": "گندادن",
+      "past": "گنداد",
+      "present": "گند"
+    },
+    {
+      "infinitive": "گندن",
+      "past": "گند",
+      "present": "گن"
+    },
+    {
+      "infinitive": "گندیدن",
+      "past": "گندید",
+      "present": "گند"
+    },
+    {
+      "infinitive": "گواژیدن",
+      "past": "گواژید",
+      "present": "گواژ"
+    },
+    {
+      "infinitive": "گوالن",
+      "past": "گوال",
+      "present": "گوال"
+    },
+    {
+      "infinitive": "گوالیدن",
+      "past": "گوالید",
+      "present": "گوال"
+    },
+    {
+      "infinitive": "گوزیدن",
+      "past": "گوزید",
+      "present": "گوز"
+    },
+    {
+      "infinitive": "گوشیدن",
+      "past": "گوشید",
+      "present": "گوش"
+    },
+    {
+      "infinitive": "گیجیدن",
+      "past": "گیجید",
+      "present": "گیج"
+    },
+    {
+      "infinitive": "لابیدن",
+      "past": "لابید",
+      "present": "لاب"
+    },
+    {
+      "infinitive": "لاشیدن",
+      "past": "لاشید",
+      "present": "لاش"
+    },
+    {
+      "infinitive": "لاغریدن",
+      "past": "لاغرید",
+      "present": "لاغر"
+    },
+    {
+      "infinitive": "لافیدن",
+      "past": "لافید",
+      "present": "لاف"
+    },
+    {
+      "infinitive": "لخشیدن",
+      "past": "لخشید",
+      "present": "لخش"
+    },
+    {
       "infinitive": "لرزیدن",
       "past": "لرزید",
       "present": "لرز"
+    },
+    {
+      "infinitive": "لستن",
+      "past": "لست",
+      "present": "لس"
+    },
+    {
+      "infinitive": "لشتن",
+      "past": "لشت",
+      "present": "لش"
     },
     {
       "infinitive": "لغزاندن",
@@ -674,9 +2849,144 @@
       "present": "لغز"
     },
     {
+      "infinitive": "لمباندن",
+      "past": "لمباند",
+      "present": "لمبان"
+    },
+    {
+      "infinitive": "لمبیدن",
+      "past": "لمبید",
+      "present": "لمب"
+    },
+    {
+      "infinitive": "لنجیدن",
+      "past": "لنجید",
+      "present": "لنج"
+    },
+    {
+      "infinitive": "لندیدن",
+      "past": "لندید",
+      "present": "لند"
+    },
+    {
+      "infinitive": "لنگیدن",
+      "past": "لنگید",
+      "present": "لنگ"
+    },
+    {
+      "infinitive": "لهیدن",
+      "past": "لهید",
+      "present": "له"
+    },
+    {
+      "infinitive": "لیسیدن",
+      "past": "لیسید",
+      "present": "لیس"
+    },
+    {
+      "infinitive": "لیشتن",
+      "past": "لیشت",
+      "present": "لیس"
+    },
+    {
+      "infinitive": "ماسیدن",
+      "past": "ماسید",
+      "present": "ماس"
+    },
+    {
+      "infinitive": "مالاندن",
+      "past": "مالاند",
+      "present": "مالان"
+    },
+    {
+      "infinitive": "مالیدن",
+      "past": "مالید",
+      "present": "مال"
+    },
+    {
       "infinitive": "ماندن",
       "past": "ماند",
       "present": "مان"
+    },
+    {
+      "infinitive": "مانستن",
+      "past": "مانست",
+      "present": "مان"
+    },
+    {
+      "infinitive": "مانیدن",
+      "past": "مانید",
+      "present": "مان"
+    },
+    {
+      "infinitive": "مردن",
+      "past": "مرد",
+      "present": "میر"
+    },
+    {
+      "infinitive": "مشتن",
+      "past": "مشت",
+      "present": "مال"
+    },
+    {
+      "infinitive": "مولیدن",
+      "past": "مولید",
+      "present": "مول"
+    },
+    {
+      "infinitive": "موندن",
+      "past": "موند",
+      "present": "مون"
+    },
+    {
+      "infinitive": "موییدن",
+      "past": "مویید",
+      "present": "موی"
+    },
+    {
+      "infinitive": "میراندن",
+      "past": "میراند",
+      "present": "میران"
+    },
+    {
+      "infinitive": "میزیدن",
+      "past": "میزید",
+      "present": "میز"
+    },
+    {
+      "infinitive": "نازیدن",
+      "past": "نازید",
+      "present": "ناز"
+    },
+    {
+      "infinitive": "ناسیدن",
+      "past": "ناسید",
+      "present": "ناس"
+    },
+    {
+      "infinitive": "نالیدن",
+      "past": "نالید",
+      "present": "نال"
+    },
+    {
+      "infinitive": "نامیدن",
+      "past": "نامید",
+      "present": "نام"
+    },
+    {
+      "infinitive": "ناویدن",
+      "past": "ناوید",
+      "present": "ناو"
+    },
+    {
+      "infinitive": "نشاختن",
+      "past": "نشاخت",
+      "present": "نشاز"
+    },
+    {
+      "infinitive": "نشاستن",
+      "past": "نشاست",
+      "present": "نشا"
     },
     {
       "infinitive": "نشاندن",
@@ -689,6 +2999,16 @@
       "present": "نشین"
     },
     {
+      "infinitive": "نغزیدن",
+      "past": "نغزید",
+      "present": "نغز"
+    },
+    {
+      "infinitive": "نفریدن",
+      "past": "نفرید",
+      "present": "نفرین"
+    },
+    {
       "infinitive": "نگاشتن",
       "past": "نگاشت",
       "present": "نگار"
@@ -697,6 +3017,11 @@
       "infinitive": "نگریستن",
       "past": "نگریست",
       "present": "نگر"
+    },
+    {
+      "infinitive": "نگندن",
+      "past": "نگند",
+      "present": "نگن"
     },
     {
       "infinitive": "نمودن",
@@ -710,6 +3035,16 @@
         "نمایید",
         "نمایند"
       ]
+    },
+    {
+      "infinitive": "نواختن",
+      "past": "نواخت",
+      "present": "نواز"
+    },
+    {
+      "infinitive": "نوردیدن",
+      "past": "نوردید",
+      "present": "نورد"
     },
     {
       "infinitive": "نوشتن",
@@ -728,14 +3063,279 @@
       "present": "نه"
     },
     {
+      "infinitive": "نهاندن",
+      "past": "نهاند",
+      "present": "نهان"
+    },
+    {
+      "infinitive": "نهشتن",
+      "past": "نهشت",
+      "present": "نه"
+    },
+    {
+      "infinitive": "نهفتن",
+      "past": "نهفت",
+      "present": "نهنب"
+    },
+    {
+      "infinitive": "نهیبیدن",
+      "past": "نهیبید",
+      "present": "نهیب"
+    },
+    {
+      "infinitive": "نیازیدنن",
+      "past": "نیازیدن",
+      "present": "نیاز"
+    },
+    {
+      "infinitive": "نیشیدن",
+      "past": "نیشید",
+      "present": "نیش"
+    },
+    {
+      "infinitive": "نیوشیدن",
+      "past": "نیوشید",
+      "present": "نیوش"
+    },
+    {
+      "infinitive": "وابردن",
+      "past": "وابرد",
+      "present": "وابر"
+    },
+    {
+      "infinitive": "وابستن",
+      "past": "وابست",
+      "present": "وابند"
+    },
+    {
+      "infinitive": "واپریدن",
+      "past": "واپرید",
+      "present": "ورپر"
+    },
+    {
+      "infinitive": "واخواستن",
+      "past": "واخواست",
+      "present": "واخواه"
+    },
+    {
+      "infinitive": "واخواندن",
+      "past": "واخواند",
+      "present": "واخوان"
+    },
+    {
+      "infinitive": "واخیدن",
+      "past": "واخید",
+      "present": "واخ"
+    },
+    {
+      "infinitive": "وادادن",
+      "past": "واداد",
+      "present": "واده"
+    },
+    {
+      "infinitive": "وارسیدن",
+      "past": "وارسید",
+      "present": "وارس"
+    },
+    {
+      "infinitive": "واریدن",
+      "past": "وارید",
+      "present": "وار"
+    },
+    {
+      "infinitive": "وازدن",
+      "past": "وازد",
+      "present": "وازن"
+    },
+    {
+      "infinitive": "واساختن",
+      "past": "واساخت",
+      "present": "واساز"
+    },
+    {
+      "infinitive": "واسپردن",
+      "past": "واسپرد",
+      "present": "واسپر"
+    },
+    {
+      "infinitive": "واسوختن",
+      "past": "واسوخت",
+      "present": "واسوز"
+    },
+    {
+      "infinitive": "واشکافتن",
+      "past": "واشکافت",
+      "present": "واشکاف"
+    },
+    {
+      "infinitive": "واشمردن",
+      "past": "واشمرد",
+      "present": "واشمر"
+    },
+    {
+      "infinitive": "واشمیدن",
+      "past": "واشمید",
+      "present": "واشم"
+    },
+    {
+      "infinitive": "واشناختن",
+      "past": "واشناخت",
+      "present": "واشناس"
+    },
+    {
+      "infinitive": "واکاویدن",
+      "past": "واکاوید",
+      "present": "واکاو"
+    },
+    {
+      "infinitive": "واکشیدن",
+      "past": "واکشید",
+      "present": "واکش"
+    },
+    {
+      "infinitive": "واکوفتن",
+      "past": "واکوفت",
+      "present": "واکوب"
+    },
+    {
+      "infinitive": "واگذاشتن",
+      "past": "واگذاشت",
+      "present": "واگذار"
+    },
+    {
+      "infinitive": "واگفتن",
+      "past": "واگفت",
+      "present": "واگوی"
+    },
+    {
+      "infinitive": "واگندن",
+      "past": "واگند",
+      "present": "واگن"
+    },
+    {
+      "infinitive": "وانهادن",
+      "past": "وانهاد",
+      "present": "وانه"
+    },
+    {
+      "infinitive": "واهشتن",
+      "past": "واهشت",
+      "present": "واهل"
+    },
+    {
+      "infinitive": "ورافتادن",
+      "past": "ورافتاد",
+      "present": "ورافت"
+    },
+    {
+      "infinitive": "ورانداختن",
+      "past": "ورانداخت",
+      "present": "ورانداز"
+    },
+    {
+      "infinitive": "ورتیدن",
+      "past": "ورتید",
+      "present": "ورت"
+    },
+    {
+      "infinitive": "وردیدن",
+      "past": "وردید",
+      "present": "ورد"
+    },
+    {
+      "infinitive": "وررفتن",
+      "past": "وررفت",
+      "present": "وررو"
+    },
+    {
+      "infinitive": "ورزیدن",
+      "past": "ورزید",
+      "present": "ورز"
+    },
+    {
+      "infinitive": "ورنگریستن",
+      "past": "ورنگریست",
+      "present": "ورنگر"
+    },
+    {
       "infinitive": "وزیدن",
       "past": "وزید",
       "present": "وز"
     },
     {
+      "infinitive": "وشتن",
+      "past": "وشت",
+      "present": "ورد"
+    },
+    {
+      "infinitive": "وشکردن",
+      "past": "وشکرد",
+      "present": "وشکر"
+    },
+    {
+      "infinitive": "وشکریدن",
+      "past": "وشکرید",
+      "present": "وشکر"
+    },
+    {
+      "infinitive": "وشکولیدن",
+      "past": "وشکولید",
+      "present": "وشکول"
+    },
+    {
+      "infinitive": "ویراستن",
+      "past": "ویراست",
+      "present": "ویرای"
+    },
+    {
+      "infinitive": "هراسیدن",
+      "past": "هراسید",
+      "present": "هراس"
+    },
+    {
+      "infinitive": "هشتن",
+      "past": "هشت",
+      "present": "هل"
+    },
+    {
+      "infinitive": "هلیدن",
+      "past": "هلید",
+      "present": "هل"
+    },
+    {
+      "infinitive": "یابیدن",
+      "past": "یابید",
+      "present": "یاب"
+    },
+    {
+      "infinitive": "یاختن",
+      "past": "یاخت",
+      "present": "یاز"
+    },
+    {
+      "infinitive": "یارستن",
+      "past": "یارست",
+      "present": "یار"
+    },
+    {
+      "infinitive": "یازیدن",
+      "past": "یازید",
+      "present": "یاز"
+    },
+    {
       "infinitive": "یافتن",
       "past": "یافت",
       "present": "یاب"
+    },
+    {
+      "infinitive": "یوختن",
+      "past": "یوخت",
+      "present": "یوز"
+    },
+    {
+      "infinitive": "یوزیدن",
+      "past": "یوزید",
+      "present": "یوز"
     }
   ]
 }
