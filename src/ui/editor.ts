@@ -46,9 +46,8 @@ export function renderWorkspace(state: AppState): string {
 
   const compareHtml = res && state.compare ? buildCompareHtml(state.input, res.changes) : null;
 
-  const inputBody = compareHtml
-    ? `<pre class="editor-area compare-view" id="input-view" data-input="main" contenteditable="true" tabindex="0" aria-label="متن اصلی با علامت‌گذاری" dir="rtl" lang="fa">${compareHtml.oldHtml || '<span class="muted">(متن خالی)</span>'}</pre>`
-    : `<textarea
+  // The input is always a plain textarea, so editing keeps newlines and spaces intact.
+  const inputBody = `<textarea
             id="input-text"
             data-input="main"
             class="editor-area"
