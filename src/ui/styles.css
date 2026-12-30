@@ -105,6 +105,16 @@ body {
   line-height: 1.8;
   -webkit-font-smoothing: antialiased;
   text-rendering: optimizeLegibility;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+#app {
+  flex: 1 0 auto;
+  display: flex;
+  flex-direction: column;
+  width: 100%;
 }
 
 h1,
@@ -167,17 +177,27 @@ code {
 /* ------------------------------------------------------------------ layout */
 
 .app-shell {
-  max-width: 1240px;
-  margin: 0 auto;
-  padding: 18px 20px 48px;
+  flex: 1 0 auto;
+  display: flex;
+  flex-direction: column;
+  width: 100%;
 }
 
 .topbar {
+  width: 100%;
+  margin-bottom: 32px;
+  background: var(--surface);
+  border-bottom: 1px solid var(--border);
+}
+
+.topbar-inner {
   display: flex;
   align-items: center;
   gap: 18px;
   flex-wrap: wrap;
-  padding: 10px 0 18px;
+  max-width: 1240px;
+  margin: 0 auto;
+  padding: 12px 20px;
 }
 
 .brand {
@@ -313,25 +333,42 @@ code {
 }
 
 .content {
-  min-height: 60vh;
+  flex: 1 0 auto;
+  width: 100%;
+  max-width: 1240px;
+  margin: 0 auto;
+  padding: 0 20px;
 }
 
 .footer {
+  width: 100%;
+  margin-top: 40px;
+  background: var(--surface);
+  border-top: 1px solid var(--border);
+  color: var(--muted);
+  font-size: 12.5px;
+}
+
+.footer-inner {
   display: flex;
   justify-content: space-between;
   flex-wrap: wrap;
   gap: 8px;
-  margin-top: 40px;
-  padding-top: 16px;
-  border-top: 1px solid var(--border);
-  color: var(--muted);
-  font-size: 12.5px;
+  max-width: 1240px;
+  margin: 0 auto;
+  padding: 10px 20px;
 }
 
 .footer span {
   display: inline-flex;
   align-items: center;
   gap: 6px;
+}
+
+.footer-links {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
 }
 
 .footer a,
@@ -346,6 +383,10 @@ code {
 .footer a:hover,
 .footer-link:hover {
   color: var(--primary-bg);
+}
+
+.footer-icon-link {
+  line-height: 0;
 }
 
 /* ------------------------------------------------------------------ buttons */
@@ -1935,18 +1976,22 @@ code {
 }
 
 @media (max-width: 720px) {
-  .app-shell {
-    padding: 12px 12px 36px;
+  .topbar {
+    margin-bottom: 18px;
   }
 
-  .topbar {
-    gap: 10px;
-    padding-bottom: 12px;
-  }
-
-  .topbar {
+  .topbar-inner {
     flex-wrap: nowrap;
     gap: 10px;
+    padding: 10px 12px;
+  }
+
+  .content {
+    padding: 0 12px;
+  }
+
+  .footer-inner {
+    padding: 10px 12px;
   }
 
   .brand {

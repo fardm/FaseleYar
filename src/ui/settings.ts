@@ -165,11 +165,6 @@ export function renderSettingsTab(state: AppState): string {
       : renderGeneralTab(state);
   return `
     <section class="tab-panel" aria-label="تنظیمات">
-      <div class="section-head">
-        <div class="section-title">
-          <h2>${icon("settings", 20)} تنظیمات</h2>
-        </div>
-      </div>
       <div class="subtabs" role="tablist" aria-label="بخش‌های تنظیمات">
         ${SETTINGS_TABS.map(
           (t) => `

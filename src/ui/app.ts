@@ -553,16 +553,17 @@ function renderHeader(): string {
   const inSettings = state.tab === "settings";
   return `
     <header class="topbar">
-      <div class="brand">
-        <div class="brand-mark">${icon("textCursorInput", 22)}</div>
-        <div class="brand-text">
-          <h1>فاصله‌یار</h1>
-          <p class="brand-sub">اصلاح‌گر نیم‌فاصله و فاصله‌گذاری فارسی</p>
+      <div class="topbar-inner">
+        <div class="brand">
+          <div class="brand-mark">${icon("textCursorInput", 22)}</div>
+          <div class="brand-text">
+            <h1>فاصله‌یار</h1>
+          </div>
         </div>
+        <button class="btn btn-soft header-btn" data-action="set-tab" data-tab="${inSettings ? "workspace" : "settings"}">
+          ${inSettings ? `${icon("arrowRight", 16)} بازگشت به صفحه اصلی` : `${icon("settings", 16)} تنظیمات`}
+        </button>
       </div>
-      <button class="btn btn-soft header-btn" data-action="set-tab" data-tab="${inSettings ? "workspace" : "settings"}">
-        ${inSettings ? `${icon("arrowRight", 16)} بازگشت به صفحه اصلی` : `${icon("settings", 16)} تنظیمات`}
-      </button>
     </header>`;
 }
 
@@ -597,8 +598,14 @@ function renderAppHtml(): string {
       ${renderHeader()}
       <main class="content">${renderCurrentTab()}</main>
       <footer class="footer">
-        <span>${icon("shieldCheck", 14)} کاملاً آفلاین · بدون سرور · بدون ارسال متن</span>
-        <a class="footer-link" href="https://github.com/fardm/FaseleYar" target="_blank" rel="noopener noreferrer">${icon("github", 14)} گیت هاب</a>
+        <div class="footer-inner" dir="ltr">
+          <span>© ${new Date().getFullYear()} FaseleYar</span>
+          <div class="footer-links">
+            <a class="footer-link footer-icon-link" href="https://github.com/fardm/FaseleYar" target="_blank" rel="noopener noreferrer" aria-label="گیت هاب" title="گیت هاب">${icon("github", 16)}</a>
+            <a class="footer-link footer-icon-link" href="https://t.me/ifard_ir/" target="_blank" rel="noopener noreferrer" aria-label="تلگرام" title="تلگرام">${icon("send", 16)}</a>
+            <a class="footer-link footer-icon-link" href="https://coffeete.ir/ifard" target="_blank" rel="noopener noreferrer" aria-label="دونیت" title="دونیت">${icon("heart", 16)}</a>
+          </div>
+        </div>
       </footer>
     </div>
     ${renderSaveModal()}`;
