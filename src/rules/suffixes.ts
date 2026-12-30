@@ -1,6 +1,8 @@
 import { CONF_HIGH, CONF_MEDIUM } from "../core/confidence";
 import {
   ADJECTIVES,
+  EZAFE_PRONOUNCED_HE,
+  EZAFE_SILENT_HE,
   NO_COMPARATIVE_SUFFIX,
   NO_PLURAL_BASE,
   NO_PLURAL_SUFFIX,
@@ -17,7 +19,14 @@ const STOP_BASE = new Set([
 ]);
 
 const PLURAL_SUFFIXES = ["هایی", "های", "ها"];
+/** Plural suffix tokens, also with a possessive enclitic (هایشان، هایش، ...). */
+const PLURAL_SUFFIX_TOKENS = new Set([
+  "هایی", "های", "ها",
+  "هایم", "هایت", "هایش", "هایمان", "هایتان", "هایشان",
+]);
 const COMPARATIVE_SUFFIXES = ["ترین", "تر"];
+/** Standalone possessive/copula enclitics after words ending in ه or ی. */
+const ENCLITICS = ["اش", "ام", "ات", "مان", "تان", "شان", "اند"];
 
 /** Persian letters that do not connect to the following letter. */
 const NON_CONNECTING_ENDINGS = new Set([
@@ -53,14 +62,14 @@ export function collectSuffixEdits(working: string, tokens: Token[]): Edit[] {
     const text = tok.text;
 
     // ---------- Spaced suffixes: previous token + space + suffix token ----------
-    if (PLURAL_SUFFIXES.includes(text) || COMPARATIVE_SUFFIXES.includes(text)) {
+    if (PLURAL_SUFFIX_TOKENS.has(text) || COMPARATIVE_SUFFIXES.includes(text)) {
       const prev = tokens[i - 1];
       if (!prev || prev.protected) continue;
       if (!gapIsSpaces(working, prev, tok)) continue;
       const base = prev.text;
       if (base.includes(ZWNJ) || base.length < 2 || !isPersianWord(base)) continue;
 
-      if (PLURAL_SUFFIXES.includes(text)) {
+      if (PLURAL_SUFFIX_TOKENS.has(text)) {
         if (STOP_BASE.has(stripKey(base))) continue;
         if (NO_PLURAL_SUFFIX.has(stripKey(base + text))) continue;
         edits.push({
@@ -226,6 +235,33 @@ export function collectSuffixEdits(working: string, tokens: Token[]): Edit[] {
         break;
       }
     }
+  }
+
+  // ---------- Spaced enclitics: قدیمی اش → قدیمی‌اش، بوده اند → بوده‌اند ----------
+  for (let i = 0; i < tokens.length; i++) {
+    const tok = tokens[i];
+    if (tok.protected) continue;
+    if (!ENCLITICS.includes(tok.text)) continue;
+    const prev = tokens[i - 1];
+    if (!prev || prev.protected) continue;
+    if (!gapIsSpaces(working, prev, tok)) continue;
+    const base = prev.text;
+    if (base.includes(ZWNJ) || base.length < 2 || !isPersianWord(base)) continue;
+    const endsHe = base.endsWith("ه");
+    const endsYe = base.endsWith("ی");
+    if (!endsHe && !endsYe) continue;
+    if (endsHe && EZAFE_PRONOUNCED_HE.has(stripKey(base))) continue;
+    if (tok.text === "اند" && !endsHe) continue;
+    const known = endsYe || EZAFE_SILENT_HE.has(stripKey(base));
+    edits.push({
+      start: prev.start,
+      end: tok.end,
+      replacement: base + ZWNJ + tok.text,
+      category: "suffix",
+      confidence: known ? CONF_HIGH : CONF_MEDIUM,
+      rule: known ? "enclitic-spaced" : "enclitic-spaced-suggestion",
+      priority: 40,
+    });
   }
 
   return edits;

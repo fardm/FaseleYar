@@ -43,23 +43,44 @@ export function collectPrefixEdits(working: string, tokens: Token[]): Edit[] {
     if (text.includes(ZWNJ)) continue;
     if (colloquialNonVerbs.has(text)) continue;
 
-    // 1. Attached form
+    // 1. Attached form (also with a verb preverb, e.g. برمیگشتیم)
     let prefix: string | null = null;
+    let preverbAttached = false;
     if (text.startsWith("نمی")) prefix = "نمی";
     else if (text.startsWith("می")) prefix = "می";
+    else {
+      for (const pv of PREVERBS) {
+        if (text.startsWith(pv + "نمی")) {
+          prefix = pv + "نمی";
+          preverbAttached = true;
+          break;
+        }
+        if (text.startsWith(pv + "می")) {
+          prefix = pv + "می";
+          preverbAttached = true;
+          break;
+        }
+      }
+    }
     if (prefix && text.length > prefix.length + 1) {
       const rest = text.slice(prefix.length);
       const formal = isVerbForm(rest, forms);
-      const colloquial = !formal && colloquialForms.has(rest);
+      const colloquial = !preverbAttached && !formal && colloquialForms.has(rest);
       if (formal || colloquial) {
-        const isAmbiguous = formal ? false : colloquialAmbiguous.has(rest);
+        const isAmbiguous = colloquialAmbiguous.has(rest);
         edits.push({
           start: tok.start,
           end: tok.end,
           replacement: prefix + ZWNJ + rest,
           category: "prefix",
           confidence: isAmbiguous ? CONF_MEDIUM : CONF_HIGH,
-          rule: formal ? "prefix-attached" : isAmbiguous ? "prefix-colloquial-suggestion" : "prefix-colloquial-attached",
+          rule: formal
+            ? isAmbiguous
+              ? "prefix-ambiguous-suggestion"
+              : "prefix-attached"
+            : isAmbiguous
+              ? "prefix-colloquial-suggestion"
+              : "prefix-colloquial-attached",
           priority: 50,
         });
         continue;
