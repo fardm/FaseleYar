@@ -13,6 +13,11 @@
       "present": "آسای"
     },
     {
+      "infinitive": "آشامیدن",
+      "past": "آشامید",
+      "present": "آشام"
+    },
+    {
       "infinitive": "آشفتن",
       "past": "آشفت",
       "present": "آشوب"
@@ -34,6 +39,11 @@
         "آیید",
         "آیند"
       ]
+    },
+    {
+      "infinitive": "آموختن",
+      "past": "آموخت",
+      "present": "آموز"
     },
     {
       "infinitive": "آمیختن",
@@ -64,6 +74,11 @@
       "infinitive": "انداختن",
       "past": "انداخت",
       "present": "انداز"
+    },
+    {
+      "infinitive": "اندیشیدن",
+      "past": "اندیشید",
+      "present": "اندیش"
     },
     {
       "infinitive": "انگیختن",
@@ -119,6 +134,11 @@
       "infinitive": "بوییدن",
       "past": "بویید",
       "present": "بوی"
+    },
+    {
+      "infinitive": "پختن",
+      "past": "پخت",
+      "present": "پز"
     },
     {
       "infinitive": "پذیرفتن",
@@ -291,6 +311,11 @@
       "present": "دم"
     },
     {
+      "infinitive": "دوختن",
+      "past": "دوخت",
+      "present": "دوز"
+    },
+    {
       "infinitive": "دویدن",
       "past": "دوید",
       "present": "دو"
@@ -366,6 +391,11 @@
       "present": "ستای"
     },
     {
+      "infinitive": "سنجیدن",
+      "past": "سنجید",
+      "present": "سنج"
+    },
+    {
       "infinitive": "سوختن",
       "past": "سوخت",
       "present": "سوز"
@@ -388,7 +418,7 @@
     {
       "infinitive": "شمردن",
       "past": "شمرد",
-      "present": "شمر"
+      "present": "شمار"
     },
     {
       "infinitive": "شنیدن",

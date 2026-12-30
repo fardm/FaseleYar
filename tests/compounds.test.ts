@@ -49,12 +49,12 @@ describe("compound rule", () => {
   });
 
   it("does not touch spaced forms that are not in the dictionary", () => {
-    const text = "دانش آموزان کتاب ها را بردند";
+    const text = "معلم ها کتاب ها را بردند";
     const res = fix(text);
-    // دانش آموزان is not a dictionary entry; کتاب ها is a suffix rule
-    expect(res.text).toBe("دانش آموزان کتاب‌ها را بردند");
+    // معلم ها is not a dictionary entry; both ها are suffix rules
+    expect(res.text).toBe("معلم‌ها کتاب‌ها را بردند");
     expect(res.stats.compounds).toBe(0);
-    expect(res.stats.suffixes).toBe(1);
+    expect(res.stats.suffixes).toBe(2);
   });
 
   it("is idempotent on compound outputs", () => {
