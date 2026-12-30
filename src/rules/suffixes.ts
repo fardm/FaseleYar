@@ -1,6 +1,7 @@
 import { CONF_HIGH, CONF_MEDIUM } from "../core/confidence";
 import {
   ADJECTIVES,
+  COMPOUND_MAP,
   EZAFE_PRONOUNCED_HE,
   EZAFE_SILENT_HE,
   NO_COMPARATIVE_SUFFIX,
@@ -67,9 +68,11 @@ export function collectSuffixEdits(working: string, tokens: Token[]): Edit[] {
       if (!prev || prev.protected) continue;
       if (!gapIsSpaces(working, prev, tok)) continue;
       const base = prev.text;
-      if (base.includes(ZWNJ) || base.length < 2 || !isPersianWord(base)) continue;
+      if (base.length < 2 || !isPersianWord(base)) continue;
+      const baseHasZwnj = base.includes(ZWNJ);
 
       if (PLURAL_SUFFIX_TOKENS.has(text)) {
+        if (baseHasZwnj) continue;
         if (STOP_BASE.has(stripKey(base))) continue;
         if (NO_PLURAL_SUFFIX.has(stripKey(base + text))) continue;
         edits.push({
@@ -85,6 +88,48 @@ export function collectSuffixEdits(working: string, tokens: Token[]): Edit[] {
       }
 
       // تر / ترین
+      // A base that already has ZWNJ (e.g. «کم‌جمعیت ترین») is known from the adjective list.
+      if (baseHasZwnj) {
+        if (NO_COMPARATIVE_SUFFIX.has(stripKey(base + text))) continue;
+        if (ADJECTIVES.has(stripKey(base))) {
+          edits.push({
+            start: prev.start,
+            end: tok.end,
+            replacement: base + suffixSeparator(base) + text,
+            category: "suffix",
+            confidence: CONF_HIGH,
+            rule: "suffix-spaced",
+            priority: 40,
+          });
+        }
+        continue;
+      }
+
+      // A two-word compound base (e.g. «کم جمعیت ترین»، «کم رنگ تر»).
+      const beforeBase = tokens[i - 2];
+      if (
+        beforeBase &&
+        !beforeBase.protected &&
+        !beforeBase.text.includes(ZWNJ) &&
+        beforeBase.text.length >= 2 &&
+        isPersianWord(beforeBase.text) &&
+        gapIsSpaces(working, beforeBase, prev)
+      ) {
+        const compForm = COMPOUND_MAP.get(stripKey(beforeBase.text + base));
+        if (compForm && ADJECTIVES.has(stripKey(compForm))) {
+          edits.push({
+            start: beforeBase.start,
+            end: tok.end,
+            replacement: compForm + suffixSeparator(compForm) + text,
+            category: "suffix",
+            confidence: CONF_HIGH,
+            rule: "suffix-spaced",
+            priority: 65,
+          });
+          continue;
+        }
+      }
+
       const joinedWhole = stripKey(base + text);
       if (NO_COMPARATIVE_SUFFIX.has(joinedWhole)) {
         // lexicalised forms such as بهتر، بیشتر، کمترین stay joined

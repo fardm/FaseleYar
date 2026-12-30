@@ -126,6 +126,11 @@
       "present": "بند"
     },
     {
+      "infinitive": "بلعیدن",
+      "past": "بلعید",
+      "present": "بلع"
+    },
+    {
       "infinitive": "بودن",
       "past": "بود",
       "present": "باش"
@@ -136,6 +141,11 @@
       "present": "بوی"
     },
     {
+      "infinitive": "پاشیدن",
+      "past": "پاشید",
+      "present": "پاش"
+    },
+    {
       "infinitive": "پختن",
       "past": "پخت",
       "present": "پز"
@@ -144,6 +154,11 @@
       "infinitive": "پذیرفتن",
       "past": "پذیرفت",
       "present": "پذیر"
+    },
+    {
+      "infinitive": "پراندن",
+      "past": "پراند",
+      "present": "پران"
     },
     {
       "infinitive": "پرداختن",
@@ -176,9 +191,19 @@
       "present": "پوش"
     },
     {
+      "infinitive": "پیچیدن",
+      "past": "پیچید",
+      "present": "پیچ"
+    },
+    {
       "infinitive": "پیمودن",
       "past": "پیمود",
       "present": "پیمای"
+    },
+    {
+      "infinitive": "تاباندن",
+      "past": "تاباند",
+      "present": "تابان"
     },
     {
       "infinitive": "تابیدن",
@@ -189,6 +214,11 @@
       "infinitive": "تافتن",
       "past": "تافت",
       "present": "تاب"
+    },
+    {
+      "infinitive": "تراشیدن",
+      "past": "تراشید",
+      "present": "تراش"
     },
     {
       "infinitive": "ترساندن",
@@ -221,9 +251,19 @@
       "present": "جوش"
     },
     {
+      "infinitive": "چرخاندن",
+      "past": "چرخاند",
+      "present": "چرخان"
+    },
+    {
       "infinitive": "چرخیدن",
       "past": "چرخید",
       "present": "چرخ"
+    },
+    {
+      "infinitive": "چسباندن",
+      "past": "چسباند",
+      "present": "چسبان"
     },
     {
       "infinitive": "چسبیدن",
@@ -244,6 +284,11 @@
       "infinitive": "خریدن",
       "past": "خرید",
       "present": "خر"
+    },
+    {
+      "infinitive": "خشکاندن",
+      "past": "خشکاند",
+      "present": "خشکان"
     },
     {
       "infinitive": "خندیدن",
@@ -326,6 +371,11 @@
       "present": "بین"
     },
     {
+      "infinitive": "راندن",
+      "past": "راند",
+      "present": "ران"
+    },
+    {
       "infinitive": "ربودن",
       "past": "ربود",
       "present": "ربای"
@@ -399,6 +449,11 @@
       "infinitive": "سوختن",
       "past": "سوخت",
       "present": "سوز"
+    },
+    {
+      "infinitive": "سوزاندن",
+      "past": "سوزاند",
+      "present": "سوزان"
     },
     {
       "infinitive": "شدن",
@@ -549,9 +604,19 @@
       "present": "گمار"
     },
     {
+      "infinitive": "گنجیدن",
+      "past": "گنجید",
+      "present": "گنج"
+    },
+    {
       "infinitive": "لرزیدن",
       "past": "لرزید",
       "present": "لرز"
+    },
+    {
+      "infinitive": "لغزیدن",
+      "past": "لغزید",
+      "present": "لغز"
     },
     {
       "infinitive": "ماندن",
