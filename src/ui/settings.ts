@@ -88,7 +88,7 @@ const THEME_OPTIONS: Array<{ value: ThemeMode; label: string; icon: Parameters<t
 
 const CATEGORY_OPTIONS: Array<{ value: Category; label: string; desc: string }> = [
   { value: "prefix", label: "پیشوندهای فعلی", desc: "چسباندن «می» و «نمی» به صورت‌های کتابی و محاوره‌ای افعال (میکند ← می‌کند، میرم ← می‌رم)" },
-  { value: "suffix", label: "پسوندها", desc: "نیم‌فاصله پیش از ها، های، هایی، تر، ترین و ی اضافه (کتاب ها ← کتاب‌ها، کلمه ی ← کلمه‌ی)" },
+  { value: "suffix", label: "پسوندها", desc: "نیم‌فاصله پیش از ها، های، هایی، تر، ترین، ی اضافه و ای نکره (کتاب ها ← کتاب‌ها، کلمه ی ← کلمه‌ی، خانه ای ← خانه‌ای)" },
   { value: "compound", label: "کلمات و ترکیبات مرکب", desc: "اصلاح ترکیبات فرهنگ لغت (دانش آموز ← دانش‌آموز)" },
   { value: "normalization", label: "یکسان‌سازی کاراکترها و فاصله‌ها", desc: "یکسان‌سازی ك و ي عربی، فاصله‌های اضافه و فاصله پیش از علائم" },
 ];

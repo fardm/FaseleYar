@@ -95,12 +95,14 @@ export const COLLOQUIAL_INDEX: ColloquialIndex = buildColloquialIndex();
 interface EzafeDocument {
   silentHe: string[];
   pronouncedHe: string[];
+  indefiniteHe: string[];
   letterContext: string[];
 }
 
 const ezafeDoc = ezafeJson as EzafeDocument;
 export const EZAFE_SILENT_HE = new Set<string>(ezafeDoc.silentHe.map((w) => unifyChars(w).text));
 export const EZAFE_PRONOUNCED_HE = new Set<string>(ezafeDoc.pronouncedHe.map((w) => unifyChars(w).text));
+export const EZAFE_INDEFINITE_HE = new Set<string>(ezafeDoc.indefiniteHe.map((w) => unifyChars(w).text));
 export const EZAFE_LETTER_CONTEXT = new Set<string>(ezafeDoc.letterContext.map((w) => unifyChars(w).text));
 
 export function buildCompoundMap(): Map<string, string> {
