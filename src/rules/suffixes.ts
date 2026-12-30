@@ -27,7 +27,7 @@ const PLURAL_SUFFIX_TOKENS = new Set([
 ]);
 const COMPARATIVE_SUFFIXES = ["ترین", "تر"];
 /** Standalone possessive/copula enclitics after words ending in ه or ی. */
-const ENCLITICS = ["اش", "ام", "ات", "مان", "تان", "شان", "اند"];
+const ENCLITICS = ["اش", "ام", "ات", "مان", "مون", "تان", "شان", "اند"];
 
 /** Persian letters that do not connect to the following letter. */
 const NON_CONNECTING_ENDINGS = new Set([
@@ -300,6 +300,20 @@ export function collectSuffixEdits(working: string, tokens: Token[]): Edit[] {
     if (base.includes(ZWNJ) || base.length < 2 || !isPersianWord(base)) continue;
     const endsHe = base.endsWith("ه");
     const endsYe = base.endsWith("ی");
+
+    // Possessive «مان/مون» after a base ending in a consonant: X مان → Xمان (attached).
+    if ((tok.text === "مان" || tok.text === "مون") && !endsHe && !endsYe) {
+      edits.push({
+        start: prev.start,
+        end: tok.end,
+        replacement: base + tok.text,
+        category: "suffix",
+        confidence: CONF_HIGH,
+        rule: "enclitic-attached-man",
+        priority: 40,
+      });
+      continue;
+    }
 
     if (!endsHe && !endsYe) continue;
     if (endsHe && EZAFE_PRONOUNCED_HE.has(stripKey(base))) continue;
