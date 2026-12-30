@@ -5,6 +5,9 @@ import { unifyChars, ZWNJ } from "../core/normalizer";
 import type { Token } from "../core/tokenizer";
 import type { Edit } from "../core/types";
 
+/** Verb preverbs that can come before «می» / «نمی» (درمی‌یابیم، برمی‌گردد، ...). */
+const PREVERBS = ["در", "بر", "باز", "فرو", "وا", "فرا", "پس"];
+
 /** Words that, right before «می», make the wine reading of «می» likely. */
 const WINE_CONTEXT = new Set(
   ["یک", "این", "آن", "جام", "لیوان", "باده", "شراب", "پیمانه", "ساقی", "کوزه", "خم", "پیاله", "جرعه", "نوش", "اندر", "قدح"].map(
@@ -63,8 +66,9 @@ export function collectPrefixEdits(working: string, tokens: Token[]): Edit[] {
       }
     }
 
-    // 2. Spaced form
-    if (text === "می" || text === "نمی") {
+    // 2. Spaced form (می / نمی, also after a verb preverb such as «درمی»)
+    const preverb = text === "می" || text === "نمی" ? "" : PREVERBS.find((p) => text === p + "می" || text === p + "نمی");
+    if (text === "می" || text === "نمی" || preverb !== undefined) {
       const next = tokens[i + 1];
       if (!next || next.protected) continue;
       if (!gapIsSpaces(working, tok, next)) continue;
