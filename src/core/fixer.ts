@@ -1,5 +1,6 @@
 import { applyExceptions } from "../rules/exceptions";
 import { collectCompoundEdits } from "../rules/compounds";
+import { collectLightVerbEdits } from "../rules/lightVerbs";
 import { collectEzafeEdits, collectIndefiniteEdits } from "../rules/ezafe";
 import { collectPrefixEdits } from "../rules/prefixes";
 import { collectSuffixEdits } from "../rules/suffixes";
@@ -49,6 +50,7 @@ export function fixText(input: string, options: EngineOptions = {}): FixResult {
   // 3. compounds
   if (cats.compound) {
     edits.push(...collectCompoundEdits(workingText, tokens));
+    edits.push(...collectLightVerbEdits(workingText, tokens));
   }
 
   // 5. prefixes (verb forms)
