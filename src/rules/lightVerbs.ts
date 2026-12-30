@@ -26,7 +26,7 @@ for (const v of (colloquialJson as { verbs: Array<{ infinitive: string }> }).ver
   if (v.infinitive) VERB_INFINITIVES.add(v.infinitive);
 }
 
-const LIGHT_VERB_TOKENS = new Set(["کردن", "بودن"]);
+const LIGHT_VERB_TOKENS = new Set(["کردن", "بودن", "دادن", "شدن"]);
 
 export function collectLightVerbEdits(working: string, tokens: Token[]): Edit[] {
   const edits: Edit[] = [];

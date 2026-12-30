@@ -300,6 +300,7 @@ export function collectSuffixEdits(working: string, tokens: Token[]): Edit[] {
     if (base.includes(ZWNJ) || base.length < 2 || !isPersianWord(base)) continue;
     const endsHe = base.endsWith("ه");
     const endsYe = base.endsWith("ی");
+
     if (!endsHe && !endsYe) continue;
     if (endsHe && EZAFE_PRONOUNCED_HE.has(stripKey(base))) continue;
     if (tok.text === "اند" && !endsHe) continue;
@@ -311,6 +312,28 @@ export function collectSuffixEdits(working: string, tokens: Token[]): Edit[] {
       category: "suffix",
       confidence: known ? CONF_HIGH : CONF_MEDIUM,
       rule: known ? "enclitic-spaced" : "enclitic-spaced-suggestion",
+      priority: 40,
+    });
+  }
+
+  // ---------- Spaced گرا suffix: X گرا → X‌گرا / Xگرا ----------
+  for (let i = 0; i < tokens.length; i++) {
+    const tok = tokens[i];
+    if (tok.protected) continue;
+    if (tok.text !== "گرا") continue;
+    const prev = tokens[i - 1];
+    if (!prev || prev.protected) continue;
+    if (!gapIsSpaces(working, prev, tok)) continue;
+    const base = prev.text;
+    if (base.includes(ZWNJ) || base.length < 2 || !isPersianWord(base)) continue;
+    if (STOP_BASE.has(stripKey(base))) continue;
+    edits.push({
+      start: prev.start,
+      end: tok.end,
+      replacement: base + suffixSeparator(base) + "گرا",
+      category: "suffix",
+      confidence: CONF_HIGH,
+      rule: "suffix-gra",
       priority: 40,
     });
   }
