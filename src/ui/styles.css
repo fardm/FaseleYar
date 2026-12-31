@@ -1234,10 +1234,19 @@ code {
   font-size: 13px;
   color: var(--text);
   font-family: inherit;
+  display: flex;
+  align-items: center;
+  gap: 6px;
 }
 
 .edit-menu-item:hover {
   background: var(--surface-2);
+}
+
+.edit-menu-divider {
+  height: 1px;
+  background: var(--border);
+  margin: 0 8px;
 }
 
 /* ------------------------------------------------------------------ stats */

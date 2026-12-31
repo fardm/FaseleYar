@@ -241,12 +241,15 @@ function openEditMenu(target: HTMLElement): void {
   const editBtn = document.createElement("button");
   editBtn.type = "button";
   editBtn.className = "edit-menu-item";
-  editBtn.textContent = "ویرایش";
+  editBtn.innerHTML = `${icon("pencil", 14)} ویرایش`;
   const exBtn = document.createElement("button");
   exBtn.type = "button";
   exBtn.className = "edit-menu-item";
-  exBtn.textContent = "افزودن به استثنا";
+  exBtn.innerHTML = `${icon("ban", 14)} افزودن به استثنا`;
   menu.appendChild(editBtn);
+  const divider = document.createElement("div");
+  divider.className = "edit-menu-divider";
+  menu.appendChild(divider);
   menu.appendChild(exBtn);
   document.body.appendChild(menu);
   menu.style.position = "fixed";
