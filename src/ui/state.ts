@@ -1,7 +1,7 @@
 import type { Category, ExceptionType, FixResult } from "../core/types";
 import type { AppSettings } from "../preferences/settings";
 
-export type TabId = "workspace" | "settings";
+export type TabId = "workspace" | "settings" | "help";
 
 export type SettingsTab = "general" | "exceptions";
 
@@ -37,6 +37,9 @@ export interface AppState {
   settings: AppSettings;
   tab: TabId;
   settingsTab: SettingsTab;
+  helpHtml: string | null;
+  helpLoading: boolean;
+  helpError: string | null;
   input: string;
   file: SourceFileInfo | null;
   result: FixResult | null;

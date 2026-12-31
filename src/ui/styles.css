@@ -299,6 +299,8 @@ code {
 .settings-top {
   display: flex;
   justify-content: flex-start;
+  max-width: 820px;
+  margin: 0 auto;
 }
 
 .settings-back {
@@ -1515,6 +1517,106 @@ code {
   max-width: 100%;
 }
 
+/* ------------------------------------------------------------------ help */
+
+.help-panel {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.help-title {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 20px;
+  font-weight: 700;
+  margin: 4px 0 8px;
+  color: var(--text);
+}
+
+.help-title .icon {
+  color: var(--accent);
+}
+
+.help-loading {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 24px;
+  color: var(--muted);
+  justify-content: center;
+}
+
+.help-body {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow-soft);
+  padding: 22px 24px;
+  max-width: 820px;
+  margin: 0 auto;
+  line-height: 1.9;
+  font-size: 15px;
+}
+
+.help-body h1 {
+  font-size: 22px;
+  font-weight: 800;
+  margin: 0 0 12px;
+  color: var(--accent-text);
+  border-bottom: 2px solid var(--accent-soft);
+  padding-bottom: 6px;
+}
+
+.help-body h2 {
+  font-size: 18px;
+  font-weight: 700;
+  margin: 18px 0 8px;
+  color: var(--text);
+}
+
+.help-body h3 {
+  font-size: 16px;
+  font-weight: 700;
+  margin: 14px 0 6px;
+  color: var(--text);
+}
+
+.help-body p {
+  margin: 8px 0;
+  text-align: justify;
+}
+
+.help-body ul,
+.help-body ol {
+  margin: 8px 0;
+  padding-inline-start: 24px;
+}
+
+.help-body li {
+  margin: 4px 0;
+}
+
+.help-body code {
+  font-family: "Vazirmatn", "Tahoma", monospace;
+  background: var(--surface-2);
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  padding: 1px 6px;
+  font-size: 0.92em;
+}
+
+.help-body strong {
+  color: var(--accent-text);
+  font-weight: 700;
+}
+
+.help-body a {
+  color: var(--accent);
+  text-decoration: underline;
+}
+
 .card-list {
   display: flex;
   flex-direction: column;
@@ -2358,6 +2460,12 @@ code {
   .feedback-row-fields {
     grid-template-columns: 1fr;
     gap: 2px;
+  }
+}
+
+@media (max-width: 640px) {
+  .header-btn-label {
+    display: none;
   }
 }
 

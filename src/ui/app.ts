@@ -17,6 +17,7 @@ import { renderFeedbackModal } from "./feedback";
 import { countWords, escapeHtml, faNum } from "./format";
 import { icon, type IconName } from "./icons";
 import { renderSettingsTab } from "./settings";
+import { renderHelpTab, loadHelpContent } from "./help";
 import type { AppState, ExceptionDraft, SettingsTab, SourceFormat, TabId } from "./state";
 
 const storage = getBrowserStorage();
@@ -64,6 +65,9 @@ function createInitialState(): AppState {
     settings,
     tab: "workspace",
     settingsTab: "general",
+    helpHtml: null,
+    helpLoading: false,
+    helpError: null,
     input: saved ?? "",
     file: null,
     result: null,
@@ -593,9 +597,12 @@ function renderHeader(): string {
           </div>
         </a>
         <div class="header-actions">
-          <button class="btn btn-soft header-btn" data-action="open-feedback">${icon("flag", 16)} ارسال گزارش</button>
+          <button class="btn btn-soft header-btn" data-action="open-feedback">${icon("flag", 16)} <span class="header-btn-label">ارسال گزارش</span></button>
           <button class="btn btn-soft header-btn" data-action="set-tab" data-tab="settings">
-            ${icon("settings", 16)} تنظیمات
+            ${icon("settings", 16)} <span class="header-btn-label">تنظیمات</span>
+          </button>
+          <button class="btn btn-soft header-btn" data-action="set-tab" data-tab="help">
+            ${icon("circleQuestionMark", 16)} <span class="header-btn-label">راهنما</span>
           </button>
         </div>
       </div>
@@ -603,7 +610,11 @@ function renderHeader(): string {
 }
 
 function renderCurrentTab(): string {
-  return state.tab === "settings" ? renderSettingsTab(state) : renderWorkspace(state);
+  return state.tab === "settings"
+    ? renderSettingsTab(state)
+    : state.tab === "help"
+      ? renderHelpTab(state)
+      : renderWorkspace(state);
 }
 
 function renderSaveModal(): string {
@@ -773,14 +784,15 @@ function positionDownloadMenu(): void {
 // Event handlers
 // ---------------------------------------------------------------------------
 
-function switchTab(tab: TabId): void {
+async function switchTab(tab: TabId): Promise<void> {
   state.tab = tab;
   state.settingsTab = "general";
   state.exDraft = null;
   state.exError = null;
   state.settingsError = null;
   state.settingsNotice = null;
-  render();
+  if (tab === "help") await loadHelpContent(state, render);
+  else render();
   window.scrollTo(0, 0);
 }
 
@@ -1049,7 +1061,7 @@ function handleAction(action: string, el: HTMLElement): void {
       break;
     }
     case "set-tab":
-      if (dataset.tab === "workspace" || dataset.tab === "settings") switchTab(dataset.tab);
+      if (dataset.tab === "workspace" || dataset.tab === "settings" || dataset.tab === "help") switchTab(dataset.tab);
       break;
     case "set-settings-tab": {
       const stab = dataset.stab as SettingsTab | undefined;
