@@ -65,6 +65,8 @@ export interface AppState {
   feedbackOpen: boolean;
   feedbackRows: FeedbackRow[];
   feedbackError: string | null;
+  /** Confirmation dialog after the Telegram report copy succeeds */
+  telegramConfirmOpen: boolean;
   busy: boolean;
   exDraft: ExceptionDraft | null;
   exError: string | null;

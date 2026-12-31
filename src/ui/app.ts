@@ -84,6 +84,7 @@ function createInitialState(): AppState {
     feedbackOpen: false,
     feedbackRows: [{ id: "fb-initial", word: "", note: "" }],
     feedbackError: null,
+    telegramConfirmOpen: false,
     busy: false,
     exDraft: null,
     exError: null,
@@ -829,6 +830,7 @@ function newFeedbackRow(): { id: string; word: string; note: string } {
 function closeFeedback(): void {
   state.feedbackOpen = false;
   state.feedbackError = null;
+  state.telegramConfirmOpen = false;
   render();
   root.querySelector<HTMLElement>('[data-action="open-feedback"]')?.focus({ preventScroll: true });
 }
@@ -868,7 +870,7 @@ function openExternal(url: string): boolean {
   return true;
 }
 
-/** Copies the report, then opens the Telegram direct chat in a new tab. */
+/** Copies the report, then shows the Telegram confirmation dialog only after a successful copy. */
 async function sendToTelegram(): Promise<void> {
   const message = buildFeedbackMessage(state.feedbackRows);
   if (!message) {
@@ -882,15 +884,21 @@ async function sendToTelegram(): Promise<void> {
     render();
     return;
   }
-  const hadError = state.feedbackError !== null || document.querySelector(".form-error") !== null;
+  state.feedbackError = null;
+  state.telegramConfirmOpen = true;
+  render();
+  document.getElementById("telegram-confirm-btn")?.focus({ preventScroll: true });
+}
+
+/** Closes the confirmation dialog and opens the Telegram direct chat in the same click. */
+function confirmTelegram(): void {
+  state.telegramConfirmOpen = false;
   state.feedbackError = null;
   if (!openExternal(TELEGRAM_DIRECT_URL)) {
     state.feedbackError =
       "باز کردن تلگرام ممکن نشد. متن گزارش در کلیپ‌بورد است و می‌توانید آن را دستی ارسال کنید.";
-    render();
-    return;
   }
-  if (hadError) render();
+  render();
 }
 
 /** Opens the GitHub new-issue page with the report prefilled. */
@@ -979,6 +987,7 @@ function handleAction(action: string, el: HTMLElement): void {
       state.feedbackOpen = true;
       state.feedbackRows = [newFeedbackRow()];
       state.feedbackError = null;
+      state.telegramConfirmOpen = false;
       render();
       document.getElementById("fb-word-0")?.focus({ preventScroll: true });
       break;
@@ -1002,6 +1011,9 @@ function handleAction(action: string, el: HTMLElement): void {
       break;
     case "feedback-github":
       sendToGithub();
+      break;
+    case "telegram-confirm":
+      confirmTelegram();
       break;
     case "save-confirm":
       state.confirmSave = false;
@@ -1240,6 +1252,11 @@ function bindEvents(): void {
   root.addEventListener("click", (ev) => {
     const target = ev.target as HTMLElement | null;
     if (!target) return;
+    if (target.matches('.modal-backdrop[data-modal="telegram-confirm"]')) {
+      state.telegramConfirmOpen = false;
+      render();
+      return;
+    }
     const actionEl = target.closest<HTMLElement>("[data-action]");
     const insideMenu = !!target.closest("[data-menu='download']");
     if (state.menuOpen && (!actionEl || actionEl.dataset.action !== "toggle-download-menu") && !insideMenu) {
@@ -1287,6 +1304,12 @@ function bindEvents(): void {
   });
 
   window.addEventListener("keydown", (ev) => {
+    if (ev.key === "Escape" && state.telegramConfirmOpen) {
+      ev.preventDefault();
+      state.telegramConfirmOpen = false;
+      render();
+      return;
+    }
     if (ev.key === "Escape" && state.feedbackOpen) {
       ev.preventDefault();
       closeFeedback();

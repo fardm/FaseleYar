@@ -79,5 +79,27 @@ export function renderFeedbackModal(state: AppState): string {
           </div>
         </div>
       </div>
+    </div>
+    ${state.telegramConfirmOpen ? renderTelegramConfirmModal() : ""}`;
+}
+
+function renderTelegramConfirmModal(): string {
+  return `
+    <div class="modal-backdrop modal-backdrop-top" data-modal="telegram-confirm">
+      <div class="modal modal-telegram-confirm" role="dialog" aria-modal="true" aria-labelledby="telegram-confirm-title">
+        <div class="modal-head">
+          <span class="modal-icon modal-icon-success" aria-hidden="true">${icon("check", 18)}</span>
+          <h2 id="telegram-confirm-title">گزارش کپی شد!</h2>
+        </div>
+        <div class="telegram-confirm-status">
+          <span class="spinner" role="status" aria-label="در حال انتقال"></span>
+          <span>در حال انتقال به دایرکت تلگرام هستید.</span>
+        </div>
+        <div class="telegram-guide">
+          <p class="telegram-guide-title">در تلگرام چه کار کنید؟</p>
+          <p class="telegram-guide-text">متن کپی‌شده را در کادر پیام جای‌گذاری (Paste) کنید و ارسال کنید.</p>
+        </div>
+        <button class="btn btn-primary telegram-confirm-btn" type="button" data-action="telegram-confirm" id="telegram-confirm-btn">متوجه شدم</button>
+      </div>
     </div>`;
 }
