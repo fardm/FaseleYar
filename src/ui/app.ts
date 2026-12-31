@@ -74,7 +74,7 @@ function createInitialState(): AppState {
     resultInput: null,
     fileSaved: false,
     accepted: [],
-    filter: { category: "all", kind: "all", query: "" },
+    filter: { category: undefined, kind: "all", query: "" },
     reportSort: { column: null, dir: "asc" },
     compare: false,
     manualOverrides: {},
@@ -192,7 +192,7 @@ function runFix(): void {
       state.busy = false;
       state.fileSaved = false;
       state.compare = true;
-      state.filter = { category: "all", kind: "all", query: "" };
+      state.filter = { category: undefined, kind: "all", query: "" };
       render();
       if (res.changes.length === 0 && res.suggestions.length === 0) {
         toast("متن از قبل درست است؛ تغییر لازم نبود", "info");

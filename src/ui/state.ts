@@ -14,7 +14,7 @@ export interface SourceFileInfo {
 }
 
 export interface ReportFilterState {
-  category: Category | "all";
+  category: Category | "all" | undefined;
   kind: "all" | "applied" | "suggested";
   query: string;
 }

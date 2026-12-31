@@ -1244,7 +1244,7 @@ code {
   box-shadow: 0 0 0 1px var(--accent-soft);
 }
 
-.stat-total.is-active { border-color: var(--accent); }
+.stat-total.is-active { border-color: var(--border-strong); }
 .stat-prefix.is-active { border-color: var(--accent); }
 .stat-suffix.is-active { border-color: var(--teal); }
 .stat-compound.is-active { border-color: var(--amber); }
@@ -1286,8 +1286,8 @@ code {
 }
 
 .stat-total .stat-icon {
-  background: var(--accent-soft);
-  color: var(--accent-text);
+  background: var(--surface-3);
+  color: var(--muted);
 }
 
 .stat-suffix .stat-icon {
