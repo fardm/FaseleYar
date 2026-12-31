@@ -200,11 +200,17 @@ code {
   padding: 12px 20px;
 }
 
-.brand {
+.brand,
+.brand:visited,
+.brand:hover,
+.brand:active,
+.brand:focus {
   display: flex;
   align-items: center;
   gap: 12px;
   margin-inline-end: auto;
+  color: inherit;
+  text-decoration: none;
 }
 
 .brand-mark {

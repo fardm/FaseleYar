@@ -557,12 +557,12 @@ function renderHeader(): string {
   return `
     <header class="topbar">
       <div class="topbar-inner">
-        <div class="brand">
+        <a class="brand" href="./">
           <div class="brand-mark">${icon("textCursorInput", 22)}</div>
           <div class="brand-text">
             <h1>فاصله‌یار</h1>
           </div>
-        </div>
+        </a>
         <button class="btn btn-soft header-btn" data-action="set-tab" data-tab="${inSettings ? "workspace" : "settings"}">
           ${inSettings ? `${icon("arrowRight", 16)} بازگشت به صفحه اصلی` : `${icon("settings", 16)} تنظیمات`}
         </button>
