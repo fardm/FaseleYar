@@ -597,10 +597,10 @@ function renderHeader(): string {
           </div>
         </a>
         <div class="header-actions">
-          <button class="btn btn-soft header-btn" data-action="open-feedback">${icon("flag", 16)} <span class="header-btn-label">ارسال گزارش</span></button>
           <button class="btn btn-soft header-btn" data-action="set-tab" data-tab="settings">
             ${icon("settings", 16)} <span class="header-btn-label">تنظیمات</span>
           </button>
+          <button class="btn btn-soft header-btn" data-action="open-feedback">${icon("flag", 16)} <span class="header-btn-label">ارسال گزارش</span></button>
           <button class="btn btn-soft header-btn" data-action="set-tab" data-tab="help">
             ${icon("circleQuestionMark", 16)} <span class="header-btn-label">راهنما</span>
           </button>
