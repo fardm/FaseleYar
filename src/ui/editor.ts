@@ -11,7 +11,12 @@ function renderFileToolbar(state: AppState): string {
     const f = state.file;
     return `
       <div class="file-toolbar">
-        <div class="file-name-box">          <span class="file-name" title="${escapeHtml(f.name)}">${escapeHtml(f.name)}</span>          <button class="icon-btn danger sm" data-action="remove-file" title="حذف فایل" aria-label="حذف فایل">${icon("x", 14)}</button>        </div>        ${uploadBtn}      </div>`;
+        <div class="file-name-box">
+          <span class="file-name" title="${escapeHtml(f.name)}">${escapeHtml(f.name)}</span>
+          <button class="icon-btn danger sm" data-action="remove-file" title="حذف فایل" aria-label="حذف فایل">${icon("x", 14)}</button>
+        </div>
+        ${uploadBtn}
+      </div>`;
   }
   return `
     <div class="file-toolbar dropzone">
@@ -45,7 +50,7 @@ export function renderWorkspace(state: AppState): string {
               lang="fa"
               spellcheck="false"
               autocomplete="off"
-              placeholder="متن فارسی خود را اینجا بنویسید یا بچسبانید…"
+              placeholder="متن خود ر بنویسید یا جایگذاری کنید…"
               aria-label="متن ورودی"
             >${escapeHtml(state.input)}</textarea>
           </div>`;
@@ -80,7 +85,7 @@ export function renderWorkspace(state: AppState): string {
           <div class="panel-head">
             <div class="panel-title">${icon("fileText", 18)}<span>متن ورودی</span></div>
             <div class="panel-meta">
-              <button class="btn btn-sm btn-soft" data-action="paste" title="پیست متن" aria-label="پیست متن">${icon("clipboardCopy", 14)} <span class="panel-meta-label">جایگذاری</span></button>
+              <button class="btn btn-sm btn-soft" data-action="paste" title="paste" aria-label="paste">${icon("clipboardCopy", 14)} <span class="panel-meta-label">جایگذاری</span></button>
               <button class="btn btn-sm btn-soft" data-action="clear-input" title="پاک کردن متن" aria-label="پاک کردن متن" ${hasInput || state.file ? "" : "disabled"}>${icon("eraser", 14)} <span class="panel-meta-label">پاک کردن</span></button>
             </div>
           </div>

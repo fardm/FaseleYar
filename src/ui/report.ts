@@ -10,8 +10,7 @@ function percent(confidence: number): string {
 
 export function renderStats(state: AppState): string {
   const res = state.result;
-  if (!res) return "";
-  const s = res.stats;
+  const s = res ? res.stats : { total: 0, prefixes: 0, suffixes: 0, compounds: 0, normalization: 0 };
   const cards: Array<{ label: string; value: number; icon: Parameters<typeof icon>[0]; cls: string; sub?: string }> = [
     { label: "کل اصلاحات", value: s.total, icon: "clipboardList", cls: "stat-total" },
     { label: "پیشوند", value: s.prefixes, icon: "arrowRightFromLine", cls: "stat-prefix" },
@@ -53,7 +52,18 @@ function changeRow(c: Correction): string {
 
 export function renderReport(state: AppState): string {
   const res = state.result;
-  if (!res) return "";
+  if (!res) {
+    return `
+    <section class="report" aria-label="گزارش تغییرات">
+      <div class="section-head">
+        <div class="section-title">
+          <h2>${icon("clipboardList", 20)} گزارش تغییرات</h2>
+        </div>
+      </div>
+      ${renderStats(state)}
+      <div class="empty-state small"><p>در انتظار اصلاح برای نمایش گزارش.</p></div>
+    </section>`;
+  }
   const all: Correction[] = [...res.changes, ...res.suggestions].sort((a, b) => a.position - b.position);
   const filteredBase = filterCorrections(all, state.filter);
   const sort = state.reportSort;
