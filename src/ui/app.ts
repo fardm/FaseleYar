@@ -13,13 +13,7 @@ import {
 } from "../preferences/settings";
 import { getBrowserStorage } from "../preferences/storage";
 import { renderWorkspace } from "./editor";
-import {
-  buildFeedbackBody,
-  buildFeedbackMessage,
-  buildGithubIssueUrl,
-  renderFeedbackModal,
-  TELEGRAM_DIRECT_URL,
-} from "./feedback";
+import { renderFeedbackModal } from "./feedback";
 import { countWords, escapeHtml, faNum } from "./format";
 import { icon, type IconName } from "./icons";
 import { renderSettingsTab } from "./settings";
@@ -83,9 +77,6 @@ function createInitialState(): AppState {
     menuOpen: false,
     confirmSave: false,
     feedbackOpen: false,
-    feedbackRows: [{ id: "fb-initial", word: "", note: "" }],
-    feedbackError: null,
-    telegramConfirmOpen: false,
     busy: false,
     exDraft: null,
     exError: null,
@@ -626,7 +617,7 @@ function renderAppHtml(): string {
       </footer>
     </div>
     ${renderSaveModal()}
-    ${renderFeedbackModal(state)}`;
+    ${renderFeedbackModal()}`;
 }
 
 /**
@@ -651,8 +642,6 @@ function render(): void {
   // animation or reset the modal's own scroll position.
   const prevFeedbackModal = root.querySelector<HTMLElement>(".modal-feedback");
   const prevFeedbackScroll = prevFeedbackModal ? prevFeedbackModal.scrollTop : null;
-  const prevRows = root.querySelector<HTMLElement>(".modal-feedback .feedback-rows");
-  const prevRowsScroll = prevRows ? prevRows.scrollTop : null;
 
   root.innerHTML = renderAppHtml();
   root.dataset.ready = "true";
@@ -661,8 +650,6 @@ function render(): void {
     root.querySelector<HTMLElement>('.modal-backdrop[data-modal="feedback"]')?.classList.add("is-stable");
     const modal = root.querySelector<HTMLElement>(".modal-feedback");
     if (modal && prevFeedbackScroll !== null) modal.scrollTop = prevFeedbackScroll;
-    const rowsEl = root.querySelector<HTMLElement>(".modal-feedback .feedback-rows");
-    if (rowsEl && prevRowsScroll !== null) rowsEl.scrollTop = prevRowsScroll;
   }
 
   if (activeId) {
@@ -838,100 +825,10 @@ function newExDraft(): ExceptionDraft {
   return { id: null, type: "ignore", phrase: "", replacement: "" };
 }
 
-function newFeedbackRow(): { id: string; word: string; note: string } {
-  return { id: makeId("fb"), word: "", note: "" };
-}
-
 function closeFeedback(): void {
   state.feedbackOpen = false;
-  state.feedbackError = null;
-  state.telegramConfirmOpen = false;
   render();
   root.querySelector<HTMLElement>('[data-action="open-feedback"]')?.focus({ preventScroll: true });
-}
-
-/** Copies text and reports whether the clipboard holds it. */
-async function tryCopyText(text: string): Promise<boolean> {
-  try {
-    if (navigator.clipboard && navigator.clipboard.writeText) {
-      await navigator.clipboard.writeText(text);
-      return true;
-    }
-  } catch {
-    // fall through to the legacy path
-  }
-  try {
-    const ta = document.createElement("textarea");
-    ta.value = text;
-    ta.setAttribute("readonly", "");
-    ta.style.position = "fixed";
-    ta.style.top = "-1000px";
-    ta.style.opacity = "0";
-    document.body.appendChild(ta);
-    ta.select();
-    const ok = document.execCommand("copy");
-    ta.remove();
-    return ok;
-  } catch {
-    return false;
-  }
-}
-
-/** Opens an external page in a new tab; returns false when the browser blocks it. */
-function openExternal(url: string): boolean {
-  const win = window.open(url, "_blank");
-  if (!win) return false;
-  win.opener = null;
-  return true;
-}
-
-/** Copies the report, then shows the Telegram confirmation dialog only after a successful copy. */
-async function sendToTelegram(): Promise<void> {
-  const message = buildFeedbackMessage(state.feedbackRows);
-  if (!message) {
-    state.feedbackError = "حداقل یک واژه یا عبارت وارد کنید.";
-    render();
-    return;
-  }
-  const ok = await tryCopyText(message);
-  if (!ok) {
-    state.feedbackError = "کپی متن ممکن نشد. متن را دستی انتخاب و کپی کنید.";
-    render();
-    return;
-  }
-  state.feedbackError = null;
-  state.telegramConfirmOpen = true;
-  render();
-  document.getElementById("telegram-confirm-btn")?.focus({ preventScroll: true });
-}
-
-/** Closes the confirmation dialog and opens the Telegram direct chat in the same click. */
-function confirmTelegram(): void {
-  state.telegramConfirmOpen = false;
-  state.feedbackError = null;
-  if (!openExternal(TELEGRAM_DIRECT_URL)) {
-    state.feedbackError =
-      "باز کردن تلگرام ممکن نشد. متن گزارش در کلیپ‌بورد است و می‌توانید آن را دستی ارسال کنید.";
-  }
-  render();
-}
-
-/** Opens the GitHub new-issue page with the report prefilled. */
-function sendToGithub(): void {
-  const message = buildFeedbackBody(state.feedbackRows);
-  if (!message) {
-    state.feedbackError = "حداقل یک واژه یا عبارت وارد کنید.";
-    render();
-    return;
-  }
-  const hadError = state.feedbackError !== null || document.querySelector(".form-error") !== null;
-  state.feedbackError = null;
-  if (!openExternal(buildGithubIssueUrl(message))) {
-    state.feedbackError = "باز کردن گیت‌هاب ممکن نشد. صفحهٔ مخزن را دستی باز کنید.";
-    render();
-    return;
-  }
-  if (hadError) render();
 }
 
 function handleAction(action: string, el: HTMLElement): void {
@@ -1000,39 +897,10 @@ function handleAction(action: string, el: HTMLElement): void {
       break;
     case "open-feedback":
       state.feedbackOpen = true;
-      state.feedbackRows = [newFeedbackRow()];
-      state.feedbackError = null;
-      state.telegramConfirmOpen = false;
       render();
-      document.getElementById("fb-word-0")?.focus({ preventScroll: true });
       break;
     case "feedback-close":
       closeFeedback();
-      break;
-    case "feedback-add":
-      state.feedbackRows = [...state.feedbackRows, newFeedbackRow()];
-      state.feedbackError = null;
-      render();
-      {
-        const list = root.querySelector<HTMLElement>(".modal-feedback .feedback-rows");
-        if (list) list.scrollTop = list.scrollHeight;
-      }
-      document.getElementById(`fb-word-${state.feedbackRows.length - 1}`)?.focus({ preventScroll: true });
-      break;
-    case "feedback-remove":
-      if (state.feedbackRows.length <= 1) break;
-      state.feedbackRows = state.feedbackRows.filter((r) => r.id !== dataset.id);
-      state.feedbackError = null;
-      render();
-      break;
-    case "feedback-telegram":
-      void sendToTelegram();
-      break;
-    case "feedback-github":
-      sendToGithub();
-      break;
-    case "telegram-confirm":
-      confirmTelegram();
       break;
     case "save-confirm":
       state.confirmSave = false;
@@ -1279,9 +1147,8 @@ function bindEvents(): void {
   root.addEventListener("click", (ev) => {
     const target = ev.target as HTMLElement | null;
     if (!target) return;
-    if (target.matches('.modal-backdrop[data-modal="telegram-confirm"]')) {
-      state.telegramConfirmOpen = false;
-      render();
+    if (target.matches('.modal-backdrop[data-modal="feedback"]')) {
+      closeFeedback();
       return;
     }
     const actionEl = target.closest<HTMLElement>("[data-action]");
@@ -1320,23 +1187,10 @@ function bindEvents(): void {
     } else if (kind === "search") {
       state.filter.query = target.value;
       render();
-    } else if (kind === "feedback-word" || kind === "feedback-note") {
-      const row = state.feedbackRows.find((r) => r.id === target.dataset.id);
-      if (row) {
-        if (kind === "feedback-word") row.word = target.value;
-        else row.note = target.value;
-      }
-      state.feedbackError = null;
     }
   });
 
   window.addEventListener("keydown", (ev) => {
-    if (ev.key === "Escape" && state.telegramConfirmOpen) {
-      ev.preventDefault();
-      state.telegramConfirmOpen = false;
-      render();
-      return;
-    }
     if (ev.key === "Escape" && state.feedbackOpen) {
       ev.preventDefault();
       closeFeedback();

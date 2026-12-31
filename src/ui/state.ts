@@ -3,12 +3,6 @@ import type { AppSettings } from "../preferences/settings";
 
 export type TabId = "workspace" | "settings";
 
-export interface FeedbackRow {
-  id: string;
-  word: string;
-  note: string;
-}
-
 export type SettingsTab = "general" | "exceptions";
 
 export type SourceFormat = "txt" | "md" | "markdown";
@@ -61,12 +55,8 @@ export interface AppState {
   menuOpen: boolean;
   /** Confirmation modal before overwriting the source file */
   confirmSave: boolean;
-  /** Report / word-suggestion modal */
+  /** Feedback modal */
   feedbackOpen: boolean;
-  feedbackRows: FeedbackRow[];
-  feedbackError: string | null;
-  /** Confirmation dialog after the Telegram report copy succeeds */
-  telegramConfirmOpen: boolean;
   busy: boolean;
   exDraft: ExceptionDraft | null;
   exError: string | null;

@@ -2476,3 +2476,20 @@ mark.diff-new.temp-highlight {
   border-radius: 3px;
   transition: background 0.8s ease, box-shadow 0.8s ease;
 }
+
+.modal-feedback-simple {
+  width: min(420px, 100%);
+}
+
+.feedback-simple-actions {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+  margin-top: 4px;
+}
+
+.feedback-simple-btn {
+  width: 100%;
+  justify-content: center;
+  text-decoration: none;
+}
