@@ -1,5 +1,5 @@
-import { CATEGORY_LABELS, CATEGORY_ORDER, filterCorrections } from "../core/reporter";
-import type { Category, Correction } from "../core/types";
+import { CATEGORY_LABELS, filterCorrections } from "../core/reporter";
+import type { Correction } from "../core/types";
 import { escapeHtml, fa, faNum, markZwnj } from "./format";
 import { icon } from "./icons";
 import type { AppState } from "./state";
@@ -11,19 +11,19 @@ function percent(confidence: number): string {
 export function renderStats(state: AppState): string {
   const res = state.result;
   const s = res ? res.stats : { total: 0, prefixes: 0, suffixes: 0, compounds: 0, normalization: 0 };
-  const cards: Array<{ label: string; value: number; icon: Parameters<typeof icon>[0]; cls: string; sub?: string }> = [
-    { label: "کل اصلاحات", value: s.total, icon: "clipboardList", cls: "stat-total" },
-    { label: "پیشوند", value: s.prefixes, icon: "arrowRightFromLine", cls: "stat-prefix" },
-    { label: "پسوند", value: s.suffixes, icon: "arrowLeftFromLine", cls: "stat-suffix" },
-    { label: "ترکیب", value: s.compounds, icon: "squareAxisVertical", cls: "stat-compound" },
-    { label: "مرتب‌سازی", value: s.normalization, icon: "textInitial", cls: "stat-norm" },
+  const cards: Array<{ label: string; value: number; icon: Parameters<typeof icon>[0]; cls: string; cat: string; sub?: string }> = [
+    { label: "کل اصلاحات", value: s.total, icon: "clipboardList", cls: "stat-total", cat: "all" },
+    { label: "پیشوند", value: s.prefixes, icon: "arrowRightFromLine", cls: "stat-prefix", cat: "prefix" },
+    { label: "پسوند", value: s.suffixes, icon: "arrowLeftFromLine", cls: "stat-suffix", cat: "suffix" },
+    { label: "ترکیب", value: s.compounds, icon: "squareAxisVertical", cls: "stat-compound", cat: "compound" },
+    { label: "مرتب‌سازی", value: s.normalization, icon: "textInitial", cls: "stat-norm", cat: "normalization" },
   ];
   return `
     <section class="stats" aria-label="گزارش آماری">
       ${cards
         .map(
           (c) => `
-        <div class="stat-card ${c.cls}">
+        <div class="stat-card ${c.cls} ${state.filter.category === c.cat ? "is-active" : ""}" data-action="set-cat" data-cat="${c.cat}" role="button" tabindex="0" aria-pressed="${state.filter.category === c.cat}">
           <span class="stat-icon">${icon(c.icon, 18)}</span>
           <div class="stat-body">
             <span class="stat-value">${faNum(c.value)}</span>
@@ -59,6 +59,10 @@ export function renderReport(state: AppState): string {
         <div class="section-title">
           <h2>${icon("clipboardList", 20)} گزارش تغییرات</h2>
         </div>
+        <div class="search-box">
+          ${icon("search", 16)}
+          <input id="report-search" data-input="search" type="search" placeholder="جست‌وجو در تغییرات…" value="${escapeHtml(state.filter.query)}" aria-label="جست‌وجو در گزارش تغییرات" />
+        </div>
       </div>
       ${renderStats(state)}
       <div class="empty-state small"><p>در انتظار اصلاح برای نمایش گزارش.</p></div>
@@ -82,10 +86,6 @@ export function renderReport(state: AppState): string {
     return sort.dir === "asc" ? cmp : -cmp;
   });
 
-  const catChips: Array<{ key: Category | "all"; label: string }> = [
-    { key: "all", label: "همه" },
-    ...CATEGORY_ORDER.map((c) => ({ key: c, label: CATEGORY_LABELS[c] })),
-  ];
   const suggestionBanner =
     res.suggestions.length > 0
       ? `<div class="notice notice-warn">
@@ -125,22 +125,13 @@ export function renderReport(state: AppState): string {
         <div class="section-title">
           <h2>${icon("clipboardList", 20)} گزارش تغییرات</h2>
         </div>
-      </div>
-      ${renderStats(state)}
-      ${suggestionBanner}
-      <div class="report-toolbar">
-        <div class="chip-row" role="group" aria-label="فیلتر دسته‌بندی">
-          ${catChips
-            .map(
-              (c) => `<button class="chip ${state.filter.category === c.key ? "active" : ""}" data-action="set-cat" data-cat="${c.key}">${c.label}</button>`,
-            )
-            .join("")}
-        </div>
         <div class="search-box">
           ${icon("search", 16)}
           <input id="report-search" data-input="search" type="search" placeholder="جست‌وجو در تغییرات…" value="${escapeHtml(state.filter.query)}" aria-label="جست‌وجو در گزارش تغییرات" />
         </div>
       </div>
+      ${renderStats(state)}
+      ${suggestionBanner}
       ${tableBody}
     </section>`;
 }

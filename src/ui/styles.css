@@ -1232,7 +1232,23 @@ code {
   border-radius: var(--radius);
   box-shadow: var(--shadow-soft);
   min-width: 0;
+  cursor: pointer;
+  transition: border-color 0.15s, box-shadow 0.15s, transform 0.12s;
 }
+
+.stat-card:hover {
+  border-color: var(--border-strong);
+}
+
+.stat-card.is-active {
+  box-shadow: 0 0 0 1px var(--accent-soft);
+}
+
+.stat-total.is-active { border-color: var(--accent); }
+.stat-prefix.is-active { border-color: var(--accent); }
+.stat-suffix.is-active { border-color: var(--teal); }
+.stat-compound.is-active { border-color: var(--amber); }
+.stat-norm.is-active { border-color: var(--purple); }
 
 .stat-icon {
   display: grid;
@@ -1302,7 +1318,7 @@ code {
 
 .section-head {
   display: flex;
-  align-items: flex-start;
+  align-items: center;
   justify-content: space-between;
   gap: 12px;
   flex-wrap: wrap;
@@ -1403,7 +1419,7 @@ code {
   color: var(--muted);
   min-width: 190px;
   flex: 1 1 190px;
-  max-width: 280px;
+  max-width: 235px;
 }
 
 .search-box input {
@@ -2618,7 +2634,7 @@ code {
 
   .search-box {
     margin-inline-start: 0;
-    max-width: none;
+    max-width: 160px;
   }
 }
 
