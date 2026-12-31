@@ -63,7 +63,7 @@ export function fixText(input: string, options: EngineOptions = {}): FixResult {
   }
 
   // 7. normalization (character unification, redundant spaces, punctuation)
-  edits.push(...collectNormalizationEdits(input, workingText, protectedArr, cats.normalization));
+  edits.push(...collectNormalizationEdits(input, workingText, protectedArr, cats.normalization, options.normalizationSub));
 
   // Drop edits that would not change the user's text
   const candidates = edits.filter((e) => {

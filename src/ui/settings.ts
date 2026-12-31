@@ -93,6 +93,12 @@ const CATEGORY_OPTIONS: Array<{ value: Category; label: string; desc: string }> 
   { value: "normalization", label: "مرتب‌سازی فاصله‌ها", desc: "فاصله‌های اضافه، فاصله پیش از علائم و نیم‌فاصله‌های نادرست" },
 ];
 
+const NORMALIZATION_SUB_OPTIONS: Array<{ key: "punctuation" | "pairs" | "extraSpaces"; label: string; desc: string }> = [
+  { key: "punctuation", label: "علائم نگارشی", desc: "اصلاح فاصلهٔ نقطه، ویرگول، دونقطه، نقطه‌ویرگول، علامت سؤال و علامت تعجب (چسباندن به کلمهٔ قبل و فاصله پس از آن‌ها)" },
+  { key: "pairs", label: "علائم جفتی", desc: "حذف فاصلهٔ اضافی داخل گیومهٔ فارسی، پرانتز، کروشه و آکولاد (فقط فاصلهٔ داخلی)" },
+  { key: "extraSpaces", label: "فاصله‌های اضافی", desc: "تبدیل چند فاصلهٔ متوالی به یک فاصله (و فاصله‌های اضافه پیرامون نیم‌فاصله)" },
+];
+
 const SETTINGS_TABS: Array<{ id: SettingsTab; label: string; icon: Parameters<typeof icon>[0] }> = [
   { id: "general", label: "عمومی", icon: "settings" },
   { id: "exceptions", label: "استثناها", icon: "ban" },
@@ -124,8 +130,9 @@ function renderGeneralTab(state: AppState): string {
             <p class="muted">هر دسته را می‌توانید جداگانه فعال یا غیرفعال کنید.</p>
           </div>
           <div class="settings-row-control toggle-list">
-            ${CATEGORY_OPTIONS.map(
-              (c) => `
+            ${CATEGORY_OPTIONS.filter((c) => c.value !== "normalization")
+              .map(
+                (c) => `
               <label class="toggle-row">
                 <span class="toggle-text"><b>${c.label}</b><span class="muted">${c.desc}</span></span>
                 <span class="switch">
@@ -133,7 +140,27 @@ function renderGeneralTab(state: AppState): string {
                   <span class="switch-track"></span>
                 </span>
               </label>`,
-            ).join("")}
+              )
+              .join("")}
+            <label class="toggle-row">
+              <span class="toggle-text"><b>${CATEGORY_OPTIONS.find((c) => c.value === "normalization")?.label}</b><span class="muted">${CATEGORY_OPTIONS.find((c) => c.value === "normalization")?.desc}</span></span>
+              <span class="switch">
+                <input type="checkbox" data-change="toggle-category" data-cat="normalization" ${s.categories.normalization ? "checked" : ""} aria-label="مرتب‌سازی فاصله‌ها" />
+                <span class="switch-track"></span>
+              </span>
+            </label>
+            <div class="toggle-sublist ${s.categories.normalization ? "" : "is-disabled"}">
+              ${NORMALIZATION_SUB_OPTIONS.map(
+                (o) => `
+              <label class="toggle-row toggle-row-sub">
+                <span class="toggle-text"><b>${o.label}</b><span class="muted">${o.desc}</span></span>
+                <span class="switch">
+                  <input type="checkbox" data-change="toggle-norm-sub" data-sub="${o.key}" ${s.normalizationSub[o.key] ? "checked" : ""} ${s.categories.normalization ? "" : "disabled"} aria-label="${o.label}" />
+                  <span class="switch-track"></span>
+                </span>
+              </label>`,
+              ).join("")}
+            </div>
           </div>
         </section>
 

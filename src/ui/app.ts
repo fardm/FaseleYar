@@ -135,6 +135,7 @@ function toast(message: string, type: "success" | "error" | "info" = "info"): vo
 function engineOptions(accepted: string[] = state.accepted) {
   return {
     categories: state.settings.categories,
+    normalizationSub: state.settings.normalizationSub,
     exceptions: state.settings.exceptions,
     markdown: state.file ? state.file.format !== "txt" : false,
     accepted,
@@ -1256,6 +1257,14 @@ function handleChange(target: HTMLInputElement | HTMLSelectElement): void {
     const cat = target.dataset.cat as Category | undefined;
     if (cat && cat in state.settings.categories) {
       state.settings.categories[cat] = (target as HTMLInputElement).checked;
+      recompute();
+    }
+    return;
+  }
+  if (change === "toggle-norm-sub") {
+    const sub = target.dataset.sub as keyof typeof state.settings.normalizationSub | undefined;
+    if (sub && sub in state.settings.normalizationSub) {
+      state.settings.normalizationSub[sub] = (target as HTMLInputElement).checked;
       recompute();
     }
     return;

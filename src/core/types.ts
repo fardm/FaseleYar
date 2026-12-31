@@ -60,8 +60,15 @@ export interface CategoryToggles {
   normalization: boolean;
 }
 
+export interface NormalizationSubToggles {
+  punctuation: boolean;
+  pairs: boolean;
+  extraSpaces: boolean;
+}
+
 export interface EngineOptions {
   categories?: Partial<CategoryToggles>;
+  normalizationSub?: Partial<NormalizationSubToggles>;
   exceptions?: ExceptionRule[];
   /** Ids of suggestions the user accepted */
   accepted?: string[];

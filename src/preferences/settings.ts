@@ -1,4 +1,4 @@
-import type { CategoryToggles, ExceptionRule } from "../core/types";
+import type { CategoryToggles, ExceptionRule, NormalizationSubToggles } from "../core/types";
 import { getBrowserStorage, MemoryStorage, readJson, removeKey, writeJson, type StorageLike } from "./storage";
 
 export const SETTINGS_VERSION = 1;
@@ -13,6 +13,7 @@ export interface AppSettings {
   version: number;
   theme: ThemeMode;
   categories: CategoryToggles;
+  normalizationSub: NormalizationSubToggles;
   exceptions: ExceptionRule[];
   /** When true the input text is kept in localStorage (off by default for privacy) */
   saveInputText: boolean;
@@ -25,12 +26,19 @@ export const DEFAULT_CATEGORIES: CategoryToggles = {
   normalization: true,
 };
 
+export const DEFAULT_NORMALIZATION_SUB: NormalizationSubToggles = {
+  punctuation: true,
+  pairs: true,
+  extraSpaces: true,
+};
+
 export function defaultSettings(): AppSettings {
   return {
     app: APP_MARK,
     version: SETTINGS_VERSION,
     theme: "system",
     categories: { ...DEFAULT_CATEGORIES },
+    normalizationSub: { ...DEFAULT_NORMALIZATION_SUB },
     exceptions: [],
     saveInputText: false,
   };
@@ -71,6 +79,14 @@ export function normalizeSettings(raw: unknown): AppSettings {
     }
   }
 
+  const normalizationSub = { ...base.normalizationSub };
+  if (r.normalizationSub && typeof r.normalizationSub === "object") {
+    const n = r.normalizationSub as Record<string, unknown>;
+    for (const key of ["punctuation", "pairs", "extraSpaces"] as const) {
+      if (typeof n[key] === "boolean") normalizationSub[key] = n[key] as boolean;
+    }
+  }
+
   let exceptions: ExceptionRule[] = [];
   if (Array.isArray(r.exceptions)) {
     exceptions = r.exceptions
@@ -86,6 +102,7 @@ export function normalizeSettings(raw: unknown): AppSettings {
     version,
     theme,
     categories,
+    normalizationSub,
     exceptions,
     saveInputText,
   };
@@ -108,6 +125,7 @@ export function exportSettingsJson(settings: AppSettings): string {
     exportedAt: new Date().toISOString(),
     theme: settings.theme,
     categories: settings.categories,
+    normalizationSub: settings.normalizationSub,
     exceptions: settings.exceptions,
     saveInputText: settings.saveInputText,
   };

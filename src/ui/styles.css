@@ -1840,6 +1840,25 @@ code {
   gap: 10px;
 }
 
+.toggle-sublist {
+  margin-inline-start: 18px;
+  padding-inline-start: 12px;
+  border-inline-start: 2px solid var(--border);
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  transition: opacity 0.15s;
+}
+
+.toggle-sublist.is-disabled {
+  opacity: 0.45;
+  pointer-events: none;
+}
+
+.toggle-row-sub .toggle-text b {
+  font-size: 13px;
+}
+
 .toggle-row {
   display: flex;
   align-items: flex-start;
