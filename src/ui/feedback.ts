@@ -40,9 +40,14 @@ export function renderFeedbackModal(state: AppState): string {
     .map(
       (row, i) => `
       <div class="feedback-row">
-        <input id="fb-word-${i}" class="feedback-input feedback-word" data-input="feedback-word" data-id="${escapeHtml(row.id)}" type="text" value="${escapeHtml(row.word)}" placeholder="واژه یا عبارت" aria-label="واژه یا عبارت" autocomplete="off" />
-        <input id="fb-note-${i}" class="feedback-input" data-input="feedback-note" data-id="${escapeHtml(row.id)}" type="text" value="${escapeHtml(row.note)}" placeholder="توضیحات (اختیاری)" aria-label="توضیحات" autocomplete="off" />
-        <button class="icon-btn danger" type="button" data-action="feedback-remove" data-id="${escapeHtml(row.id)}" title="حذف" aria-label="حذف ردیف" ${rows.length === 1 ? "disabled" : ""}>${icon("trash", 16)}</button>
+        <div class="feedback-row-head">
+          <span class="feedback-row-title">مورد ${fa(i + 1)}</span>
+          <button class="icon-btn sm danger feedback-remove" type="button" data-action="feedback-remove" data-id="${escapeHtml(row.id)}" title="حذف" aria-label="حذف ردیف" ${rows.length === 1 ? "disabled" : ""}>${icon("trash", 15)}</button>
+        </div>
+        <div class="feedback-row-fields">
+          <input id="fb-word-${i}" class="feedback-input feedback-word" data-input="feedback-word" data-id="${escapeHtml(row.id)}" type="text" value="${escapeHtml(row.word)}" placeholder="واژه یا عبارت" aria-label="واژه یا عبارت" autocomplete="off" />
+          <input id="fb-note-${i}" class="feedback-input" data-input="feedback-note" data-id="${escapeHtml(row.id)}" type="text" value="${escapeHtml(row.note)}" placeholder="توضیحات (اختیاری)" aria-label="توضیحات" autocomplete="off" />
+        </div>
       </div>`,
     )
     .join("");
@@ -57,7 +62,7 @@ export function renderFeedbackModal(state: AppState): string {
         </div>
         <p class="modal-text feedback-desc">${FEEDBACK_DESCRIPTION}</p>
         <div class="feedback-rows">${rowHtml}</div>
-        <button class="btn btn-soft feedback-add" type="button" data-action="feedback-add">${icon("plus", 15)} افزودن مورد</button>
+        <button class="btn btn-soft feedback-add" type="button" data-action="feedback-add">${icon("plus", 15)} افزودن مورد جدید</button>
         ${state.feedbackError ? `<p class="form-error">${icon("warning", 15)} ${escapeHtml(state.feedbackError)}</p>` : ""}
         <div class="feedback-send-box">
           <div class="feedback-method">
@@ -66,7 +71,7 @@ export function renderFeedbackModal(state: AppState): string {
               <span class="feedback-method-title">تلگرام</span>
             </div>
             <p class="feedback-method-desc">گزارش را در دایرکت تلگرام ارسال کنید.</p>
-            <button class="btn btn-soft feedback-method-btn" type="button" data-action="feedback-telegram" id="feedback-telegram-btn">${icon("send", 15)} ارسال در تلگرام</button>
+            <button class="btn btn-soft feedback-method-btn" type="button" data-action="feedback-telegram" id="feedback-telegram-btn">ارسال در تلگرام</button>
           </div>
           <div class="feedback-method-divider" role="separator"></div>
           <div class="feedback-method">
@@ -75,7 +80,7 @@ export function renderFeedbackModal(state: AppState): string {
               <span class="feedback-method-title">گیت‌هاب</span>
             </div>
             <p class="feedback-method-desc">گزارش را در گیت‌هاب ثبت کنید.</p>
-            <button class="btn btn-soft feedback-method-btn" type="button" data-action="feedback-github" id="feedback-github-btn">${icon("github", 15)} ارسال در گیت‌هاب</button>
+            <button class="btn btn-soft feedback-method-btn" type="button" data-action="feedback-github" id="feedback-github-btn">ارسال در گیت‌هاب</button>
           </div>
         </div>
       </div>

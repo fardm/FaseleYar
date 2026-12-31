@@ -2021,23 +2021,58 @@ code {
 }
 
 .feedback-row {
-  display: grid;
-  grid-template-columns: 1fr 1fr auto;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding: 5px 10px 7px;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  background: transparent;
+}
+
+.feedback-row-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
   gap: 8px;
+  min-height: 26px;
+}
+
+.feedback-row-title {
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--text-soft);
+}
+
+.feedback-remove {
+  flex-shrink: 0;
+}
+
+.feedback-row-fields {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 2px 10px;
   align-items: center;
 }
 
 .feedback-input {
   width: 100%;
   min-width: 0;
-  padding: 8px 11px;
-  border-radius: 9px;
+  padding: 5px 2px;
   border: 1px solid var(--border-strong);
+  border-radius: 9px;
   background: var(--surface);
   color: var(--text);
   font-size: 13.5px;
   line-height: 1.6;
   transition: border-color 0.15s, box-shadow 0.15s;
+}
+
+.feedback-row .feedback-input {
+  border: 0;
+  background: var(--surface-2);
+  border-radius: 7px;
+  padding: 6px 9px;
 }
 
 .feedback-input:focus {
@@ -2046,16 +2081,31 @@ code {
   box-shadow: 0 0 0 3px var(--accent-soft);
 }
 
+.feedback-row .feedback-input:focus {
+  outline: 1px solid var(--accent);
+  outline-offset: -1px;
+  box-shadow: none;
+}
+
 .feedback-input::placeholder {
   color: var(--muted);
   opacity: 0.75;
 }
 
 .feedback-add {
-  align-self: flex-start;
-  padding: 6px 11px;
+  align-self: center;
+  padding: 4px 10px;
+  border: 0;
+  border-radius: 8px;
+  background: transparent;
+  color: var(--accent-text);
   font-size: 12.5px;
-  border-radius: 9px;
+  font-weight: 600;
+}
+
+.feedback-add:hover:not(:disabled) {
+  background: var(--accent-soft);
+  color: var(--accent-text);
 }
 
 .feedback-send-box {
@@ -2145,13 +2195,10 @@ code {
   }
 }
 
-@media (max-width: 520px) {
-  .feedback-row {
-    grid-template-columns: 1fr auto;
-  }
-
-  .feedback-row .feedback-word {
-    grid-column: 1 / -1;
+@media (max-width: 640px) {
+  .feedback-row-fields {
+    grid-template-columns: 1fr;
+    gap: 2px;
   }
 }
 
