@@ -1,32 +1,27 @@
-import { countWords, escapeHtml, faNum, formatBytes } from "./format";
+import { countWords, escapeHtml, faNum } from "./format";
 import { icon } from "./icons";
 import { buildCompareHtml, renderReport } from "./report";
 import type { AppState } from "./state";
 
-function renderFileInfo(state: AppState): string {
-  if (!state.file) return "";
-  const f = state.file;
-  const fmtLabel = f.format === "txt" ? "TXT" : "Markdown";
+function renderFileToolbar(state: AppState): string {
+  const uploadBtn = `
+    <button class="btn btn-soft btn-sm" data-action="pick-file">${icon("folderOpen", 15)} انتخاب فایل</button>
+    <input type="file" id="file-input" data-input="file" accept=".txt,.md,.markdown,text/plain,text/markdown" hidden />`;
+  if (state.file) {
+    const f = state.file;
+    return `
+      <div class="file-toolbar">
+        <span class="file-name" title="${escapeHtml(f.name)}">${escapeHtml(f.name)}</span>
+        <button class="icon-btn danger sm" data-action="remove-file" title="حذف فایل" aria-label="حذف فایل">${icon("x", 14)}</button>
+        ${uploadBtn}
+      </div>`;
+  }
   return `
-    <div class="file-chip">
-      ${icon("fileText", 16)}
-      <span class="file-name" title="${escapeHtml(f.name)}">${escapeHtml(f.name)}</span>
-      <span class="file-meta">${fmtLabel} · ${formatBytes(f.size)}</span>
-      <button class="icon-btn danger sm" data-action="remove-file" title="حذف فایل" aria-label="حذف فایل">${icon("x", 14)}</button>
-    </div>`;
-}
-
-function renderDropzone(): string {
-  return `
-    <div class="dropzone" data-dropzone>
-      <div class="dropzone-top">
-        <span class="dropzone-icon">${icon("upload", 17)}</span>
-        <span class="dropzone-title">فایل را اینجا رها کنید</span>
+    <div class="file-toolbar dropzone">
+      <div class="dropzone-row">
+        <span class="dropzone-title">${icon("upload", 15)} فایل را اینجا رها کنید</span>
         <span class="dropzone-hint">فرمت‌های پشتیبانی‌شده: TXT، MD</span>
-      </div>
-      <div class="dropzone-actions">
-        <button class="btn btn-soft btn-sm" data-action="pick-file">${icon("folderOpen", 15)} انتخاب از حافظه</button>
-        <input type="file" id="file-input" data-input="file" accept=".txt,.md,.markdown,text/plain,text/markdown" hidden />
+        ${uploadBtn}
       </div>
     </div>`;
 }
@@ -88,8 +83,6 @@ export function renderWorkspace(state: AppState): string {
 
   return `
     <section class="workspace" aria-label="فضای اصلاح متن">
-      ${renderDropzone()}
-      ${renderFileInfo(state)}
 
       <div class="editor-grid">
         <div class="panel">
@@ -102,6 +95,7 @@ export function renderWorkspace(state: AppState): string {
             </div>
           </div>
           ${inputBody}
+          ${renderFileToolbar(state)}
         </div>
 
         <div class="panel">
