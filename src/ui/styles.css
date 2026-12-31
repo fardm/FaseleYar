@@ -28,6 +28,8 @@
   --danger-soft: #fbe8e6;
   --success: #2c7a55;
   --success-soft: #e2f4ea;
+  --purple: #7a4fbf;
+  --purple-soft: #efe8fb;
   --menu-bg: #e4ebf8;
   --menu-hover: #ffffff;
   --menu-divider: #cdd7ea;
@@ -73,6 +75,8 @@
   --danger-soft: #3a1d1b;
   --success: #6cc79a;
   --success-soft: #16301f;
+  --purple: #b79ef2;
+  --purple-soft: #2a2142;
   --menu-bg: #26334b;
   --menu-hover: #33435f;
   --menu-divider: #3b4c6a;
@@ -1143,8 +1147,8 @@ code {
 }
 
 .stat-norm .stat-icon {
-  background: var(--success-soft);
-  color: var(--success);
+  background: var(--purple-soft);
+  color: var(--purple);
 }
 
 .stat-suggest .stat-icon {
@@ -1392,6 +1396,11 @@ code {
 .cat-compound {
   background: var(--amber-soft);
   color: var(--amber);
+}
+
+.cat-normalization {
+  background: var(--purple-soft);
+  color: var(--purple);
 }
 
 .cat-norm {
