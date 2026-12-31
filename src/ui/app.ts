@@ -646,9 +646,23 @@ function render(): void {
     }
   }
   const scrollY = window.scrollY;
+  // A re-render inside the open feedback modal must not replay its entry
+  // animation or reset the modal's own scroll position.
+  const prevFeedbackModal = root.querySelector<HTMLElement>(".modal-feedback");
+  const prevFeedbackScroll = prevFeedbackModal ? prevFeedbackModal.scrollTop : null;
+  const prevRows = root.querySelector<HTMLElement>(".modal-feedback .feedback-rows");
+  const prevRowsScroll = prevRows ? prevRows.scrollTop : null;
 
   root.innerHTML = renderAppHtml();
   root.dataset.ready = "true";
+
+  if (prevFeedbackModal && state.feedbackOpen) {
+    root.querySelector<HTMLElement>('.modal-backdrop[data-modal="feedback"]')?.classList.add("is-stable");
+    const modal = root.querySelector<HTMLElement>(".modal-feedback");
+    if (modal && prevFeedbackScroll !== null) modal.scrollTop = prevFeedbackScroll;
+    const rowsEl = root.querySelector<HTMLElement>(".modal-feedback .feedback-rows");
+    if (rowsEl && prevRowsScroll !== null) rowsEl.scrollTop = prevRowsScroll;
+  }
 
   if (activeId) {
     const el = document.getElementById(activeId) as HTMLInputElement | HTMLTextAreaElement | null;
@@ -998,6 +1012,10 @@ function handleAction(action: string, el: HTMLElement): void {
       state.feedbackRows = [...state.feedbackRows, newFeedbackRow()];
       state.feedbackError = null;
       render();
+      {
+        const list = root.querySelector<HTMLElement>(".modal-feedback .feedback-rows");
+        if (list) list.scrollTop = list.scrollHeight;
+      }
       document.getElementById(`fb-word-${state.feedbackRows.length - 1}`)?.focus({ preventScroll: true });
       break;
     case "feedback-remove":

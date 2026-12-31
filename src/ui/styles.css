@@ -1936,6 +1936,11 @@ code {
   margin-inline-start: auto;
 }
 
+.modal-backdrop.is-stable,
+.modal-backdrop.is-stable .modal {
+  animation: none;
+}
+
 .modal-backdrop-top {
   z-index: 950;
 }
@@ -2111,6 +2116,7 @@ code {
 .feedback-send-box {
   display: flex;
   align-items: stretch;
+  margin-top: 6px;
   border: 1px solid var(--border);
   border-radius: var(--radius);
   background: transparent;
