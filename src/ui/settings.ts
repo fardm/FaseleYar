@@ -165,6 +165,9 @@ export function renderSettingsTab(state: AppState): string {
       : renderGeneralTab(state);
   return `
     <section class="tab-panel" aria-label="تنظیمات">
+      <div class="settings-top">
+        <button class="settings-back" data-action="set-tab" data-tab="workspace">${icon("arrowRight", 16)} بازگشت به صفحه اصلی</button>
+      </div>
       <div class="subtabs" role="tablist" aria-label="بخش‌های تنظیمات">
         ${SETTINGS_TABS.map(
           (t) => `

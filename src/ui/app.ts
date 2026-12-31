@@ -563,7 +563,6 @@ async function handleSettingsImport(file: File): Promise<void> {
 // ---------------------------------------------------------------------------
 
 function renderHeader(): string {
-  const inSettings = state.tab === "settings";
   return `
     <header class="topbar">
       <div class="topbar-inner">
@@ -575,8 +574,8 @@ function renderHeader(): string {
         </a>
         <div class="header-actions">
           <button class="btn btn-soft header-btn" data-action="open-feedback">${icon("flag", 16)} ارسال گزارش</button>
-          <button class="btn btn-soft header-btn" data-action="set-tab" data-tab="${inSettings ? "workspace" : "settings"}">
-            ${inSettings ? `${icon("arrowRight", 16)} بازگشت به صفحه اصلی` : `${icon("settings", 16)} تنظیمات`}
+          <button class="btn btn-soft header-btn" data-action="set-tab" data-tab="settings">
+            ${icon("settings", 16)} تنظیمات
           </button>
         </div>
       </div>

@@ -292,6 +292,30 @@ code {
   flex-shrink: 0;
 }
 
+.settings-top {
+  display: flex;
+  justify-content: flex-start;
+}
+
+.settings-back {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background: none;
+  border: none;
+  padding: 0;
+  margin-bottom: 14px;
+  font: inherit;
+  font-size: 14.5px;
+  color: var(--muted);
+  cursor: pointer;
+  transition: color 0.15s;
+}
+
+.settings-back:hover {
+  color: var(--accent-text);
+}
+
 .subtabs {
   display: inline-flex;
   align-items: center;
