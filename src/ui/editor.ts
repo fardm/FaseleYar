@@ -1,4 +1,4 @@
-import { countWords, escapeHtml, faNum } from "./format";
+import { escapeHtml } from "./format";
 import { icon } from "./icons";
 import { buildCompareHtml, renderReport } from "./report";
 import type { AppState } from "./state";
@@ -26,15 +26,9 @@ function renderFileToolbar(state: AppState): string {
 export function renderWorkspace(state: AppState): string {
   const res = state.result;
   const hasInput = state.input.trim().length > 0;
-  const words = countWords(state.input);
-  const stale = res && state.resultInput !== null && state.input !== state.resultInput;
   const outputBadge = state.busy
     ? `<span class="badge badge-busy"><span class="spinner sm"></span> در حال پردازش</span>`
-    : stale
-      ? `<span class="badge badge-warn" id="output-stale">مربوط به نسخه قبلی ورودی</span>`
-      : res
-        ? `<span class="badge" id="output-stale" hidden></span>`
-        : "";
+    : "";
 
   const compareHtml = res && state.compare ? buildCompareHtml(state.input, res.changes) : null;
 
@@ -86,9 +80,8 @@ export function renderWorkspace(state: AppState): string {
           <div class="panel-head">
             <div class="panel-title">${icon("fileText", 18)}<span>متن ورودی</span></div>
             <div class="panel-meta">
-              <span class="counter" id="char-count">${faNum(state.input.length)} کاراکتر</span>
-              <span class="counter" id="word-count">${faNum(words)} کلمه</span>
-              <button class="icon-btn" data-action="clear-input" title="پاک کردن متن" aria-label="پاک کردن متن" ${hasInput || state.file ? "" : "disabled"}>${icon("trash", 16)}</button>
+              <button class="btn btn-sm btn-soft" data-action="paste" title="پیست متن" aria-label="پیست متن">${icon("clipboardCopy", 14)} جایگذاری</button>
+              <button class="btn btn-sm btn-soft" data-action="clear-input" title="پاک کردن متن" aria-label="پاک کردن متن" ${hasInput || state.file ? "" : "disabled"}>${icon("eraser", 14)} پاک کردن</button>
             </div>
           </div>
           ${inputBody}

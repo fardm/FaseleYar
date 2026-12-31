@@ -374,9 +374,6 @@ function onMainInput(value: string): void {
   // Typing clears the highlight marks, so the backdrop shows the plain text again.
   const backdrop = document.getElementById("input-backdrop");
   if (backdrop) backdrop.innerHTML = escapeHtml(value) + (value.endsWith("\n") ? "\n" : "");
-  // keep previous output, but mark it as stale
-  const badge = root.querySelector<HTMLElement>("#output-stale");
-  if (badge) badge.hidden = !(state.result && state.input !== state.resultInput);
   if (state.settings.saveInputText) scheduleSavedInput();
 }
 
@@ -469,6 +466,36 @@ async function pickSourceFile(): Promise<void> {
     if (err instanceof DOMException && err.name === "AbortError") return;
     const message = err instanceof Error ? err.message : String(err);
     toast("باز کردن فایل ممکن نشد: " + message, "error");
+  }
+}
+
+async function pasteFromClipboard(): Promise<void> {
+  try {
+    if (!navigator.clipboard || !navigator.clipboard.readText) {
+      toast("پیست از حافظه در این مرورگر پشتیبانی نمی‌شود.", "error");
+      return;
+    }
+    const text = await navigator.clipboard.readText();
+    if (!text) {
+      toast("حافظه خالی است.", "info");
+      return;
+    }
+    // Clear file association since we're pasting plain text
+    state.file = null;
+    state.fileSaved = false;
+    sourceHandle = null;
+    sourceHadBom = false;
+    state.input = text;
+    state.result = null;
+    state.resultInput = null;
+    state.accepted = [];
+    state.compare = false;
+    if (state.settings.saveInputText) saveInput(text, storage);
+    render();
+    document.getElementById("input-text")?.focus();
+  } catch (err) {
+    const message = err instanceof Error ? err.message : String(err);
+    toast("پیست از حافظه ممکن نشد: " + message, "error");
   }
 }
 
@@ -853,6 +880,9 @@ function handleAction(action: string, el: HTMLElement): void {
       break;
     case "pick-file":
       void pickSourceFile();
+      break;
+    case "paste":
+      void pasteFromClipboard();
       break;
     case "remove-file":
       state.file = null;
