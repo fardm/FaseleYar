@@ -1,6 +1,6 @@
 import { escapeHtml, fa } from "./format";
 import { icon } from "./icons";
-import type { AppState, FeedbackKind, FeedbackRow } from "./state";
+import type { AppState, FeedbackRow } from "./state";
 
 /** Public Telegram chat that receives reports. The report text is pasted from the clipboard. */
 export const TELEGRAM_DIRECT_URL = "https://t.me/ifard_ir?direct";
@@ -8,21 +8,12 @@ export const TELEGRAM_DIRECT_URL = "https://t.me/ifard_ir?direct";
 /** GitHub repository of the project, taken from the official project links. */
 export const GITHUB_REPO = "fardm/FaseleYar";
 
-export const FEEDBACK_GUIDE =
-  "پس از تکمیل گزارش، روی دکمه کپی گزارش کلیک کنید. سپس می‌توانید گزارش را از طریق تلگرام یا گیت‌هاب ارسال کنید.";
+export const FEEDBACK_TITLE = "گزارش | فاصله‌یار";
 
-export const FEEDBACK_TITLES: Record<FeedbackKind, string> = {
-  error: "گزارش اشتباه | فاصله‌یار",
-  word: "پیشنهاد واژه جدید | فاصله‌یار",
-};
-
-export const FEEDBACK_DESCRIPTIONS: Record<FeedbackKind, string> = {
-  error: "اگر واژه یا عبارتی به‌اشتباه اصلاح شده آن را گزارش کنید.",
-  word: "اگر واژه‌ای اصلاح نشده آن را پیشنهاد دهید تا به فهرست واژه‌ها اضافه شود.",
-};
+export const FEEDBACK_DESCRIPTION = "اگر عبارتی به‌اشتباه اصلاح شده یا واژه‌ای اصلاح نشده آن را گزارش کنید.";
 
 /** Builds the plain-text report message. Empty rows/notes are omitted. */
-export function buildFeedbackMessage(kind: FeedbackKind, rows: Array<Pick<FeedbackRow, "word" | "note">>): string {
+export function buildFeedbackMessage(rows: Array<Pick<FeedbackRow, "word" | "note">>): string {
   const items = rows
     .map((r) => ({ word: r.word.trim(), note: r.note.trim() }))
     .filter((r) => r.word !== "");
@@ -32,22 +23,19 @@ export function buildFeedbackMessage(kind: FeedbackKind, rows: Array<Pick<Feedba
     if (r.note) lines.push(r.note);
     return lines.join("\n");
   });
-  return `${FEEDBACK_TITLES[kind]}\n\n${blocks.join("\n\n")}`;
+  return `${FEEDBACK_TITLE}\n\n${blocks.join("\n\n")}`;
 }
 
 /** GitHub "new issue" URL with a prefilled title and body. */
-export function buildGithubIssueUrl(kind: FeedbackKind, message: string): string {
-  const title = encodeURIComponent(FEEDBACK_TITLES[kind]);
+export function buildGithubIssueUrl(message: string): string {
+  const title = encodeURIComponent(FEEDBACK_TITLE);
   const body = encodeURIComponent(message);
   return `https://github.com/${GITHUB_REPO}/issues/new?title=${title}&body=${body}`;
 }
 
 export function renderFeedbackModal(state: AppState): string {
   if (!state.feedbackOpen) return "";
-  const kind = state.feedbackKind;
   const rows = state.feedbackRows;
-  const hasWord = rows.some((r) => r.word.trim() !== "");
-  const canSend = hasWord && state.feedbackCopied;
   const rowHtml = rows
     .map(
       (row, i) => `
@@ -59,9 +47,6 @@ export function renderFeedbackModal(state: AppState): string {
     )
     .join("");
 
-  const copyLabel = state.feedbackJustCopied ? "کپی شد" : "کپی گزارش";
-  const copyIcon = state.feedbackJustCopied ? "check" : "copy";
-
   return `
     <div class="modal-backdrop" data-modal="feedback">
       <div class="modal modal-feedback" role="dialog" aria-modal="true" aria-labelledby="feedback-modal-title">
@@ -70,21 +55,28 @@ export function renderFeedbackModal(state: AppState): string {
           <h2 id="feedback-modal-title">ارسال گزارش</h2>
           <button class="icon-btn modal-close" type="button" data-action="feedback-close" title="بستن" aria-label="بستن">${icon("x", 16)}</button>
         </div>
-        <div class="subtabs" role="tablist" aria-label="نوع گزارش">
-          <button class="subtab ${kind === "error" ? "active" : ""}" type="button" role="tab" aria-selected="${kind === "error"}" data-action="feedback-kind" data-kind="error">گزارش اشتباه</button>
-          <button class="subtab ${kind === "word" ? "active" : ""}" type="button" role="tab" aria-selected="${kind === "word"}" data-action="feedback-kind" data-kind="word">پیشنهاد واژه جدید</button>
-        </div>
-        <p class="modal-text feedback-desc">${FEEDBACK_DESCRIPTIONS[kind]}</p>
+        <p class="modal-text feedback-desc">${FEEDBACK_DESCRIPTION}</p>
         <div class="feedback-rows">${rowHtml}</div>
         <button class="btn btn-soft feedback-add" type="button" data-action="feedback-add">${icon("plus", 15)} افزودن مورد</button>
-        <p class="modal-text feedback-guide">${FEEDBACK_GUIDE}</p>
         ${state.feedbackError ? `<p class="form-error">${icon("warning", 15)} ${escapeHtml(state.feedbackError)}</p>` : ""}
-        <div class="modal-actions feedback-actions">
-          <button class="btn btn-primary" type="button" data-action="feedback-copy" id="feedback-copy-btn" ${hasWord ? "" : "disabled"}>${icon(copyIcon, 15)} ${copyLabel}</button>
-        </div>
-        <div class="feedback-send-row">
-          <button class="btn btn-soft" type="button" data-action="feedback-telegram" id="feedback-telegram-btn" ${canSend ? "" : "disabled"}>${icon("send", 15)} ارسال به تلگرام</button>
-          <button class="btn btn-soft" type="button" data-action="feedback-github" id="feedback-github-btn" ${canSend ? "" : "disabled"}>${icon("github", 15)} ارسال در گیت‌هاب</button>
+        <div class="feedback-send-box">
+          <div class="feedback-method">
+            <div class="feedback-method-head">
+              <span class="feedback-method-icon" aria-hidden="true">${icon("send", 15)}</span>
+              <span class="feedback-method-title">تلگرام</span>
+            </div>
+            <p class="feedback-method-desc">گزارش را در دایرکت تلگرام ارسال کنید.</p>
+            <button class="btn btn-soft feedback-method-btn" type="button" data-action="feedback-telegram" id="feedback-telegram-btn">${icon("send", 15)} ارسال در تلگرام</button>
+          </div>
+          <div class="feedback-method-divider" role="separator"></div>
+          <div class="feedback-method">
+            <div class="feedback-method-head">
+              <span class="feedback-method-icon" aria-hidden="true">${icon("github", 15)}</span>
+              <span class="feedback-method-title">گیت‌هاب</span>
+            </div>
+            <p class="feedback-method-desc">گزارش را در گیت‌هاب ثبت کنید.</p>
+            <button class="btn btn-soft feedback-method-btn" type="button" data-action="feedback-github" id="feedback-github-btn">${icon("github", 15)} ارسال در گیت‌هاب</button>
+          </div>
         </div>
       </div>
     </div>`;

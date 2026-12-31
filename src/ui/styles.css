@@ -1936,12 +1936,6 @@ code {
   margin-inline-start: auto;
 }
 
-.modal-feedback .subtabs {
-  margin-bottom: 0;
-  width: fit-content;
-  max-width: 100%;
-}
-
 .feedback-desc {
   font-size: 13px;
   line-height: 1.8;
@@ -1994,39 +1988,88 @@ code {
   border-radius: 9px;
 }
 
-.feedback-guide {
-  font-size: 12.5px;
-  line-height: 1.8;
-  padding: 8px 11px;
-  border-radius: 9px;
-  background: var(--surface-2);
-  border: 1px solid var(--border);
-}
-
-.feedback-actions {
-  margin-top: 0;
-}
-
-.feedback-send-row {
+.feedback-send-box {
   display: flex;
-  justify-content: flex-end;
-  gap: 8px;
-  flex-wrap: wrap;
+  align-items: stretch;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: transparent;
+  padding: 0 14px;
 }
 
-.feedback-send-row .btn {
-  flex: 1 1 160px;
+.feedback-method {
+  display: flex;
+  flex: 1 1 0;
+  min-width: 0;
+  flex-direction: column;
+  gap: 6px;
+  padding: 12px 0;
+}
+
+.feedback-method-head {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+}
+
+.feedback-method-icon {
+  display: inline-flex;
+  align-items: center;
   justify-content: center;
+  color: var(--accent);
 }
 
-@media (max-width: 520px) {
-  .feedback-send-row {
+.feedback-method-title {
+  font-size: 13.5px;
+  font-weight: 600;
+  color: var(--text);
+}
+
+.feedback-method-desc {
+  font-size: 12.5px;
+  line-height: 1.7;
+  color: var(--muted);
+}
+
+.feedback-method-btn {
+  width: 100%;
+  justify-content: center;
+  padding: 7px 12px;
+  font-size: 13px;
+  border-radius: 9px;
+  margin-top: auto;
+}
+
+.feedback-method-divider {
+  flex: 0 0 1px;
+  width: 1px;
+  background: var(--border);
+  margin: 12px 0;
+}
+
+.feedback-send-box .feedback-method:first-child {
+  padding-inline-end: 14px;
+}
+
+.feedback-send-box .feedback-method:last-child {
+  padding-inline-start: 14px;
+}
+
+@media (max-width: 640px) {
+  .feedback-send-box {
     flex-direction: column;
   }
 
-  .feedback-send-row .btn {
-    flex: 1 1 auto;
-    width: 100%;
+  .feedback-send-box .feedback-method:first-child,
+  .feedback-send-box .feedback-method:last-child {
+    padding-inline: 0;
+  }
+
+  .feedback-method-divider {
+    flex: 0 0 1px;
+    width: auto;
+    height: 1px;
+    margin: 0;
   }
 }
 

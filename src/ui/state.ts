@@ -3,8 +3,6 @@ import type { AppSettings } from "../preferences/settings";
 
 export type TabId = "workspace" | "settings";
 
-export type FeedbackKind = "error" | "word";
-
 export interface FeedbackRow {
   id: string;
   word: string;
@@ -65,13 +63,8 @@ export interface AppState {
   confirmSave: boolean;
   /** Report / word-suggestion modal */
   feedbackOpen: boolean;
-  feedbackKind: FeedbackKind;
   feedbackRows: FeedbackRow[];
   feedbackError: string | null;
-  /** True after the report text was copied successfully; cleared on any form change */
-  feedbackCopied: boolean;
-  /** Shows the temporary "کپی شد" label on the copy button */
-  feedbackJustCopied: boolean;
   busy: boolean;
   exDraft: ExceptionDraft | null;
   exError: string | null;
