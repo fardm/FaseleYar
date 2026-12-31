@@ -4,7 +4,7 @@ export const CATEGORY_LABELS: Record<Category, string> = {
   prefix: "پیشوند",
   suffix: "پسوند",
   compound: "ترکیب",
-  normalization: "یکسان‌سازی",
+  normalization: "مرتب‌سازی",
 };
 
 export const CATEGORY_ORDER: Category[] = ["prefix", "suffix", "compound", "normalization"];

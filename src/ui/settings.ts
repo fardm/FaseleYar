@@ -90,7 +90,7 @@ const CATEGORY_OPTIONS: Array<{ value: Category; label: string; desc: string }> 
   { value: "prefix", label: "پیشوندهای فعلی", desc: "چسباندن «می» و «نمی» به صورت‌های کتابی و محاوره‌ای افعال (میکند ← می‌کند، میرم ← می‌رم)" },
   { value: "suffix", label: "پسوندها", desc: "نیم‌فاصله پیش از ها، های، هایی، تر، ترین، ی اضافه و ای نکره (کتاب ها ← کتاب‌ها، کلمه ی ← کلمه‌ی، خانه ای ← خانه‌ای)" },
   { value: "compound", label: "کلمات و ترکیبات مرکب", desc: "اصلاح ترکیبات فرهنگ لغت (دانش آموز ← دانش‌آموز)" },
-  { value: "normalization", label: "یکسان‌سازی فاصله‌ها", desc: "فاصله‌های اضافه، فاصله پیش از علائم و نیم‌فاصله‌های نادرست" },
+  { value: "normalization", label: "مرتب‌سازی فاصله‌ها", desc: "فاصله‌های اضافه، فاصله پیش از علائم و نیم‌فاصله‌های نادرست" },
 ];
 
 const SETTINGS_TABS: Array<{ id: SettingsTab; label: string; icon: Parameters<typeof icon>[0] }> = [

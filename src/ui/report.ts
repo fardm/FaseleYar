@@ -17,7 +17,7 @@ export function renderStats(state: AppState): string {
     { label: "پیشوند", value: s.prefixes, icon: "arrowRightFromLine", cls: "stat-prefix" },
     { label: "پسوند", value: s.suffixes, icon: "arrowLeftFromLine", cls: "stat-suffix" },
     { label: "ترکیب", value: s.compounds, icon: "squareAxisVertical", cls: "stat-compound" },
-    { label: "یکسان‌سازی", value: s.normalization, icon: "textInitial", cls: "stat-norm" },
+    { label: "مرتب‌سازی", value: s.normalization, icon: "textInitial", cls: "stat-norm" },
   ];
   return `
     <section class="stats" aria-label="گزارش آماری">
