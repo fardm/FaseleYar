@@ -11,10 +11,7 @@ function renderFileToolbar(state: AppState): string {
     const f = state.file;
     return `
       <div class="file-toolbar">
-        <span class="file-name" title="${escapeHtml(f.name)}">${escapeHtml(f.name)}</span>
-        <button class="icon-btn danger sm" data-action="remove-file" title="حذف فایل" aria-label="حذف فایل">${icon("x", 14)}</button>
-        ${uploadBtn}
-      </div>`;
+        <div class="file-name-box">          <span class="file-name" title="${escapeHtml(f.name)}">${escapeHtml(f.name)}</span>          <button class="icon-btn danger sm" data-action="remove-file" title="حذف فایل" aria-label="حذف فایل">${icon("x", 14)}</button>        </div>        ${uploadBtn}      </div>`;
   }
   return `
     <div class="file-toolbar dropzone">
