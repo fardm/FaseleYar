@@ -617,7 +617,7 @@ function renderAppHtml(): string {
       </footer>
     </div>
     ${renderSaveModal()}
-    ${renderFeedbackModal()}`;
+    ${renderFeedbackModal(state)}`;
 }
 
 /**

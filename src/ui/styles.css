@@ -2493,3 +2493,9 @@ mark.diff-new.temp-highlight {
   justify-content: center;
   text-decoration: none;
 }
+
+@media (max-width: 520px) {
+  .feedback-simple-actions {
+    grid-template-columns: 1fr;
+  }
+}

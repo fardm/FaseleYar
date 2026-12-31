@@ -1,12 +1,14 @@
 import { icon } from "./icons";
+import type { AppState } from "./state";
 
 /** Direct Telegram chat of the project. */
 export const TELEGRAM_DIRECT_URL = "https://t.me/ifard_ir?direct";
 
 /** GitHub Issues page of the project. */
-export const GITHUB_ISSUES_URL = "https://github.com/fardm/FaseleYar/issues";
+export const GITHUB_ISSUES_URL = "https://github.com/fardm/FaseleYar/issues/new";
 
-export function renderFeedbackModal(): string {
+export function renderFeedbackModal(state: AppState): string {
+  if (!state.feedbackOpen) return "";
   return `
     <div class="modal-backdrop" data-modal="feedback">
       <div class="modal modal-feedback modal-feedback-simple" role="dialog" aria-modal="true" aria-labelledby="feedback-modal-title">
