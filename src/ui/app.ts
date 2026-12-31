@@ -13,6 +13,12 @@ import {
 } from "../preferences/settings";
 import { getBrowserStorage } from "../preferences/storage";
 import { renderWorkspace } from "./editor";
+import {
+  buildFeedbackMessage,
+  buildGithubIssueUrl,
+  renderFeedbackModal,
+  TELEGRAM_DIRECT_URL,
+} from "./feedback";
 import { countWords, escapeHtml, faNum } from "./format";
 import { icon, type IconName } from "./icons";
 import { renderSettingsTab } from "./settings";
@@ -25,6 +31,7 @@ let state: AppState;
 let root: HTMLElement;
 let toastLayer: HTMLElement;
 let saveTimer: number | null = null;
+let copyLabelTimer: number | null = null;
 let inlineEditor: HTMLElement | null = null;
 
 const DARK_MQ = typeof window !== "undefined" && window.matchMedia ? window.matchMedia("(prefers-color-scheme: dark)") : null;
@@ -75,6 +82,12 @@ function createInitialState(): AppState {
     manualOverrides: {},
     menuOpen: false,
     confirmSave: false,
+    feedbackOpen: false,
+    feedbackKind: "error",
+    feedbackRows: [{ id: "fb-initial", word: "", note: "" }],
+    feedbackError: null,
+    feedbackCopied: false,
+    feedbackJustCopied: false,
     busy: false,
     exDraft: null,
     exError: null,
@@ -563,9 +576,12 @@ function renderHeader(): string {
             <h1>فاصله‌یار</h1>
           </div>
         </a>
-        <button class="btn btn-soft header-btn" data-action="set-tab" data-tab="${inSettings ? "workspace" : "settings"}">
-          ${inSettings ? `${icon("arrowRight", 16)} بازگشت به صفحه اصلی` : `${icon("settings", 16)} تنظیمات`}
-        </button>
+        <div class="header-actions">
+          <button class="btn btn-soft header-btn" data-action="open-feedback">${icon("flag", 16)} ارسال گزارش</button>
+          <button class="btn btn-soft header-btn" data-action="set-tab" data-tab="${inSettings ? "workspace" : "settings"}">
+            ${inSettings ? `${icon("arrowRight", 16)} بازگشت به صفحه اصلی` : `${icon("settings", 16)} تنظیمات`}
+          </button>
+        </div>
       </div>
     </header>`;
 }
@@ -611,7 +627,8 @@ function renderAppHtml(): string {
         </div>
       </footer>
     </div>
-    ${renderSaveModal()}`;
+    ${renderSaveModal()}
+    ${renderFeedbackModal(state)}`;
 }
 
 /**
@@ -809,6 +826,134 @@ function newExDraft(): ExceptionDraft {
   return { id: null, type: "ignore", phrase: "", replacement: "" };
 }
 
+function newFeedbackRow(): { id: string; word: string; note: string } {
+  return { id: makeId("fb"), word: "", note: "" };
+}
+
+function closeFeedback(): void {
+  state.feedbackOpen = false;
+  state.feedbackError = null;
+  state.feedbackCopied = false;
+  state.feedbackJustCopied = false;
+  if (copyLabelTimer !== null) {
+    window.clearTimeout(copyLabelTimer);
+    copyLabelTimer = null;
+  }
+  render();
+  root.querySelector<HTMLElement>('[data-action="open-feedback"]')?.focus({ preventScroll: true });
+}
+
+/** Clears the copied state after the report form changes. */
+function invalidateFeedbackCopy(): void {
+  state.feedbackCopied = false;
+  state.feedbackJustCopied = false;
+  if (copyLabelTimer !== null) {
+    window.clearTimeout(copyLabelTimer);
+    copyLabelTimer = null;
+  }
+}
+
+/** Enables the copy button when a word exists; send buttons only after a successful copy. */
+function updateFeedbackSendState(): void {
+  const hasWord = state.feedbackRows.some((r) => r.word.trim() !== "");
+  const copyBtn = document.getElementById("feedback-copy-btn") as HTMLButtonElement | null;
+  if (copyBtn) copyBtn.disabled = !hasWord;
+  const canSend = hasWord && state.feedbackCopied;
+  const telegramBtn = document.getElementById("feedback-telegram-btn") as HTMLButtonElement | null;
+  if (telegramBtn) telegramBtn.disabled = !canSend;
+  const githubBtn = document.getElementById("feedback-github-btn") as HTMLButtonElement | null;
+  if (githubBtn) githubBtn.disabled = !canSend;
+}
+
+/** Copies text and reports whether the clipboard holds it. */
+async function tryCopyText(text: string): Promise<boolean> {
+  try {
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      await navigator.clipboard.writeText(text);
+      return true;
+    }
+  } catch {
+    // fall through to the legacy path
+  }
+  try {
+    const ta = document.createElement("textarea");
+    ta.value = text;
+    ta.setAttribute("readonly", "");
+    ta.style.position = "fixed";
+    ta.style.top = "-1000px";
+    ta.style.opacity = "0";
+    document.body.appendChild(ta);
+    ta.select();
+    const ok = document.execCommand("copy");
+    ta.remove();
+    return ok;
+  } catch {
+    return false;
+  }
+}
+
+/** Opens an external page in a new tab; returns false when the browser blocks it. */
+function openExternal(url: string): boolean {
+  const win = window.open(url, "_blank");
+  if (!win) return false;
+  win.opener = null;
+  return true;
+}
+
+async function copyFeedback(): Promise<void> {
+  const message = buildFeedbackMessage(state.feedbackKind, state.feedbackRows);
+  if (!message) {
+    invalidateFeedbackCopy();
+    state.feedbackError = "حداقل یک واژه یا عبارت وارد کنید.";
+    render();
+    return;
+  }
+  const ok = await tryCopyText(message);
+  if (!ok) {
+    invalidateFeedbackCopy();
+    state.feedbackError = "کپی متن ممکن نشد. متن را دستی انتخاب و کپی کنید.";
+    render();
+    return;
+  }
+  state.feedbackError = null;
+  state.feedbackCopied = true;
+  state.feedbackJustCopied = true;
+  render();
+  if (copyLabelTimer !== null) window.clearTimeout(copyLabelTimer);
+  copyLabelTimer = window.setTimeout(() => {
+    copyLabelTimer = null;
+    state.feedbackJustCopied = false;
+    const btn = document.getElementById("feedback-copy-btn");
+    if (btn && state.feedbackOpen) {
+      btn.innerHTML = `${icon("copy", 15)} کپی گزارش`;
+    }
+  }, 2000);
+}
+
+/** Opens Telegram or GitHub only after a successful copy of the current report. */
+function sendFeedback(kind: "telegram" | "github"): void {
+  const rows = state.feedbackRows;
+  if (!rows.some((r) => r.word.trim())) {
+    state.feedbackError = "حداقل یک واژه یا عبارت وارد کنید.";
+    render();
+    return;
+  }
+  if (!state.feedbackCopied) {
+    state.feedbackError = "ابتدا روی دکمهٔ «کپی گزارش» کلیک کنید.";
+    render();
+    return;
+  }
+  const url = kind === "telegram" ? TELEGRAM_DIRECT_URL : buildGithubIssueUrl(state.feedbackKind, buildFeedbackMessage(state.feedbackKind, rows));
+  state.feedbackError = null;
+  if (!openExternal(url)) {
+    state.feedbackError =
+      kind === "telegram"
+        ? "باز کردن تلگرام ممکن نشد. متن گزارش در کلیپ‌بورد است و می‌توانید آن را دستی ارسال کنید."
+        : "باز کردن گیت‌هاب ممکن نشد. متن گزارش در کلیپ‌بورد است و می‌توانید صفحهٔ مخزن را دستی باز کنید.";
+    render();
+  }
+}
+
 function handleAction(action: string, el: HTMLElement): void {
   const dataset = el.dataset;
   switch (action) {
@@ -872,6 +1017,49 @@ function handleAction(action: string, el: HTMLElement): void {
     case "save-cancel":
       state.confirmSave = false;
       render();
+      break;
+    case "open-feedback":
+      state.feedbackOpen = true;
+      state.feedbackKind = "error";
+      state.feedbackRows = [newFeedbackRow()];
+      state.feedbackError = null;
+      invalidateFeedbackCopy();
+      render();
+      document.getElementById("fb-word-0")?.focus({ preventScroll: true });
+      break;
+    case "feedback-close":
+      closeFeedback();
+      break;
+    case "feedback-kind":
+      if (dataset.kind === "error" || dataset.kind === "word") {
+        state.feedbackKind = dataset.kind;
+        state.feedbackError = null;
+        invalidateFeedbackCopy();
+        render();
+      }
+      break;
+    case "feedback-add":
+      state.feedbackRows = [...state.feedbackRows, newFeedbackRow()];
+      state.feedbackError = null;
+      invalidateFeedbackCopy();
+      render();
+      document.getElementById(`fb-word-${state.feedbackRows.length - 1}`)?.focus({ preventScroll: true });
+      break;
+    case "feedback-remove":
+      if (state.feedbackRows.length <= 1) break;
+      state.feedbackRows = state.feedbackRows.filter((r) => r.id !== dataset.id);
+      state.feedbackError = null;
+      invalidateFeedbackCopy();
+      render();
+      break;
+    case "feedback-copy":
+      void copyFeedback();
+      break;
+    case "feedback-telegram":
+      sendFeedback("telegram");
+      break;
+    case "feedback-github":
+      sendFeedback("github");
       break;
     case "save-confirm":
       state.confirmSave = false;
@@ -1146,6 +1334,26 @@ function bindEvents(): void {
     } else if (kind === "search") {
       state.filter.query = target.value;
       render();
+    } else if (kind === "feedback-word" || kind === "feedback-note") {
+      const row = state.feedbackRows.find((r) => r.id === target.dataset.id);
+      if (row) {
+        if (kind === "feedback-word") row.word = target.value;
+        else row.note = target.value;
+      }
+      state.feedbackError = null;
+      if (state.feedbackCopied || state.feedbackJustCopied) {
+        invalidateFeedbackCopy();
+        render();
+      } else {
+        updateFeedbackSendState();
+      }
+    }
+  });
+
+  window.addEventListener("keydown", (ev) => {
+    if (ev.key === "Escape" && state.feedbackOpen) {
+      ev.preventDefault();
+      closeFeedback();
     }
   });
 
