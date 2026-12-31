@@ -102,6 +102,12 @@ describe("regression: normalization", () => {
     expect(res.stats.normalization).toBe(2);
   });
 
+  it("removes space before period and exclamation mark", () => {
+    const res = fixText("سلام . خوبی ؟ عالی !");
+    expect(res.text).toBe("سلام. خوبی؟ عالی!");
+    expect(res.stats.normalization).toBe(3);
+  });
+
   it("normalizes spaces around ZWNJ", () => {
     expect(fixText("می‌ کند").text).toBe("می‌کند");
     expect(fixText("کتاب ‌ها").text).toBe("کتاب‌ها");

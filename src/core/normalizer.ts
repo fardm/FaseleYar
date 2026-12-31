@@ -82,7 +82,7 @@ export function collectNormalizationEdits(
   }
 
   // 3. Space before Persian punctuation
-  const beforePunct = /[ \t]+(?=[،؛؟])/g;
+  const beforePunct = /[ \t]+(?=[،؛؟.!])/g;
   while ((m = beforePunct.exec(working))) {
     const start = m.index;
     const end = start + m[0].length;
