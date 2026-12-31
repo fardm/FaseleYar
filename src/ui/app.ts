@@ -313,8 +313,13 @@ function openInlineEditor(target: HTMLElement): void {
   container.appendChild(btn);
   document.body.appendChild(container);
   container.style.position = "fixed";
-  container.style.left = `${Math.max(8, rect.left)}px`;
-  container.style.top = `${Math.max(8, rect.top - 36)}px`;
+  const containerWidth = 220;
+  let left = rect.left;
+  if (left + containerWidth > window.innerWidth - 8) left = Math.max(8, window.innerWidth - containerWidth - 8);
+  let top = rect.top - 36;
+  if (top < 8) top = Math.max(8, rect.bottom + 6);
+  container.style.left = `${left}px`;
+  container.style.top = `${top}px`;
   inlineEditor = container;
 
   const confirm = () => applyManualEdit(id, input.value);
