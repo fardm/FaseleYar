@@ -97,6 +97,45 @@ export function collectNormalizationEdits(
     });
   }
 
+  // 3b. Spaces just inside paired punctuation: « », ( ), [ ], { }
+  const pairs: Record<string, string> = { "«": "»", "(": ")", "[": "]", "{": "}" };
+  const closers: Record<string, string> = { "»": "«", ")": "(", "]": "[", "}": "{" };
+  const stacks: Record<string, number[]> = { "«": [], "(": [], "[": [], "{": [] };
+  const insideBase = { ...base, priority: 11, confidence: 0.9, rule: "space-inside-pairs" };
+  for (let i = 0; i < working.length; i++) {
+    if (isProtectedRange(protectedArr, i, i + 1)) continue;
+    const ch = working[i];
+    if (pairs[ch]) {
+      stacks[ch].push(i);
+      continue;
+    }
+    const opener = closers[ch];
+    if (!opener) continue;
+    const stack = stacks[opener];
+    const open = stack.pop();
+    if (open === undefined) continue;
+    const innerStart = open + 1;
+    const innerEnd = i;
+    if (innerEnd <= innerStart) continue;
+    const inner = working.slice(innerStart, innerEnd);
+    const lead = inner.match(/^[ \t]+(?=[^ \t\r\n])/);
+    if (lead) {
+      const start = innerStart;
+      const end = start + lead[0].length;
+      if (!isProtectedRange(protectedArr, start, end)) {
+        edits.push({ ...insideBase, start, end, replacement: "" });
+      }
+    }
+    const trail = inner.match(/(?<=[^ \t\r\n])[ \t]+$/);
+    if (trail) {
+      const start = innerEnd - trail[0].length;
+      const end = innerEnd;
+      if (!isProtectedRange(protectedArr, start, end)) {
+        edits.push({ ...insideBase, start, end, replacement: "" });
+      }
+    }
+  }
+
   // 4. Stray spaces around ZWNJ between Persian letters
   const aroundZwnj = new RegExp(`(?<=[${WORD_CHARS}])[ \\t]*\\u200C[ \\t]*(?=[${WORD_CHARS}])`, "g");
   while ((m = aroundZwnj.exec(working))) {

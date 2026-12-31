@@ -108,6 +108,12 @@ describe("regression: normalization", () => {
     expect(res.stats.normalization).toBe(3);
   });
 
+  it("removes spaces just inside paired punctuation and keeps outer spaces", () => {
+    const input = "این یک « متن نمونه » است. عبارت ( یک مثال ) و [ یک نکته ] و { یک مقدار } هم دارد.";
+    expect(fixText(input).text).toBe("این یک «متن نمونه» است. عبارت (یک مثال) و [یک نکته] و {یک مقدار} هم دارد.");
+    expect(fixText("قبل « داخل » بعد و ( داخل ) و ' داخل ' و \" داخل \"").text).toBe("قبل «داخل» بعد و (داخل) و ' داخل ' و \" داخل \"");
+  });
+
   it("normalizes spaces around ZWNJ", () => {
     expect(fixText("می‌ کند").text).toBe("می‌کند");
     expect(fixText("کتاب ‌ها").text).toBe("کتاب‌ها");
