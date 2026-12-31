@@ -75,7 +75,7 @@ export function renderHelpTab(state: AppState): string {
         : `<div class="help-loading"><span class="spinner"></span><span>در حال بارگذاری راهنما…</span></div>`;
   return `
     <section class="tab-panel help-panel" aria-label="راهنما">
-      <div class="settings-top">
+      <div class="help-top">
         <button class="settings-back" data-action="set-tab" data-tab="workspace">${icon("arrowRight", 16)} بازگشت به صفحه اصلی</button>
       </div>
       ${body}

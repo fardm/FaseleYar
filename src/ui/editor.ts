@@ -61,7 +61,7 @@ export function renderWorkspace(state: AppState): string {
 
   const downloadMenu = `
     <div class="download-menu" data-menu="download">
-      <button class="btn btn-sm btn-soft" data-action="toggle-download-menu" aria-haspopup="menu" aria-expanded="${state.menuOpen}" ${res ? "" : "disabled"}>${icon("download", 14)} دانلود ${icon("chevronDown", 13)}</button>
+      <button class="btn btn-sm btn-soft" data-action="toggle-download-menu" aria-haspopup="menu" aria-expanded="${state.menuOpen}" ${res ? "" : "disabled"}>${icon("download", 14)} <span class="panel-meta-label">دانلود</span> ${icon("chevronDown", 13)}</button>
       ${
         state.menuOpen && res
           ? `<div class="menu" role="menu" aria-label="قالب دانلود">
@@ -80,8 +80,8 @@ export function renderWorkspace(state: AppState): string {
           <div class="panel-head">
             <div class="panel-title">${icon("fileText", 18)}<span>متن ورودی</span></div>
             <div class="panel-meta">
-              <button class="btn btn-sm btn-soft" data-action="paste" title="پیست متن" aria-label="پیست متن">${icon("clipboardCopy", 14)} جایگذاری</button>
-              <button class="btn btn-sm btn-soft" data-action="clear-input" title="پاک کردن متن" aria-label="پاک کردن متن" ${hasInput || state.file ? "" : "disabled"}>${icon("eraser", 14)} پاک کردن</button>
+              <button class="btn btn-sm btn-soft" data-action="paste" title="پیست متن" aria-label="پیست متن">${icon("clipboardCopy", 14)} <span class="panel-meta-label">جایگذاری</span></button>
+              <button class="btn btn-sm btn-soft" data-action="clear-input" title="پاک کردن متن" aria-label="پاک کردن متن" ${hasInput || state.file ? "" : "disabled"}>${icon("eraser", 14)} <span class="panel-meta-label">پاک کردن</span></button>
             </div>
           </div>
           ${inputBody}
@@ -92,9 +92,9 @@ export function renderWorkspace(state: AppState): string {
           <div class="panel-head">
             <div class="panel-title">${icon("sparkles", 18)}<span>متن اصلاح‌شده</span>${outputBadge}</div>
             <div class="panel-meta">
-              <button class="btn btn-sm btn-soft" data-action="copy-output" title="کپی متن اصلاح‌شده" aria-label="کپی متن اصلاح‌شده" ${res ? "" : "disabled"}>${icon("copy", 14)} کپی</button>
+              <button class="btn btn-sm btn-soft" data-action="copy-output" title="کپی متن اصلاح‌شده" aria-label="کپی متن اصلاح‌شده" ${res ? "" : "disabled"}>${icon("copy", 14)} <span class="panel-meta-label">کپی</span></button>
               ${downloadMenu}
-              <button class="btn btn-sm btn-soft" data-action="save-file" title="ذخیره تغییرات روی فایل اصلی" ${res && state.file ? "" : "disabled"}>${icon("save", 14)} ذخیره</button>
+              <button class="btn btn-sm btn-soft" data-action="save-file" title="ذخیره تغییرات روی فایل اصلی" ${res && state.file ? "" : "disabled"}>${icon("save", 14)} <span class="panel-meta-label">ذخیره</span></button>
             </div>
           </div>
           <div class="output-wrap">${outputBody}</div>

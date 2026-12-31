@@ -299,6 +299,11 @@ code {
 .settings-top {
   display: flex;
   justify-content: flex-start;
+}
+
+.help-top {
+  display: flex;
+  justify-content: flex-start;
   max-width: 820px;
   margin: 0 auto;
 }
@@ -2453,6 +2458,7 @@ code {
   .file-toolbar.dropzone .dropzone-row > * {
     width: 100%;
     text-align: center;
+    justify-content: center;
   }
 }
 
@@ -2465,6 +2471,12 @@ code {
 
 @media (max-width: 640px) {
   .header-btn-label {
+    display: none;
+  }
+}
+
+@media (max-width: 640px) {
+  .panel-meta-label {
     display: none;
   }
 }
