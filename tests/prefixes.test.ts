@@ -37,7 +37,7 @@ describe("prefix rule: می / نمی", () => {
   });
 
   it("does not touch words that only look like می + verb", () => {
-    for (const word of ["میانه", "میدان", "میراث", "میمون", "میزان", "میلیون", "مینا"]) {
+    for (const word of ["میانه", "میدان", "میراث", "میمون", "میزان", "میلیون", "مینا", "میاد"]) {
       const res = fix(word);
       expect(res.text).toBe(word);
       expect(res.changes).toHaveLength(0);

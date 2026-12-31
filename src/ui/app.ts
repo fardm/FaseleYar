@@ -195,11 +195,7 @@ function runFix(): void {
       state.filter = { category: "all", kind: "all", query: "" };
       render();
       if (res.changes.length === 0 && res.suggestions.length === 0) {
-        toast("متن از قبل درست است؛ تغییری لازم نبود.", "info");
-      } else {
-        const parts = [`${faNum(res.changes.length)} اصلاح انجام شد`];
-        if (res.suggestions.length > 0) parts.push(`${faNum(res.suggestions.length)} پیشنهاد آماده تأیید است`);
-        toast(parts.join(" و ") + ".", "success");
+        toast("متن از قبل درست است؛ تغییر لازم نبود", "info");
       }
     } catch (err) {
       state.busy = false;
@@ -336,7 +332,6 @@ async function handleDocumentFile(file: File, handle: SaveableFileHandle | null 
     state.compare = false;
     if (state.settings.saveInputText) saveInput(state.input, storage);
     render();
-    toast(`فایل «${file.name}» در مرورگر خوانده شد.`, "success");
   } catch {
     toast("خواندن فایل ممکن نشد.", "error");
   }
