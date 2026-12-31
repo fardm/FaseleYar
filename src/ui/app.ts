@@ -28,6 +28,7 @@ let root: HTMLElement;
 let toastLayer: HTMLElement;
 let saveTimer: number | null = null;
 let inlineEditor: HTMLElement | null = null;
+let editMenu: HTMLElement | null = null;
 
 const DARK_MQ = typeof window !== "undefined" && window.matchMedia ? window.matchMedia("(prefers-color-scheme: dark)") : null;
 
@@ -220,6 +221,77 @@ function closeInlineEditor(): void {
     inlineEditor.remove();
     inlineEditor = null;
   }
+}
+
+function closeEditMenu(): void {
+  if (editMenu) {
+    editMenu.remove();
+    editMenu = null;
+  }
+}
+
+function openEditMenu(target: HTMLElement): void {
+  const id = target.dataset.changeId;
+  if (!id) return;
+  closeEditMenu();
+  closeInlineEditor();
+  const rect = target.getBoundingClientRect();
+  const menu = document.createElement("div");
+  menu.className = "edit-menu";
+  const editBtn = document.createElement("button");
+  editBtn.type = "button";
+  editBtn.className = "edit-menu-item";
+  editBtn.textContent = "ویرایش";
+  const exBtn = document.createElement("button");
+  exBtn.type = "button";
+  exBtn.className = "edit-menu-item";
+  exBtn.textContent = "افزودن به استثنا";
+  menu.appendChild(editBtn);
+  menu.appendChild(exBtn);
+  document.body.appendChild(menu);
+  menu.style.position = "fixed";
+  let left = rect.left;
+  let top = rect.bottom + 6;
+  if (top + 80 > window.innerHeight) top = Math.max(8, rect.top - 80);
+  if (left + 160 > window.innerWidth) left = Math.max(8, window.innerWidth - 170);
+  menu.style.left = `${left}px`;
+  menu.style.top = `${top}px`;
+  editMenu = menu;
+
+  const corrected = (target.textContent ?? "").replace(/\u200C/g, "\u200C").trim();
+
+  editBtn.addEventListener("click", (e) => {
+    e.stopPropagation();
+    closeEditMenu();
+    openInlineEditor(target);
+  });
+  exBtn.addEventListener("click", (e) => {
+    e.stopPropagation();
+    closeEditMenu();
+    addExceptionFromWord(corrected);
+  });
+
+  window.setTimeout(() => {
+    const outside = (ev: MouseEvent) => {
+      if (editMenu && !editMenu.contains(ev.target as Node)) {
+        closeEditMenu();
+        document.removeEventListener("mousedown", outside, true);
+      }
+    };
+    document.addEventListener("mousedown", outside, true);
+  }, 0);
+}
+
+async function addExceptionFromWord(word: string): Promise<void> {
+  await switchTab("settings");
+  state.settingsTab = "exceptions";
+  state.exDraft = { id: null, type: "ignore", phrase: word, replacement: "" };
+  state.exError = null;
+  state.settingsError = null;
+  state.settingsNotice = null;
+  render();
+  document.querySelector<HTMLFormElement>('[data-form="ex"]')?.scrollIntoView({ behavior: "smooth", block: "center" });
+  document.getElementById("ex-phrase")?.focus({ preventScroll: true });
 }
 
 function openInlineEditor(target: HTMLElement): void {
@@ -1199,7 +1271,7 @@ function bindEvents(): void {
     }
     const editLabel = target.closest<HTMLElement>(".edit-label");
     if (editLabel && editLabel.dataset.changeId && root.contains(editLabel)) {
-      openInlineEditor(editLabel);
+      openEditMenu(editLabel);
       return;
     }
     if (!actionEl || !root.contains(actionEl)) return;
