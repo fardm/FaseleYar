@@ -14,6 +14,7 @@ import {
 import { getBrowserStorage } from "../preferences/storage";
 import { renderWorkspace } from "./editor";
 import {
+  buildFeedbackBody,
   buildFeedbackMessage,
   buildGithubIssueUrl,
   renderFeedbackModal,
@@ -916,7 +917,7 @@ function confirmTelegram(): void {
 
 /** Opens the GitHub new-issue page with the report prefilled. */
 function sendToGithub(): void {
-  const message = buildFeedbackMessage(state.feedbackRows);
+  const message = buildFeedbackBody(state.feedbackRows);
   if (!message) {
     state.feedbackError = "حداقل یک واژه یا عبارت وارد کنید.";
     render();

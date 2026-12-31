@@ -12,8 +12,8 @@ export const FEEDBACK_TITLE = "گزارش | فاصله‌یار";
 
 export const FEEDBACK_DESCRIPTION = "اگر عبارتی به‌اشتباه اصلاح شده یا واژه‌ای اصلاح نشده آن را گزارش کنید.";
 
-/** Builds the plain-text report message. Empty rows/notes are omitted. */
-export function buildFeedbackMessage(rows: Array<Pick<FeedbackRow, "word" | "note">>): string {
+/** Builds the plain-text report body without the title. Empty rows/notes are omitted. */
+export function buildFeedbackBody(rows: Array<Pick<FeedbackRow, "word" | "note">>): string {
   const items = rows
     .map((r) => ({ word: r.word.trim(), note: r.note.trim() }))
     .filter((r) => r.word !== "");
@@ -23,7 +23,14 @@ export function buildFeedbackMessage(rows: Array<Pick<FeedbackRow, "word" | "not
     if (r.note) lines.push(r.note);
     return lines.join("\n");
   });
-  return `${FEEDBACK_TITLE}\n\n${blocks.join("\n\n")}`;
+  return blocks.join("\n\n");
+}
+
+/** Builds the plain-text report message used in Telegram, with the report title. */
+export function buildFeedbackMessage(rows: Array<Pick<FeedbackRow, "word" | "note">>): string {
+  const body = buildFeedbackBody(rows);
+  if (!body) return "";
+  return `${FEEDBACK_TITLE}\n\n${body}`;
 }
 
 /** GitHub "new issue" URL with a prefilled title and body. */

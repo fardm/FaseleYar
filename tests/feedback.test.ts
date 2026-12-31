@@ -1,5 +1,6 @@
 import { describe, expect, it } from "vitest";
 import {
+  buildFeedbackBody,
   buildFeedbackMessage,
   buildGithubIssueUrl,
   FEEDBACK_TITLE,
@@ -57,8 +58,8 @@ describe("telegram direct link", () => {
 });
 
 describe("github issue link", () => {
-  it("prefills the shared title and the message body", () => {
-    const msg = buildFeedbackMessage([{ word: "کتاب ها", note: "خط اول\nخط دوم" }]);
+  it("prefills the shared title and a body without the title", () => {
+    const msg = buildFeedbackBody([{ word: "کتاب ها", note: "خط اول\nخط دوم" }]);
     const url = buildGithubIssueUrl(msg);
     const prefix = `https://github.com/${GITHUB_REPO}/issues/new?title=`;
     expect(url.startsWith(prefix)).toBe(true);
@@ -69,5 +70,6 @@ describe("github issue link", () => {
     expect(decodeURIComponent(titlePart.slice("title=".length))).toBe(FEEDBACK_TITLE);
     expect(FEEDBACK_TITLE).toBe("گزارش | فاصله‌یار");
     expect(decodeURIComponent(bodyPart)).toBe(msg);
+    expect(msg).not.toContain(FEEDBACK_TITLE);
   });
 });
