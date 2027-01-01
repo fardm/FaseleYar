@@ -5,7 +5,7 @@ export type TabId = "workspace" | "settings" | "help";
 
 export type SettingsTab = "general" | "exceptions";
 
-export type SourceFormat = "txt" | "md" | "markdown";
+export type SourceFormat = "txt" | "md" | "markdown" | "docx";
 
 export interface SourceFileInfo {
   name: string;

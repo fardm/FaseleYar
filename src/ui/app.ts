@@ -1,3 +1,4 @@
+import { buildCorrectedDocx, extractDocxText, DocxError, DOCX_MIME } from "../core/docx";
 import { fixText } from "../core/fixer";
 import { formatReportText } from "../core/reporter";
 import type { Category, ExceptionRule } from "../core/types";
@@ -51,11 +52,20 @@ type FilePickerWindow = Window & {
 type HandleDropItem = DataTransferItem & { getAsFileSystemHandle?: () => Promise<{ kind: string } | null> };
 
 const SOURCE_FILE_TYPES = [
-  { description: "متن یا Markdown", accept: { "text/plain": [".txt"], "text/markdown": [".md", ".markdown"] } },
+  {
+    description: "متن، Markdown یا Word",
+    accept: {
+      "text/plain": [".txt"],
+      "text/markdown": [".md", ".markdown"],
+      [DOCX_MIME]: [".docx"],
+    },
+  },
 ];
 
 /** Write handle of the opened file, when the browser gave us one. */
 let sourceHandle: SaveableFileHandle | null = null;
+/** Raw bytes of the opened DOCX, used to rebuild the file with corrections. */
+let docxBytes: ArrayBuffer | null = null;
 /** Original file started with a UTF-8 BOM; keep it when saving. */
 let sourceHadBom = false;
 
@@ -133,7 +143,7 @@ function engineOptions(accepted: string[] = state.accepted) {
     categories: state.settings.categories,
     normalizationSub: state.settings.normalizationSub,
     exceptions: state.settings.exceptions,
-    markdown: state.file ? state.file.format !== "txt" : false,
+    markdown: state.file ? state.file.format === "md" || state.file.format === "markdown" : false,
     accepted,
   };
 }
@@ -385,21 +395,47 @@ function formatOfFile(name: string): SourceFormat | null {
   if (ext === "txt") return "txt";
   if (ext === "md") return "md";
   if (ext === "markdown") return "markdown";
+  if (ext === "docx") return "docx";
   return null;
 }
 
 async function handleDocumentFile(file: File, handle: SaveableFileHandle | null = null): Promise<void> {
   const format = formatOfFile(file.name);
   if (!format) {
-    toast("فقط فایل‌های TXT و MD پشتیبانی می‌شوند.", "error");
+    toast("فقط فایل‌های TXT، MD و DOCX پشتیبانی می‌شوند.", "error");
     return;
   }
-  if (file.size > 5 * 1024 * 1024) {
-    toast("حجم فایل بیشتر از ۵ مگابایت است.", "error");
+  const maxSize = format === "docx" ? 25 * 1024 * 1024 : 5 * 1024 * 1024;
+  if (file.size > maxSize) {
+    toast(format === "docx" ? "حجم فایل DOCX بیشتر از ۲۵ مگابایت است." : "حجم فایل بیشتر از ۵ مگابایت است.", "error");
     return;
   }
   try {
+    if (format === "docx") {
+      const buffer = await file.arrayBuffer();
+      let text: string;
+      try {
+        text = await extractDocxText(buffer);
+      } catch (err) {
+        toast(err instanceof DocxError ? err.message : "خواندن فایل DOCX ممکن نشد.", "error");
+        return;
+      }
+      docxBytes = buffer;
+      sourceHandle = handle;
+      sourceHadBom = false;
+      state.input = text;
+      state.file = { name: file.name, size: file.size, format };
+      state.result = null;
+      state.resultInput = null;
+      state.fileSaved = false;
+      state.accepted = [];
+      state.compare = false;
+      state.manualOverrides = {};
+      render();
+      return;
+    }
     const raw = await file.text();
+    docxBytes = null;
     sourceHandle = handle;
     sourceHadBom = raw.startsWith("\uFEFF");
     const text = raw.replace(/^\uFEFF/, "");
@@ -484,7 +520,10 @@ async function copyText(text: string, okMessage: string): Promise<void> {
 }
 
 function downloadBlob(filename: string, content: string, mime: string): void {
-  const blob = new Blob([content], { type: mime });
+  downloadBlobData(filename, new Blob([content], { type: mime }));
+}
+
+function downloadBlobData(filename: string, blob: Blob): void {
   const url = URL.createObjectURL(blob);
   const a = document.createElement("a");
   a.href = url;
@@ -505,6 +544,18 @@ function downloadOutput(kind: "txt" | "md"): void {
     downloadBlob(filename, state.result.text, "text/markdown;charset=utf-8");
   }
   toast(`فایل ${kind === "txt" ? "TXT" : "Markdown"} دانلود شد.`, "success");
+}
+
+async function downloadOutputDocx(): Promise<void> {
+  if (!state.result || !docxBytes || !state.file) return;
+  try {
+    const blob = await buildCorrectedDocx(docxBytes, engineOptions(state.accepted), state.manualOverrides);
+    const base = state.file.name.replace(/\.[^.]+$/, "");
+    downloadBlobData(`${base}-corrected.docx`, blob);
+    toast("فایل DOCX دانلود شد.", "success");
+  } catch (err) {
+    toast(err instanceof DocxError ? err.message : "ساخت فایل DOCX ممکن نشد.", "error");
+  }
 }
 
 /** Asks the browser for read/write access to a handle. Returns true when granted. */
@@ -564,6 +615,7 @@ async function pasteFromClipboard(): Promise<void> {
     state.fileSaved = false;
     sourceHandle = null;
     sourceHadBom = false;
+    docxBytes = null;
     state.input = text;
     state.result = null;
     state.resultInput = null;
@@ -588,7 +640,19 @@ async function writeCorrectedFile(): Promise<void> {
   const res = state.result;
   const info = state.file;
   if (!res || !info) return;
-  const content = (sourceHadBom ? "\uFEFF" : "") + res.text;
+  let content: string | Blob = (sourceHadBom ? "\uFEFF" : "") + res.text;
+  if (info.format === "docx") {
+    if (!docxBytes) {
+      toast("داده‌های فایل DOCX برای ذخیره در دسترس نیست.", "error");
+      return;
+    }
+    try {
+      content = await buildCorrectedDocx(docxBytes, engineOptions(state.accepted), state.manualOverrides);
+    } catch (err) {
+      toast(err instanceof DocxError ? err.message : "ساخت فایل DOCX ممکن نشد.", "error");
+      return;
+    }
+  }
   const handle = sourceHandle;
   if (!handle) {
     const reason = (window as FilePickerWindow).showOpenFilePicker
@@ -611,7 +675,7 @@ async function writeCorrectedFile(): Promise<void> {
 
     sourceHandle = handle;
     state.fileSaved = true;
-    state.file = { ...info, size: new Blob([content]).size };
+    state.file = { ...info, size: content instanceof Blob ? content.size : new Blob([content]).size };
     render();
     toast(`تغییرات روی فایل «${handle.name}» ذخیره شد.`, "success");
   } catch (err) {
@@ -702,7 +766,7 @@ function renderSaveModal(): string {
           <h2 id="save-modal-title">ذخیره روی فایل اصلی</h2>
         </div>
         <p class="modal-text">
-          متن اصلاح‌شده جایگزین محتوای فایل «${escapeHtml(state.file.name)}» می‌شود.
+          ${state.file.format === "docx" ? "نسخهٔ اصلاح‌شده" : "متن اصلاح‌شده"} جایگزین محتوای فایل «${escapeHtml(state.file.name)}» می‌شود.
           بخش‌های اصلاح‌نشده، ساختار و قالب‌بندی فایل بدون تغییر می‌مانند.
         </p>
         <div class="modal-actions">
@@ -961,6 +1025,7 @@ function handleAction(action: string, el: HTMLElement): void {
       state.compare = false;
       sourceHandle = null;
       sourceHadBom = false;
+      docxBytes = null;
       if (state.settings.saveInputText) saveInput("", storage);
       render();
       document.getElementById("input-text")?.focus();
@@ -981,6 +1046,7 @@ function handleAction(action: string, el: HTMLElement): void {
       state.compare = false;
       sourceHandle = null;
       sourceHadBom = false;
+      docxBytes = null;
       if (state.settings.saveInputText) saveInput("", storage);
       render();
       toast("فایل و متن ورودی حذف شدند.", "info");
@@ -1001,6 +1067,11 @@ function handleAction(action: string, el: HTMLElement): void {
       state.menuOpen = false;
       downloadOutput("md");
       render();
+      break;
+    case "download-docx":
+      state.menuOpen = false;
+      render();
+      void downloadOutputDocx();
       break;
     case "save-file":
       if (!state.result || !state.file) break;

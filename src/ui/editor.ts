@@ -6,7 +6,7 @@ import type { AppState } from "./state";
 function renderFileToolbar(state: AppState): string {
   const uploadBtn = `
     <button class="btn btn-soft btn-sm" data-action="pick-file">${icon("folderOpen", 15)} انتخاب فایل</button>
-    <input type="file" id="file-input" data-input="file" accept=".txt,.md,.markdown,text/plain,text/markdown" hidden />`;
+    <input type="file" id="file-input" data-input="file" accept=".txt,.md,.markdown,.docx,text/plain,text/markdown,application/vnd.openxmlformats-officedocument.wordprocessingml.document" hidden />`;
   if (state.file) {
     const f = state.file;
     return `
@@ -22,7 +22,7 @@ function renderFileToolbar(state: AppState): string {
     <div class="file-toolbar dropzone">
       <div class="dropzone-row">
         <span class="dropzone-title">${icon("upload", 15)} فایل را اینجا رها کنید</span>
-        <span class="dropzone-hint">فرمت‌های پشتیبانی‌شده: TXT، MD</span>
+        <span class="dropzone-hint">فرمت‌های پشتیبانی‌شده: TXT، MD، DOCX</span>
         ${uploadBtn}
       </div>
     </div>`;
@@ -52,6 +52,7 @@ export function renderWorkspace(state: AppState): string {
               autocomplete="off"
               placeholder="متن خود را بنویسید یا جایگذاری کنید…"
               aria-label="متن ورودی"
+              ${state.file?.format === "docx" ? 'readonly title="متن استخراج‌شده از فایل Word (فقط برای نمایش)"' : ""}
             >${escapeHtml(state.input)}</textarea>
           </div>`;
 
@@ -72,6 +73,7 @@ export function renderWorkspace(state: AppState): string {
           ? `<div class="menu" role="menu" aria-label="قالب دانلود">
               <button class="menu-item" role="menuitem" data-action="download-txt" data-menu="download">${icon("fileDown", 14)}<span>TXT</span></button>
               <button class="menu-item" role="menuitem" data-action="download-md" data-menu="download">${icon("fileText", 14)}<span>Markdown</span></button>
+              ${state.file?.format === "docx" ? `<button class="menu-item" role="menuitem" data-action="download-docx" data-menu="download">${icon("fileDown", 14)}<span>DOCX</span></button>` : ""}
             </div>`
           : ""
       }
