@@ -2,6 +2,14 @@
    فاصله‌یار — طراحی مینیمال، راست‌چین، با تم روشن و تاریک
    ------------------------------------------------------------------ */
 
+@font-face {
+  font-family: "DanaVF";
+  src: url("/DanaVF.woff2") format("woff2");
+  font-weight: 100 900;
+  font-style: normal;
+  font-display: swap;
+}
+
 :root {
   --bg: #f5f6f8;
   --surface: #ffffff;
@@ -47,7 +55,7 @@
   --scrollbar-thumb-hover: rgba(29, 35, 48, 0.34);
   --shadow: 0 1px 2px rgba(16, 24, 40, 0.04), 0 6px 20px rgba(16, 24, 40, 0.05);
   --shadow-soft: 0 1px 2px rgba(16, 24, 40, 0.05);
-  --font: "Vazirmatn", "Vazir", "IRANSansX", "IRANSans", "Segoe UI", Tahoma, "Noto Sans Arabic", "DejaVu Sans", sans-serif;
+  --font: "DanaVF", "Vazirmatn", "Vazir", "IRANSansX", "IRANSans", "Segoe UI", Tahoma, "Noto Sans Arabic", "DejaVu Sans", sans-serif;
   --mono: "Cascadia Mono", "Consolas", "SFMono-Regular", "Menlo", "Vazirmatn", Tahoma, monospace;
   color-scheme: light;
 }
