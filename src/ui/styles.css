@@ -1613,11 +1613,9 @@ code {
 }
 
 .zwnj-mark {
-  display: inline-block;
+  display: inline;
   background: var(--zwnj-bg);
   border-radius: 2px;
-  margin: 0 0.5px;
-  line-height: 1;
   padding: 0 1px;
   opacity: 0.9;
 }
