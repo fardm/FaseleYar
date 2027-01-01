@@ -50,7 +50,7 @@ export function renderWorkspace(state: AppState): string {
               lang="fa"
               spellcheck="false"
               autocomplete="off"
-              placeholder="متن خود ر بنویسید یا جایگذاری کنید…"
+              placeholder="متن خود را بنویسید یا جایگذاری کنید…"
               aria-label="متن ورودی"
             >${escapeHtml(state.input)}</textarea>
           </div>`;
