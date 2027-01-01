@@ -1,0 +1,120 @@
+{
+  "version": 1,
+  "description": "جفت‌های تأییدشده «پیشوند + فعل» برای حالت «پیشوند می فعل» (مثل بر می گردد ← برمی‌گردد). بن‌ها بعد از پیشوند نوشته می‌شوند و صورت‌های صرفی در زمان اجرا ساخته می‌شوند. فقط جفت‌های این فهرست اصلاح می‌شوند.",
+  "verbs": [
+    {
+      "infinitive": "بازآمدن",
+      "preverb": "باز",
+      "past": "آمد",
+      "present": "آ",
+      "presentForms": [
+        "آیم",
+        "آیی",
+        "آید",
+        "آییم",
+        "آیید",
+        "آیند"
+      ]
+    },
+    {
+      "infinitive": "بازداشتن",
+      "preverb": "باز",
+      "past": "داشت",
+      "present": "دار"
+    },
+    {
+      "infinitive": "بازگشتن",
+      "preverb": "باز",
+      "past": "گشت",
+      "present": "گرد"
+    },
+    {
+      "infinitive": "برآمدن",
+      "preverb": "بر",
+      "past": "آمد",
+      "present": "آ",
+      "presentForms": [
+        "آیم",
+        "آیی",
+        "آید",
+        "آییم",
+        "آیید",
+        "آیند"
+      ]
+    },
+    {
+      "infinitive": "برگشتن",
+      "preverb": "بر",
+      "past": "گشت",
+      "present": "گرد"
+    },
+    {
+      "infinitive": "درآمدن",
+      "preverb": "در",
+      "past": "آمد",
+      "present": "آ",
+      "presentForms": [
+        "آیم",
+        "آیی",
+        "آید",
+        "آییم",
+        "آیید",
+        "آیند"
+      ]
+    },
+    {
+      "infinitive": "درآوردن",
+      "preverb": "در",
+      "past": "آورد",
+      "present": "آور"
+    },
+    {
+      "infinitive": "دریافتن",
+      "preverb": "در",
+      "past": "یافت",
+      "present": "یاب"
+    },
+    {
+      "infinitive": "فرارسیدن",
+      "preverb": "فرا",
+      "past": "رسید",
+      "present": "رس"
+    },
+    {
+      "infinitive": "فروافتادن",
+      "preverb": "فرو",
+      "past": "افتاد",
+      "present": "افت"
+    },
+    {
+      "infinitive": "فرورفتن",
+      "preverb": "فرو",
+      "past": "رفت",
+      "present": "رو"
+    },
+    {
+      "infinitive": "فروریختن",
+      "preverb": "فرو",
+      "past": "ریخت",
+      "present": "ریز"
+    },
+    {
+      "infinitive": "واداشتن",
+      "preverb": "وا",
+      "past": "داشت",
+      "present": "دار"
+    },
+    {
+      "infinitive": "واگذاشتن",
+      "preverb": "وا",
+      "past": "گذاشت",
+      "present": "گذار"
+    },
+    {
+      "infinitive": "واماندن",
+      "preverb": "وا",
+      "past": "ماند",
+      "present": "مان"
+    }
+  ]
+}

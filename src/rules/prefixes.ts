@@ -1,5 +1,5 @@
 import { CONF_HIGH, CONF_MEDIUM } from "../core/confidence";
-import { COLLOQUIAL_INDEX, VERB_INDEX } from "../core/dictionaries";
+import { COLLOQUIAL_INDEX, PREVERB_VERB_INDEX, VERB_INDEX } from "../core/dictionaries";
 import { gapIsSpaces } from "../core/matcher";
 import { ZWNJ } from "../core/normalizer";
 import type { Token } from "../core/tokenizer";
@@ -142,6 +142,82 @@ export function collectPrefixEdits(working: string, tokens: Token[]): Edit[] {
         rule: formal ? "prefix-spaced" : "prefix-colloquial-spaced",
         priority: 50,
       });
+    }
+  }
+
+  edits.push(...collectPreverbSpacedEdits(working, tokens));
+  return edits;
+}
+
+/**
+ * Spaced preverb form: «پیشوند + می/نمی + فعل» (بر می گردد، در نمی آید) and
+ * «پیشوند + می‌فعل» (بر می‌گردد). Only approved preverb + verb pairs from
+ * PREVERB_VERB_INDEX are changed, so «در می زند» stays untouched.
+ * The preverb never changes: it joins «می» without ZWNJ, and «می» joins the verb with ZWNJ.
+ */
+function collectPreverbSpacedEdits(working: string, tokens: Token[]): Edit[] {
+  const edits: Edit[] = [];
+
+  const addEdit = (
+    start: number,
+    end: number,
+    preverb: string,
+    miPart: string,
+    verbText: string,
+    bucket: { forms: Set<string>; ambiguous: Set<string> },
+  ) => {
+    if (!bucket.forms.has(verbText)) return;
+    const isAmbiguous = bucket.ambiguous.has(verbText);
+    edits.push({
+      start,
+      end,
+      replacement: preverb + miPart + ZWNJ + verbText,
+      category: "prefix",
+      confidence: isAmbiguous ? CONF_MEDIUM : CONF_HIGH,
+      rule: isAmbiguous ? "preverb-spaced-suggestion" : "preverb-spaced",
+      priority: 55,
+    });
+  };
+
+  for (let i = 0; i < tokens.length; i++) {
+    const pvTok = tokens[i];
+    if (pvTok.protected) continue;
+    if (!PREVERBS.includes(pvTok.text)) continue;
+    const bucket = PREVERB_VERB_INDEX.get(pvTok.text);
+    if (!bucket) continue;
+    const next = tokens[i + 1];
+    if (!next || next.protected || !gapIsSpaces(working, pvTok, next)) continue;
+
+    // Case A: پیشوند + «می/نمی» + فعل (سه کلمه)
+    if (next.text === "می" || next.text === "نمی") {
+      const verbTok = tokens[i + 2];
+      if (!verbTok || verbTok.protected) continue;
+      if (!gapIsSpaces(working, next, verbTok)) continue;
+      if (verbTok.text.includes(ZWNJ)) continue;
+      addEdit(pvTok.start, verbTok.end, pvTok.text, next.text, verbTok.text, bucket);
+      continue;
+    }
+
+    // Case B/C: پیشوند + «می‌فعل» یا «میفعل» (دو کلمه)
+    let miPart: string | null = null;
+    let rest: string | null = null;
+    if (next.text.includes(ZWNJ)) {
+      const z = next.text.indexOf(ZWNJ);
+      const head = next.text.slice(0, z);
+      const tail = next.text.slice(z + 1);
+      if ((head === "می" || head === "نمی") && tail && !tail.includes(ZWNJ)) {
+        miPart = head;
+        rest = tail;
+      }
+    } else if (next.text.startsWith("نمی") && next.text.length > 3) {
+      miPart = "نمی";
+      rest = next.text.slice(3);
+    } else if (next.text.startsWith("می") && next.text.length > 2) {
+      miPart = "می";
+      rest = next.text.slice(2);
+    }
+    if (miPart && rest) {
+      addEdit(pvTok.start, next.end, pvTok.text, miPart, rest, bucket);
     }
   }
 

@@ -134,6 +134,85 @@ describe("prefix rule: colloquial forms", () => {
     }
   });
 
+  describe("spaced preverb + می/نمی + verb (بر می گردد)", () => {
+    it.each([
+      ["بر می گردد", "برمی‌گردد"],
+      ["بر می گردم", "برمی‌گردم"],
+      ["بر می گردند", "برمی‌گردند"],
+      ["بر می گشت", "برمی‌گشت"],
+      ["بر می گشتیم", "برمی‌گشتیم"],
+      ["بر می آید", "برمی‌آید"],
+      ["فرو می رود", "فرومی‌رود"],
+      ["در می آید", "درمی‌آید"],
+      ["در می یابد", "درمی‌یابد"],
+      ["باز می گردد", "بازمی‌گردد"],
+      ["باز می دارد", "بازمی‌دارد"],
+      ["فرو می افتد", "فرومی‌افتد"],
+      ["وا می دارد", "وامی‌دارد"],
+      ["فرا می رسد", "فرامی‌رسد"],
+      ["بر می‌گردد", "برمی‌گردد"],
+      ["بر میگردد", "برمی‌گردد"],
+    ])("%s → %s", (input, expected) => {
+      const res = fix(input);
+      expect(res.text).toBe(expected);
+      expect(res.stats.prefixes).toBe(1);
+      expect(res.changes).toHaveLength(1);
+      expect(res.changes[0].category).toBe("prefix");
+      expect(res.changes[0].rule).toBe("preverb-spaced");
+    });
+
+    it.each([
+      ["بر نمی گردد", "برنمی‌گردد"],
+      ["بر نمی گردم", "برنمی‌گردم"],
+      ["در نمی آید", "درنمی‌آید"],
+      ["باز نمی گردد", "بازنمی‌گردد"],
+      ["فرو نمی رود", "فرونمی‌رود"],
+      ["بر نمی‌گردد", "برنمی‌گردد"],
+      ["بر نمیگردد", "برنمی‌گردد"],
+    ])("نمی: %s → %s", (input, expected) => {
+      const res = fix(input);
+      expect(res.text).toBe(expected);
+      expect(res.changes).toHaveLength(1);
+      expect(res.changes[0].rule).toBe("preverb-spaced");
+    });
+
+    it("keeps the preverb exactly as written", () => {
+      for (const [input, expected, preverb] of [
+        ["بر می گردد", "برمی‌گردد", "بر"],
+        ["فرو می رود", "فرومی‌رود", "فرو"],
+        ["در می آید", "درمی‌آید", "در"],
+        ["وا می دارد", "وامی‌دارد", "وا"],
+        ["فرا می رسد", "فرامی‌رسد", "فرا"],
+      ] as const) {
+        const res = fix(input);
+        expect(res.text).toBe(expected);
+        expect(res.changes[0].corrected.startsWith(preverb + "می")).toBe(true);
+        expect(res.changes[0].corrected).not.toContain(preverb + "\u200C" + "می");
+      }
+    });
+
+    it("does not join unapproved preverb + verb pairs", () => {
+      for (const [input, expected] of [
+        ["در می زند", "در می‌زند"],
+        ["بر می خورد", "بر می‌خورد"],
+        ["سر می رسد", "سر می‌رسد"],
+        ["باز می خورد", "باز می‌خورد"],
+      ] as const) {
+        const res = fix(input);
+        expect(res.text).toBe(expected);
+        expect(res.changes.some((c) => c.rule === "preverb-spaced")).toBe(false);
+      }
+    });
+
+    it("is idempotent and leaves correct forms unchanged", () => {
+      for (const ok of ["برمی‌گردد", "درمی‌آید", "برنمی‌گردد", "وامی‌دارد"]) {
+        const res = fix(ok);
+        expect(res.text).toBe(ok);
+        expect(res.changes).toHaveLength(0);
+      }
+    });
+  });
+
   it("only suggests ambiguous colloquial forms like میمونم", () => {
     const first = fix("میمونم");
     expect(first.text).toBe("میمونم");

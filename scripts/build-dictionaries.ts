@@ -163,6 +163,70 @@ colloquialClean.verbs.sort((a, b) => a.infinitive.localeCompare(b.infinitive, "f
 writeJson("colloquial-verbs.json", colloquialClean);
 
 // ---------------------------------------------------------------------------
+// 1c. Preverb + verb pairs (spaced preverb forms)
+// ---------------------------------------------------------------------------
+
+const PREVERBS = ["در", "بر", "باز", "فرو", "وا", "فرا", "پس"];
+const preverbDoc = readJson<{
+  version: number;
+  description?: string;
+  verbs: Array<VerbEntry & { preverb: string }>;
+}>("preverb-verbs.json");
+const preverbVerbs: Array<VerbEntry & { preverb: string }> = [];
+const seenPreverbKeys = new Set<string>();
+let preverbFormCount = 0;
+
+for (const v of preverbDoc.verbs) {
+  const preverb = String(v.preverb ?? "").trim();
+  if (!PREVERBS.includes(preverb)) {
+    fail(`preverb: پیشوند نامعتبر «${v.preverb}» برای ${v.infinitive}`);
+    continue;
+  }
+  if (!v.infinitive || !PERSIAN_WORD.test(v.infinitive)) {
+    fail(`preverb: infinitive نامعتبر: ${JSON.stringify(v)}`);
+    continue;
+  }
+  if (!v.past || !PERSIAN_WORD.test(v.past)) fail(`preverb: past stem نامعتبر برای ${v.infinitive}`);
+  if (!v.present || !PERSIAN_WORD.test(v.present)) fail(`preverb: present stem نامعتبر برای ${v.infinitive}`);
+  const key = `${preverb}:${v.infinitive}`;
+  if (seenPreverbKeys.has(key)) {
+    fail(`preverb: تکراری «${preverb} + ${v.infinitive}»`);
+    continue;
+  }
+  seenPreverbKeys.add(key);
+
+  const entry: VerbEntry & { preverb: string } = {
+    infinitive: v.infinitive,
+    preverb,
+    past: v.past,
+    present: v.present,
+  };
+  if (v.presentForms && v.presentForms.length > 0) {
+    for (const f of v.presentForms) {
+      if (!f || !PERSIAN_WORD.test(f)) fail(`preverb: presentForm نامعتبر «${f}» برای ${v.infinitive}`);
+    }
+    entry.presentForms = v.presentForms;
+  }
+  if (v.ambiguous) entry.ambiguous = true;
+
+  for (const f of [...presentFormsOf(entry), ...pastFormsOf(entry)]) {
+    if (!f) continue;
+    if (!PERSIAN_WORD.test(f)) fail(`preverb: form نامعتبر «${f}» برای ${v.infinitive}`);
+    preverbFormCount++;
+  }
+  preverbVerbs.push(entry);
+}
+
+preverbVerbs.sort(
+  (a, b) => a.preverb.localeCompare(b.preverb, "fa") || a.infinitive.localeCompare(b.infinitive, "fa"),
+);
+writeJson("preverb-verbs.json", {
+  version: preverbDoc.version ?? 1,
+  description: preverbDoc.description,
+  verbs: preverbVerbs,
+});
+
+// ---------------------------------------------------------------------------
 // 2. Compounds
 // ---------------------------------------------------------------------------
 
@@ -260,6 +324,7 @@ writeJson("suffix-exceptions.json", suffixClean);
 console.log("فرهنگ‌های فاصله‌یار ساخته و بررسی شدند:");
 console.log(`  افعال: ${verbs.length} مصدر → ${seenForms.size} صورت صرفی یکتا (${ambiguousCount} صورت مبهم)`);
 console.log(`  محاوره‌ای: ${colloquialClean.verbs.length} مصدر → ${colloquialFormCount} صورت (${nonVerbs.size} کلمه غیرفعل)`);
+console.log(`  پیشوندی: ${preverbVerbs.length} جفت پیشوند + فعل → ${preverbFormCount} صورت`);
 console.log(`  ترکیبات: ${compounds.length} مدخل → ${keyOwner.size} کلید`);
 console.log(
   `  استثناهای پسوند: ${suffixClean.noPluralSuffix.length} بدون جمع، ${suffixClean.noComparativeSuffix.length} بدون مقایسه‌ای، ${suffixClean.adjectives.length} صفت`,

@@ -3,6 +3,7 @@ import colloquialJson from "../dictionaries/colloquial-verbs.json";
 import ezafeJson from "../dictionaries/ezafe.json";
 import compoundsJson from "../dictionaries/compounds.json";
 import suffixExceptionsJson from "../dictionaries/suffix-exceptions.json";
+import preverbVerbsJson from "../dictionaries/preverb-verbs.json";
 import { stripKey } from "./normalizer";
 
 interface VerbEntry {
@@ -23,7 +24,7 @@ const PRESENT_ENDINGS = ["م", "ی", "د", "یم", "ید", "ند"];
 // Stems ending in ا/آ take a ی glide before the ending (نما + ید → نماید، آ + یند → آیند).
 const GLIDE_ENDINGS = ["یم", "یی", "ید", "ییم", "یید", "یند"];
 
-function presentFormsOf(verb: VerbEntry): string[] {
+export function presentFormsOf(verb: VerbEntry): string[] {
   if (verb.presentForms && verb.presentForms.length > 0) return verb.presentForms;
   const stem = verb.present;
   if (stem.endsWith("ا") || stem.endsWith("آ")) {
@@ -32,7 +33,7 @@ function presentFormsOf(verb: VerbEntry): string[] {
   return PRESENT_ENDINGS.map((e) => stem + e);
 }
 
-function pastFormsOf(verb: VerbEntry): string[] {
+export function pastFormsOf(verb: VerbEntry): string[] {
   return PAST_ENDINGS.map((e) => verb.past + e);
 }
 
@@ -58,6 +59,37 @@ function buildVerbIndex(): VerbFormIndex {
 }
 
 export const VERB_INDEX: VerbFormIndex = buildVerbIndex();
+
+interface PreverbVerbEntry extends VerbEntry {
+  preverb: string;
+}
+
+export interface PreverbVerbIndex {
+  /** Forms of the verb part (after the preverb) for one preverb */
+  forms: Set<string>;
+  /** Forms that may also read as non-verbs; propose them only */
+  ambiguous: Set<string>;
+}
+
+/** Approved preverb + verb pairs; forms are generated from stems after the preverb. */
+function buildPreverbVerbIndex(): Map<string, PreverbVerbIndex> {
+  const map = new Map<string, PreverbVerbIndex>();
+  for (const verb of (preverbVerbsJson as { verbs: PreverbVerbEntry[] }).verbs) {
+    let bucket = map.get(verb.preverb);
+    if (!bucket) {
+      bucket = { forms: new Set<string>(), ambiguous: new Set<string>() };
+      map.set(verb.preverb, bucket);
+    }
+    for (const f of [...presentFormsOf(verb), ...pastFormsOf(verb)]) {
+      if (!f) continue;
+      bucket.forms.add(f);
+      if (verb.ambiguous) bucket.ambiguous.add(f);
+    }
+  }
+  return map;
+}
+
+export const PREVERB_VERB_INDEX: Map<string, PreverbVerbIndex> = buildPreverbVerbIndex();
 
 interface ColloquialDocument {
   nonVerbs: string[];
