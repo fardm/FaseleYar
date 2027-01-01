@@ -1737,6 +1737,18 @@ code {
   text-decoration: underline;
 }
 
+.help-body img {
+  display: block;
+  max-width: 100%;
+  height: auto;
+  margin: 10px auto;
+  border-radius: 10px;
+}
+
+.help-body div[align="center"] {
+  text-align: center;
+}
+
 .card-list {
   display: flex;
   flex-direction: column;
