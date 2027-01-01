@@ -1614,10 +1614,21 @@ code {
 
 .zwnj-mark {
   display: inline;
+  position: relative;
+}
+
+.zwnj-mark::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  width: 2px;
+  height: 0.85em;
   background: var(--zwnj-bg);
-  border-radius: 2px;
-  padding: 0 1px;
+  border-radius: 1px;
   opacity: 0.9;
+  pointer-events: none;
 }
 
 /* ------------------------------------------------------------------ tabs / forms */
